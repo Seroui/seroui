@@ -193,10 +193,6 @@ export function ThemePreview() {
           <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
             Component preview
           </p>
-          <p className="rounded-full border border-ink/25 px-3 py-1 font-mono text-[10px] text-ink/70">
-            Variant: Primary · Theme:{" "}
-            {isBold ? "Bold" : "Clean"} · Motion: {motion ? "On" : "Off"}
-          </p>
         </div>
 
         <div
