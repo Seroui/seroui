@@ -165,7 +165,7 @@ export function SinhalaSpecimen() {
           <span
             key={option.family}
             className={`border-2 border-ink px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest transition ${
-              option.key === face ? "bg-lime text-ink" : "bg-white text-muted"
+              option.key === face ? "bg-saffron text-ink" : "bg-white text-muted"
             }`}
           >
             {option.family}
