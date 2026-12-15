@@ -2,7 +2,7 @@
 
 **AI-Agent Native, Animated React & Tailwind CSS Component Library with Sri Lankan Localization**
 
-> **Core Mission:** **Sero UI** (`@sero-ui/react`) is an open-source, MIT-licensed animated React and Tailwind CSS component library engineered with dual aesthetic modes (**Bold / Lanka Brutal** & **Clean**), native AI coding agent integration, and first-class Sinhala script safety.
+> **Core Mission:** **Sero UI** (`@sero-ui/react`) is an open-source, MIT-licensed animated React and Tailwind CSS component library built for **AI-assisted, AI-customizable development**. Agents install the package and build with it instead of copying source code into your project. It ships with dual aesthetic modes (**Bold / Lanka Brutal** & **Clean**), native AI coding agent integration, and first-class Sinhala script safety.
 
 ---
 

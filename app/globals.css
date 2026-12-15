@@ -25,6 +25,15 @@ body {
   color: var(--color-ink);
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .sero-grid {
   background-image: radial-gradient(rgba(10, 10, 10, 0.16) 1px, transparent 1px);
   background-size: 22px 22px;

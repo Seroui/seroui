@@ -1,12 +1,5 @@
 import { CopyCommand } from "./_components/copy-command";
-
-const navLinks = [
-  { label: "Components", href: "#components" },
-  { label: "Themes", href: "#themes" },
-  { label: "Sinhala", href: "#sinhala" },
-  { label: "Agents", href: "#agents" },
-  { label: "Install", href: "#install" },
-];
+import { Sidebar } from "./_components/sidebar";
 
 const marqueeWords = [
   "Button",
@@ -96,8 +89,8 @@ const accents = ["bg-saffron", "bg-lime", "bg-teal", "bg-pink", "bg-white"];
 
 export default function Home() {
   return (
-    <div id="top" className="min-h-screen bg-paper text-ink">
-      <Header />
+    <div id="top" className="min-h-screen overflow-x-clip bg-paper text-ink lg:pl-72">
+      <Sidebar />
       <main>
         <Hero />
         <WordStrip />
@@ -113,43 +106,6 @@ export default function Home() {
   );
 }
 
-function Header() {
-  return (
-    <header className="sticky top-0 z-50 border-b-4 border-ink bg-paper/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <a href="#top" className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center border-2 border-ink bg-saffron text-lg font-black shadow-[3px_3px_0_0_#0a0a0a]">
-            S
-          </span>
-          <span className="text-lg font-black tracking-tight">Sero UI</span>
-          <span className="hidden border-2 border-ink bg-lime px-1.5 py-0.5 font-mono text-[10px] font-bold sm:block">
-            v0.1.0
-          </span>
-        </a>
-
-        <nav aria-label="Main" className="hidden items-center md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="border-2 border-transparent px-3 py-1.5 text-sm font-bold transition hover:border-ink hover:bg-white"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <a
-          href="#install"
-          className="border-2 border-ink bg-teal px-4 py-2 text-sm font-black shadow-[4px_4px_0_0_#0a0a0a] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#0a0a0a]"
-        >
-          Get started →
-        </a>
-      </div>
-    </header>
-  );
-}
-
 function Hero() {
   return (
     <section className="sero-grid border-b-4 border-ink">
@@ -158,6 +114,9 @@ function Hero() {
           <p className="inline-flex flex-wrap items-center gap-2">
             <span className="border-2 border-ink bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest">
               MIT licensed
+            </span>
+            <span className="border-2 border-ink bg-lime px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest">
+              AI-native
             </span>
             <span className="border-2 border-ink bg-saffron px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest">
               Tailwind v4
@@ -178,10 +137,13 @@ function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Sero UI is an animated React and Tailwind CSS library with two looks —{" "}
+            Sero UI is an animated React and Tailwind CSS library built for{" "}
+            <strong className="font-black text-ink">AI-assisted development</strong>. You do not
+            copy source code into your project. Your agent installs the package and builds with
+            typed props from the skill file. Two looks —{" "}
             <strong className="font-black text-ink">Lanka Brutal</strong> and{" "}
-            <strong className="font-black text-ink">Clean</strong> — plus agent-ready
-            setup and Sinhala-safe text handling.
+            <strong className="font-black text-ink">Clean</strong> — plus Sinhala-safe text
+            handling.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -474,10 +436,6 @@ function SinhalaSuite() {
             </p>
             <p className="font-sinhala mt-3 text-3xl font-bold leading-relaxed sm:text-4xl">
               ශ්‍රී ලංකාවේ ව්‍යාපාර සඳහා තැනූ පළමු component library.
-            </p>
-            <p className="mt-3 text-sm text-muted">
-              Split into graphemes with Intl.Segmenter, so ක්‍ර, ශ්‍රී and ශ්‍රී ලංකා animate as one
-              unit.
             </p>
           </div>
 

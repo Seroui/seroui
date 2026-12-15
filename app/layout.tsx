@@ -21,7 +21,7 @@ const notoSinhala = Noto_Sans_Sinhala({
 export const metadata: Metadata = {
   title: "Sero UI — Animated React components with Sri Lankan soul",
   description:
-    "An open-source, MIT-licensed animated React and Tailwind CSS component library. Bold and Clean themes, AI-agent native setup, and safe Sinhala text.",
+    "An open-source, MIT-licensed animated React and Tailwind CSS component library built for AI-assisted development. Bold and Clean themes, agent-native setup, and safe Sinhala text.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
