@@ -12,6 +12,10 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-sinhala: var(--font-noto-sinhala), var(--font-geist-sans), sans-serif;
+  --font-sinhala-serif: var(--font-noto-serif-sinhala), var(--font-noto-sinhala),
+    serif;
+  --font-sinhala-display: var(--font-gemunu-libre), var(--font-noto-sinhala),
+    sans-serif;
 }
 
 body {
@@ -85,10 +89,27 @@ body {
   animation: sero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes sero-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sero-letter {
+  display: inline-block;
+  animation: sero-letter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-float,
-  .sero-rise {
+  .sero-rise,
+  .sero-letter {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

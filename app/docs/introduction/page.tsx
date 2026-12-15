@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { CopyCommand } from "../../_components/copy-command";
 import { FileCard } from "../../_components/docs/file-card";
+import { HowItWorks } from "../../_components/docs/how-it-works";
 import { InitDemo } from "../../_components/docs/init-demo";
+import { SinhalaSpecimen } from "../../_components/docs/sinhala-specimen";
 import { ThemePreview } from "../../_components/docs/theme-preview";
 import { Toc } from "../../_components/docs/toc";
 
@@ -17,32 +19,11 @@ const tocItems = [
   { id: "agent-files", label: "Why AI-native?" },
   { id: "how-it-works", label: "How it works" },
   { id: "themes", label: "Two themes" },
-  { id: "localization", label: "Localization" },
+  { id: "localization", label: "Sinhala type" },
   { id: "next", label: "What's next" },
 ];
 
-const badges = ["MIT licensed", "React 19", "Tailwind v4", "AI-native"];
-
-const steps = [
-  {
-    number: "01",
-    title: "Install the package",
-    body: "React, Motion, clsx and tailwind-merge come with it.",
-    code: "npm i @sero-ui/react",
-  },
-  {
-    number: "02",
-    title: "Run the CLI",
-    body: "Agent files, CSS variables and source directives are written for you.",
-    code: "npx sero-ui init",
-  },
-  {
-    number: "03",
-    title: "Let your agent build",
-    body: "It reads SKILL.md, picks real props, and writes components with your theme.",
-    code: '<html data-theme="bold">',
-  },
-];
+const badges = ["MIT licensed", "AI-native", "Typed props"];
 
 const skillFile = `# Sero UI Coding Skill
 
@@ -91,8 +72,7 @@ export default function IntroductionPage() {
             Introduction
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Sero UI is an animated React and Tailwind CSS component library built
-            for{" "}
+            Sero UI is an animated component library built for{" "}
             <strong className="font-black text-ink">
               AI-assisted development
             </strong>
@@ -133,7 +113,8 @@ export default function IntroductionPage() {
             </h2>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
               <p>
-                Sero UI is a component library for React 19 and Tailwind CSS v4.
+                Sero UI is a component library with typed props and two built-in
+                looks.
                 It ships with two looks —{" "}
                 <strong className="font-bold text-ink">Lanka Brutal</strong>, a
                 warm saffron style with thick ink borders and hard shadows, and{" "}
@@ -194,29 +175,7 @@ export default function IntroductionPage() {
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
               How it works
             </h2>
-            <ol className="mt-6 space-y-3">
-              {steps.map((step) => (
-                <li
-                  key={step.number}
-                  className="flex gap-4 border-2 border-ink bg-white p-5 shadow-[4px_4px_0_0_#0a0a0a]"
-                >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center border-2 border-ink bg-saffron font-mono text-sm font-black">
-                    {step.number}
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="text-lg font-black tracking-tight">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">
-                      {step.body}
-                    </p>
-                    <p className="mt-3 overflow-x-auto border-2 border-ink bg-paper px-3 py-2 font-mono text-[11px] whitespace-nowrap">
-                      {step.code}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <HowItWorks />
           </section>
 
           <section id="themes" className="scroll-mt-24">
@@ -234,41 +193,33 @@ export default function IntroductionPage() {
 
           <section id="localization" className="scroll-mt-24">
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-              Localization without compromise
+              Sinhala typography
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">
-              Sero UI is a general-purpose React library. Localization is built
-              in rather than bolted on: text is split by grapheme cluster with{" "}
+              Sinhala letters are not single characters. A reveal that splits by
+              code unit breaks{" "}
+              <span className="font-sinhala text-[15px] font-bold text-ink">
+                ක්‍ර
+              </span>{" "}
+              and{" "}
+              <span className="font-sinhala text-[15px] font-bold text-ink">
+                ශ්‍රී
+              </span>{" "}
+              into loose pieces mid-animation. Sero UI segments by grapheme cluster
+              with{" "}
               <code className="border border-ink/20 bg-white px-1 font-mono text-[13px]">
                 Intl.Segmenter
               </code>
-              , never by character, so complex scripts stay intact. Sinhala,
-              Tamil and English are supported, with optional helpers for NIC,
-              +94 phone numbers and LKR formatting.
+              , so a whole letter moves as one. Type is set in real Sinhala faces,
+              not a Latin fallback:
             </p>
-            <div className="mt-6 border-2 border-ink bg-white p-6 shadow-[6px_6px_0_0_#0a0a0a]">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
-                SinhalaTextReveal · fade
-              </p>
-              <p className="font-sinhala mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">
-                ශ්‍රී ලංකාවේ ව්‍යාපාර සඳහා තැනූ පළමු component library.
-              </p>
-              <p className="mt-3 font-mono text-[11px] text-muted">
-                ක්‍ර · ශ්‍රී · ලංකාව animate as one unit
-              </p>
+            <div className="mt-6">
+              <SinhalaSpecimen />
             </div>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {["Intl.Segmenter", "NIC · +94", "LKR · සිං / த / EN"].map(
-                (item) => (
-                  <span
-                    key={item}
-                    className="border-2 border-ink bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest"
-                  >
-                    {item}
-                  </span>
-                ),
-              )}
-            </div>
+            <p className="mt-4 border-l-4 border-saffron bg-white px-4 py-3 text-sm leading-relaxed text-muted">
+              Sinhala ships today. More scripts land as they are designed, not as
+              an afterthought.
+            </p>
           </section>
 
           <section id="next" className="scroll-mt-24">
@@ -281,8 +232,8 @@ export default function IntroductionPage() {
                   Installation
                 </h2>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-paper/70">
-                  Wire Sero UI into Next.js, Vite or any React 19 app with
-                  Tailwind CSS v4. This page is being written.
+                  Wire Sero UI into your app in a couple of minutes. This page is
+                  being written.
                 </p>
               </div>
               <span className="inline-flex shrink-0 items-center gap-2 self-start border-2 border-paper/30 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-paper/60 sm:self-center">

@@ -16,9 +16,15 @@ export function FileCard({
         </div>
         <span
           aria-hidden
-          className="grid h-6 w-6 shrink-0 place-items-center border-2 border-ink bg-paper text-sm leading-none transition-transform duration-200 group-open:rotate-45"
+          className="grid h-6 w-6 shrink-0 place-items-center border-2 border-ink bg-paper transition-transform duration-200 group-open:rotate-180"
         >
-          +
+          <svg
+            viewBox="0 0 12 8"
+            className="h-2 w-2.5 fill-none stroke-ink stroke-[2]"
+            strokeLinecap="square"
+          >
+            <path d="M1 1.5 6 6.5 11 1.5" />
+          </svg>
         </span>
       </summary>
       <pre className="overflow-x-auto border-t-2 border-ink bg-[#141414] p-4 font-mono text-[11px] leading-relaxed text-paper/85">

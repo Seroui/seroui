@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans_Sinhala } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Gemunu_Libre,
+  Noto_Sans_Sinhala,
+  Noto_Serif_Sinhala,
+} from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,6 +24,18 @@ const notoSinhala = Noto_Sans_Sinhala({
   weight: ["400", "500", "700"],
 });
 
+const notoSerifSinhala = Noto_Serif_Sinhala({
+  variable: "--font-noto-serif-sinhala",
+  subsets: ["sinhala"],
+  weight: ["400", "500", "700"],
+});
+
+const gemunuLibre = Gemunu_Libre({
+  variable: "--font-gemunu-libre",
+  subsets: ["sinhala"],
+  weight: ["400", "500", "700"],
+});
+
 export const metadata: Metadata = {
   title: "Sero UI — Animated React components for AI-assisted development",
   description:
@@ -28,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${notoSinhala.variable} scroll-smooth [scrollbar-gutter:stable]`}
+      className={`${geistSans.variable} ${geistMono.variable} ${notoSinhala.variable} ${notoSerifSinhala.variable} ${gemunuLibre.variable} scroll-smooth [scrollbar-gutter:stable]`}
     >
       <body className="min-h-full font-sans">{children}</body>
     </html>
