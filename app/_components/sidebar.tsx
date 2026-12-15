@@ -65,14 +65,6 @@ function Tick() {
   );
 }
 
-function SoonBadge() {
-  return (
-    <span className="shrink-0 border border-ink/30 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest">
-      soon
-    </span>
-  );
-}
-
 function NavItemRow({
   item,
   active,
@@ -94,7 +86,6 @@ function NavItemRow({
           <FileIcon muted />
           <span className="truncate">{item.label}</span>
         </span>
-        <SoonBadge />
       </span>
     );
   }
@@ -193,12 +184,27 @@ function SidebarPanel({
                     className="ml-[22px] flex flex-col border-l-2 border-ink/20 pb-1"
                   >
                     {group.items.map((item) => (
-                      <NavItemRow
-                        key={item.label}
-                        item={item}
-                        active={!!item.href && item.href === pathname}
-                        onNavigate={onNavigate}
-                      />
+                      <div key={item.label}>
+                        <NavItemRow
+                          item={item}
+                          active={!!item.href && item.href === pathname}
+                          onNavigate={onNavigate}
+                        />
+                        {item.items && item.items.length > 0 && (
+                          <div className="ml-[22px] flex flex-col border-l-2 border-ink/20 pb-1">
+                            {item.items.map((subItem) => (
+                              <NavItemRow
+                                key={subItem.label}
+                                item={subItem}
+                                active={
+                                  !!subItem.href && subItem.href === pathname
+                                }
+                                onNavigate={onNavigate}
+                              />
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     ))}
                   </div>
                 </div>
