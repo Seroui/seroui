@@ -42,7 +42,16 @@ const WEIGHTS = [
 function splitGraphemes(value: string) {
   try {
     const segmenter = new Intl.Segmenter("si", { granularity: "grapheme" });
-    return Array.from(segmenter.segment(value), (part) => part.segment);
+    const clusters: string[] = [];
+    for (const part of segmenter.segment(value)) {
+      const last = clusters[clusters.length - 1];
+      if (last !== undefined && last.endsWith("\u200D")) {
+        clusters[clusters.length - 1] = last + part.segment;
+      } else {
+        clusters.push(part.segment);
+      }
+    }
+    return clusters;
   } catch {
     return Array.from(value);
   }
