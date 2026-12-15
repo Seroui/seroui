@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CopyCommand } from "../../_components/copy-command";
 import { FileCard } from "../../_components/docs/file-card";
+import { HowItWorks } from "../../_components/docs/how-it-works";
 import { InitDemo } from "../../_components/docs/init-demo";
 import { ThemePreview } from "../../_components/docs/theme-preview";
 import { Toc } from "../../_components/docs/toc";
@@ -22,27 +23,6 @@ const tocItems = [
 ];
 
 const badges = ["MIT licensed", "AI-native", "Typed props"];
-
-const steps = [
-  {
-    number: "01",
-    title: "Install the package",
-    body: "Everything it needs is installed with it.",
-    code: "npm i @sero-ui/react",
-  },
-  {
-    number: "02",
-    title: "Run the CLI",
-    body: "Agent files, CSS variables and source directives are written for you.",
-    code: "npx sero-ui init",
-  },
-  {
-    number: "03",
-    title: "Let your agent build",
-    body: "It reads SKILL.md, picks real props, and writes components with your theme.",
-    code: '<html data-theme="bold">',
-  },
-];
 
 const skillFile = `# Sero UI Coding Skill
 
@@ -194,29 +174,7 @@ export default function IntroductionPage() {
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
               How it works
             </h2>
-            <ol className="mt-6 space-y-3">
-              {steps.map((step) => (
-                <li
-                  key={step.number}
-                  className="flex gap-4 border-2 border-ink bg-white p-5 shadow-[4px_4px_0_0_#0a0a0a]"
-                >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center border-2 border-ink bg-saffron font-mono text-sm font-black">
-                    {step.number}
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="text-lg font-black tracking-tight">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">
-                      {step.body}
-                    </p>
-                    <p className="mt-3 overflow-x-auto border-2 border-ink bg-paper px-3 py-2 font-mono text-[11px] whitespace-nowrap">
-                      {step.code}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <HowItWorks />
           </section>
 
           <section id="themes" className="scroll-mt-24">
@@ -234,21 +192,25 @@ export default function IntroductionPage() {
 
           <section id="localization" className="scroll-mt-24">
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-              Localization without compromise
+              Localization, built in
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">
-              Sero UI is a general-purpose React library. Localization is built
-              in rather than bolted on: text is split by grapheme cluster with{" "}
+              Sero UI treats text as text, not as ASCII. Animated reveals split by
+              grapheme cluster with{" "}
               <code className="border border-ink/20 bg-white px-1 font-mono text-[13px]">
                 Intl.Segmenter
               </code>
-              , never by character, so complex scripts stay intact. Sinhala,
-              Tamil and English are supported, with optional helpers for NIC,
-              +94 phone numbers and LKR formatting.
+              , never by character, so Sinhala, Tamil, Arabic and emoji stay whole
+              while they animate. Numbers, dates and currency go through native{" "}
+              <code className="border border-ink/20 bg-white px-1 font-mono text-[13px]">
+                Intl
+              </code>{" "}
+              formatters for the active locale, and layouts respect right-to-left
+              direction without extra setup.
             </p>
             <div className="mt-6 border-2 border-ink bg-white p-6 shadow-[6px_6px_0_0_#0a0a0a]">
               <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
-                SinhalaTextReveal · fade
+                Grapheme-safe reveal · fade
               </p>
               <p className="font-sinhala mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">
                 ශ්‍රී ලංකාවේ ව්‍යාපාර සඳහා තැනූ පළමු component library.
@@ -258,16 +220,19 @@ export default function IntroductionPage() {
               </p>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              {["Intl.Segmenter", "NIC · +94", "LKR · සිං / த / EN"].map(
-                (item) => (
-                  <span
-                    key={item}
-                    className="border-2 border-ink bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest"
-                  >
-                    {item}
-                  </span>
-                ),
-              )}
+              {[
+                "Intl.Segmenter",
+                "Intl.NumberFormat",
+                "RTL aware",
+                "සිං / த / EN",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="border-2 border-ink bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest"
+                >
+                  {item}
+                </span>
+              ))}
             </div>
           </section>
 
