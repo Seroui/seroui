@@ -217,9 +217,7 @@ export default function IntroductionPage() {
             </p>
             <div className="mt-6 border-2 border-ink bg-white p-6 shadow-[6px_6px_0_0_#0a0a0a]">
               <div className="flex items-center gap-2">
-                <span className="grid shrink-0 place-items-center border-2 border-ink bg-paper p-1">
-                  <SriLankaFlag className="h-3.5 w-6" />
-                </span>
+                <SriLankaFlag className="h-4 w-7 shrink-0" />
                 <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
                   Grapheme-safe reveal · fade
                 </p>
