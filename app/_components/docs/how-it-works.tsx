@@ -139,21 +139,33 @@ export function HowItWorks() {
               <p className="mt-1 text-sm leading-relaxed text-muted">
                 {step.body}
               </p>
-              <p className="mt-3 flex items-baseline overflow-x-auto border-2 border-ink bg-paper px-3 py-2 font-mono text-[11px] whitespace-nowrap">
-                <span className="mr-1.5 text-muted">$</span>
-                <span>{text}</span>
-                {isActive && (
-                  <span
-                    aria-hidden
-                    className="ml-0.5 inline-block h-3 w-1.5 animate-pulse bg-ink align-middle motion-reduce:animate-none"
-                  />
-                )}
-                {!text && !isActive && (
-                  <span className="text-muted/40" aria-hidden>
-                    waiting…
+              <div className="mt-3 overflow-hidden border-2 border-ink bg-[#141414]">
+                <div className="flex items-center justify-between border-b border-paper/15 px-3 py-1.5">
+                  <span className="font-mono text-[9px] uppercase tracking-widest text-paper/40">
+                    terminal
                   </span>
-                )}
-              </p>
+                  <span className="flex gap-1" aria-hidden>
+                    <span className="h-1.5 w-1.5 rounded-full bg-paper/25" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-paper/25" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-lime/80" />
+                  </span>
+                </div>
+                <p className="flex items-baseline overflow-x-auto px-3 py-2.5 font-mono text-[11px] leading-relaxed whitespace-nowrap text-paper/85">
+                  <span className="mr-1.5 text-lime">$</span>
+                  <span>{text}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden
+                      className="ml-0.5 inline-block h-3 w-1.5 animate-pulse bg-paper align-middle motion-reduce:animate-none"
+                    />
+                  )}
+                  {!text && !isActive && (
+                    <span className="text-paper/30" aria-hidden>
+                      waiting…
+                    </span>
+                  )}
+                </p>
+              </div>
             </div>
           </li>
         );
