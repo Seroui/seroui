@@ -139,14 +139,11 @@ function SidebarPanel({
         <Link
           href="/docs/introduction"
           onClick={onNavigate}
-          className="flex items-center gap-2"
+          className="flex items-center"
         >
-          <span className="grid h-9 w-9 place-items-center border-2 border-ink bg-saffron text-lg font-black shadow-[3px_3px_0_0_#0a0a0a]">
-            S
-          </span>
-          <span className="text-lg font-black tracking-tight">Sero UI</span>
+          <SeroLogo />
         </Link>
-        {onClose ? (
+        {onClose && (
           <button
             type="button"
             onClick={onClose}
@@ -155,10 +152,6 @@ function SidebarPanel({
           >
             ✕
           </button>
-        ) : (
-          <span className="mt-1 border-2 border-ink bg-lime px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase">
-            v0.1.0
-          </span>
         )}
       </div>
 
@@ -218,6 +211,31 @@ function SidebarPanel({
   );
 }
 
+function SeroLogo({ compact = false }: { compact?: boolean }) {
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <span
+        className={
+          compact
+            ? "text-xl font-black tracking-tight text-ink"
+            : "text-2xl font-black tracking-tight text-ink"
+        }
+      >
+        Sero
+      </span>
+      <span
+        className={
+          compact
+            ? "grid h-7 place-items-center border-2 border-ink bg-saffron px-1.5 text-sm font-black tracking-tight text-ink shadow-[2px_2px_0_0_#0a0a0a]"
+            : "grid h-8 place-items-center border-2 border-ink bg-saffron px-2 text-base font-black tracking-tight text-ink shadow-[3px_3px_0_0_#0a0a0a]"
+        }
+      >
+        UI
+      </span>
+    </span>
+  );
+}
+
 export function Sidebar() {
   const [open, setOpen] = useState(false);
 
@@ -242,11 +260,8 @@ export function Sidebar() {
     <>
       {/* Small screens: compact bar with the menu button */}
       <div className="sticky top-0 z-50 flex items-center justify-between border-b-4 border-ink bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
-        <Link href="/docs/introduction" className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center border-2 border-ink bg-saffron font-black shadow-[2px_2px_0_0_#0a0a0a]">
-            S
-          </span>
-          <span className="font-black tracking-tight">Sero UI</span>
+        <Link href="/docs/introduction" className="flex items-center">
+          <SeroLogo compact />
         </Link>
         <button
           type="button"
