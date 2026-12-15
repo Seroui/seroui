@@ -31,7 +31,7 @@ const FACES: {
   },
 ];
 
-const SENTENCE = "ශ්‍රී ලංකාවේ ව්‍යාපාර සඳහා නිර්මාණය කළ component library එක";
+const SENTENCE = "ඔබේ ඇණවුම අද නොමිලේ ගෙන්වා ගන්න.";
 
 const WEIGHTS = [
   { label: "Regular", className: "font-normal" },
