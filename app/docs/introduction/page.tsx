@@ -3,8 +3,8 @@ import { CopyCommand } from "../../_components/copy-command";
 import { FileCard } from "../../_components/docs/file-card";
 import { HowItWorks } from "../../_components/docs/how-it-works";
 import { InitDemo } from "../../_components/docs/init-demo";
+import { SinhalaSpecimen } from "../../_components/docs/sinhala-specimen";
 import { ThemePreview } from "../../_components/docs/theme-preview";
-import { SriLankaFlag } from "../../_components/docs/sri-lanka-flag";
 import { Toc } from "../../_components/docs/toc";
 
 export const metadata: Metadata = {
@@ -19,17 +19,11 @@ const tocItems = [
   { id: "agent-files", label: "Why AI-native?" },
   { id: "how-it-works", label: "How it works" },
   { id: "themes", label: "Two themes" },
-  { id: "localization", label: "Localization" },
+  { id: "localization", label: "Sinhala type" },
   { id: "next", label: "What's next" },
 ];
 
 const badges = ["MIT licensed", "AI-native", "Typed props"];
-
-const sinhalaSamples = [
-  { label: "Button", value: "දැන් මිලදී ගන්න" },
-  { label: "Price", value: "රු. 1,500.00" },
-  { label: "Date", value: "2026 දෙසැම්බර් 15" },
-];
 
 const skillFile = `# Sero UI Coding Skill
 
@@ -199,70 +193,33 @@ export default function IntroductionPage() {
 
           <section id="localization" className="scroll-mt-24">
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-              Localization, built in
+              Sinhala typography
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">
-              Sero UI treats text as text, not as ASCII. Animated reveals split by
-              grapheme cluster with{" "}
+              Sinhala letters are not single characters. A reveal that splits by
+              code unit breaks{" "}
+              <span className="font-sinhala text-[15px] font-bold text-ink">
+                ක්‍ර
+              </span>{" "}
+              and{" "}
+              <span className="font-sinhala text-[15px] font-bold text-ink">
+                ශ්‍රී
+              </span>{" "}
+              into loose pieces mid-animation. Sero UI segments by grapheme cluster
+              with{" "}
               <code className="border border-ink/20 bg-white px-1 font-mono text-[13px]">
                 Intl.Segmenter
               </code>
-              , never by character, so Sinhala, Tamil, Arabic and emoji stay whole
-              while they animate. Numbers, dates and currency go through native{" "}
-              <code className="border border-ink/20 bg-white px-1 font-mono text-[13px]">
-                Intl
-              </code>{" "}
-              formatters for the active locale, and layouts respect right-to-left
-              direction without extra setup.
+              , so a whole letter moves as one. Type is set in real Sinhala faces,
+              not a Latin fallback:
             </p>
-            <div className="mt-6 border-2 border-ink bg-white p-6 shadow-[6px_6px_0_0_#0a0a0a]">
-              <div className="flex items-center gap-2">
-                <SriLankaFlag className="h-4 w-7 shrink-0" />
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
-                  Grapheme-safe reveal · fade
-                </p>
-              </div>
-              <p className="font-sinhala mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">
-                ශ්‍රී ලංකාවේ ව්‍යාපාර සඳහා තැනූ පළමු component library.
-              </p>
-
-              <dl className="mt-5 grid gap-x-6 gap-y-3 border-t-2 border-ink/10 pt-4 sm:grid-cols-3">
-                {sinhalaSamples.map((sample) => (
-                  <div key={sample.label}>
-                    <dt className="font-mono text-[9px] font-bold uppercase tracking-widest text-muted">
-                      {sample.label}
-                    </dt>
-                    <dd className="font-sinhala mt-1 text-base font-bold leading-snug">
-                      {sample.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              <p className="mt-4 border-t-2 border-ink/10 pt-3 font-mono text-[11px] leading-relaxed text-muted">
-                Whole letters only —{" "}
-                <span className="font-sinhala text-[13px] font-bold text-ink">
-                  ක්‍ර · ශ්‍රී · ලංකාව
-                </span>{" "}
-                never split mid-stroke while animating.
-              </p>
+            <div className="mt-6">
+              <SinhalaSpecimen />
             </div>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {["Intl.Segmenter", "Intl.NumberFormat", "RTL aware"].map(
-                (item) => (
-                  <span
-                    key={item}
-                    className="border-2 border-ink bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest"
-                  >
-                    {item}
-                  </span>
-                ),
-              )}
-              <span className="inline-flex items-center gap-1.5 border-2 border-ink bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest">
-                <SriLankaFlag className="h-3 w-5" />
-                සිංහල · தமிழ் · English
-              </span>
-            </div>
+            <p className="mt-4 border-l-4 border-saffron bg-white px-4 py-3 text-sm leading-relaxed text-muted">
+              Sinhala ships today. More scripts land as they are designed, not as
+              an afterthought.
+            </p>
           </section>
 
           <section id="next" className="scroll-mt-24">

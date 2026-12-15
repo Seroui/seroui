@@ -12,6 +12,10 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-sinhala: var(--font-noto-sinhala), var(--font-geist-sans), sans-serif;
+  --font-sinhala-serif: var(--font-noto-serif-sinhala), var(--font-noto-sinhala),
+    serif;
+  --font-sinhala-display: var(--font-gemunu-libre), var(--font-noto-sinhala),
+    sans-serif;
 }
 
 body {
