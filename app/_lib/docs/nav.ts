@@ -2,6 +2,7 @@ export type NavItem = {
   label: string;
   href?: string;
   status?: "soon";
+  items?: NavItem[];
 };
 
 export type NavGroup = {
@@ -43,7 +44,21 @@ export const navGroups: NavGroup[] = [
   {
     title: "Components",
     items: [
-      { label: "Actions", status: "soon" },
+      {
+        label: "Actions",
+        status: "soon",
+        items: [
+          { label: "Button", href: "/docs/components/actions/buttons" },
+          { label: "Icon Buttons", status: "soon" },
+          { label: "Button Groups", status: "soon" },
+          { label: "Link Button", status: "soon" },
+          { label: "Dropdown Menu", status: "soon" },
+          { label: "Toggle", status: "soon" },
+          { label: "Toggle Group", status: "soon" },
+          { label: "Copy Button", status: "soon" },
+          { label: "Floating Action Button", status: "soon" },
+        ],
+      },
       { label: "Navigation", status: "soon" },
       { label: "Cards & Layout", status: "soon" },
       { label: "Feedback", status: "soon" },
