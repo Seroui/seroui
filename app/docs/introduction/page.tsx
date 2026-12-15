@@ -21,13 +21,13 @@ const tocItems = [
   { id: "next", label: "What's next" },
 ];
 
-const badges = ["MIT licensed", "React 19", "Tailwind v4", "AI-native"];
+const badges = ["MIT licensed", "AI-native", "Typed props"];
 
 const steps = [
   {
     number: "01",
     title: "Install the package",
-    body: "React, Motion, clsx and tailwind-merge come with it.",
+    body: "Everything it needs is installed with it.",
     code: "npm i @sero-ui/react",
   },
   {
@@ -91,8 +91,7 @@ export default function IntroductionPage() {
             Introduction
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Sero UI is an animated React and Tailwind CSS component library built
-            for{" "}
+            Sero UI is an animated component library built for{" "}
             <strong className="font-black text-ink">
               AI-assisted development
             </strong>
@@ -133,7 +132,8 @@ export default function IntroductionPage() {
             </h2>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
               <p>
-                Sero UI is a component library for React 19 and Tailwind CSS v4.
+                Sero UI is a component library with typed props and two built-in
+                looks.
                 It ships with two looks —{" "}
                 <strong className="font-bold text-ink">Lanka Brutal</strong>, a
                 warm saffron style with thick ink borders and hard shadows, and{" "}
@@ -281,8 +281,8 @@ export default function IntroductionPage() {
                   Installation
                 </h2>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-paper/70">
-                  Wire Sero UI into Next.js, Vite or any React 19 app with
-                  Tailwind CSS v4. This page is being written.
+                  Wire Sero UI into your app in a couple of minutes. This page is
+                  being written.
                 </p>
               </div>
               <span className="inline-flex shrink-0 items-center gap-2 self-start border-2 border-paper/30 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-paper/60 sm:self-center">
