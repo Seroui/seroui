@@ -4,7 +4,6 @@ import { FileCard } from "../../_components/docs/file-card";
 import { HowItWorks } from "../../_components/docs/how-it-works";
 import { InitDemo } from "../../_components/docs/init-demo";
 import { SinhalaSpecimen } from "../../_components/docs/sinhala-specimen";
-import { ThemePreview } from "../../_components/docs/theme-preview";
 import { Toc } from "../../_components/docs/toc";
 
 export const metadata: Metadata = {
@@ -18,7 +17,6 @@ const tocItems = [
   { id: "what-is", label: "What is Sero UI?" },
   { id: "agent-files", label: "Why AI-native?" },
   { id: "how-it-works", label: "How it works" },
-  { id: "themes", label: "Two themes" },
   { id: "localization", label: "Sinhala type" },
   { id: "next", label: "What's next" },
 ];
@@ -28,7 +26,6 @@ const badges = ["MIT licensed", "AI-native", "Typed props"];
 const skillFile = `# Sero UI Coding Skill
 
 ## Rules
-- Toggle themes with data-theme="bold" | "clean"
 - Never split Sinhala with .split("")
 - Use Intl.Segmenter for grapheme-safe text
 
@@ -58,7 +55,7 @@ const llmsFile = `# Sero UI
 
 ## Notes
 - Tailwind CSS v4, React 19, MIT licensed
-- Themes: bold (Lanka Brutal) and clean`;
+- Theme: Lanka Brutal`;
 
 export default function IntroductionPage() {
   return (
@@ -113,17 +110,10 @@ export default function IntroductionPage() {
             </h2>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
               <p>
-                Sero UI is a component library with typed props and two built-in
-                looks.
-                It ships with two looks —{" "}
-                <strong className="font-bold text-ink">Lanka Brutal</strong>, a
-                warm saffron style with thick ink borders and hard shadows, and{" "}
-                <strong className="font-bold text-ink">Clean</strong>, a softer
-                teal style for product screens. One{" "}
-                <code className="border border-ink/20 bg-white px-1 font-mono text-[13px]">
-                  data-theme
-                </code>{" "}
-                attribute switches between them.
+                Sero UI is a component library built around the{" "}
+                <strong className="font-bold text-ink">Lanka Brutal</strong>{" "}
+                aesthetic: a warm saffron style with thick ink borders, hard
+                offset shadows, and typed props.
               </p>
               <p>
                 Localization is first-class too: grapheme-safe Sinhala text, NIC
@@ -176,19 +166,6 @@ export default function IntroductionPage() {
               How it works
             </h2>
             <HowItWorks />
-          </section>
-
-          <section id="themes" className="scroll-mt-24">
-            <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-              Two themes, one API
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              Components read the theme from the root element, so switching looks
-              never means a second import. Try it:
-            </p>
-            <div className="mt-6">
-              <ThemePreview />
-            </div>
           </section>
 
           <section id="localization" className="scroll-mt-24">
