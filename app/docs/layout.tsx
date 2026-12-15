@@ -19,7 +19,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
       <footer className="border-t-2 border-ink/10 px-5 py-8 lg:px-10">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-2 font-mono text-[11px] text-muted sm:flex-row">
           <p>© 2026 Sero UI · MIT License</p>
-          <p>Built for AI-assisted development · Made in Sri Lanka</p>
+          <p>Built for AI-assisted development · React 19 · Tailwind v4</p>
         </div>
       </footer>
     </div>

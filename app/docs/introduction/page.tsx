@@ -17,7 +17,7 @@ const tocItems = [
   { id: "agent-files", label: "Why AI-native?" },
   { id: "how-it-works", label: "How it works" },
   { id: "themes", label: "Two themes" },
-  { id: "sinhala", label: "Built for Sri Lanka" },
+  { id: "localization", label: "Localization" },
   { id: "next", label: "What's next" },
 ];
 
@@ -67,7 +67,7 @@ const agentsFile = `## Sero UI
 - Currency: use <LKRFormatter>`;
 
 const llmsFile = `# Sero UI
-> Animated React components with Sri Lankan soul.
+> Animated React components for AI-assisted development.
 
 ## Docs
 - Introduction: /docs/introduction
@@ -145,9 +145,10 @@ export default function IntroductionPage() {
                 attribute switches between them.
               </p>
               <p>
-                It is also built for Sri Lankan products from the start:
-                grapheme-safe Sinhala text, NIC validation, +94 phone numbers,
-                LKR currency formatting, and a tri-lingual switcher.
+                Localization is first-class too: grapheme-safe Sinhala text, NIC
+                validation, +94 phone numbers, LKR formatting and a tri-lingual
+                switcher are available as optional utilities. The core library
+                stays general purpose.
               </p>
             </div>
           </section>
@@ -171,7 +172,7 @@ export default function IntroductionPage() {
               />
               <FileCard
                 name="AGENTS.md"
-                purpose="Always-on project rules. Keeps theme and Sinhala rules in context for every session."
+                purpose="Always-on project rules. Keeps theme and localization rules in context for every session."
                 code={agentsFile}
               />
               <FileCard
@@ -231,17 +232,19 @@ export default function IntroductionPage() {
             </div>
           </section>
 
-          <section id="sinhala" className="scroll-mt-24">
+          <section id="localization" className="scroll-mt-24">
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-              Built for Sri Lanka
+              Localization without compromise
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">
-              Sinhala conjuncts and vowel signs stay whole, because text is split
-              by grapheme cluster with{" "}
+              Sero UI is a general-purpose React library. Localization is built
+              in rather than bolted on: text is split by grapheme cluster with{" "}
               <code className="border border-ink/20 bg-white px-1 font-mono text-[13px]">
                 Intl.Segmenter
               </code>
-              , never by character.
+              , never by character, so complex scripts stay intact. Sinhala,
+              Tamil and English are supported, with optional helpers for NIC,
+              +94 phone numbers and LKR formatting.
             </p>
             <div className="mt-6 border-2 border-ink bg-white p-6 shadow-[6px_6px_0_0_#0a0a0a]">
               <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
@@ -253,6 +256,18 @@ export default function IntroductionPage() {
               <p className="mt-3 font-mono text-[11px] text-muted">
                 ක්‍ර · ශ්‍රී · ලංකාව animate as one unit
               </p>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {["Intl.Segmenter", "NIC · +94", "LKR · සිං / த / EN"].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="border-2 border-ink bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest"
+                  >
+                    {item}
+                  </span>
+                ),
+              )}
             </div>
           </section>
 

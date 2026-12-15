@@ -55,20 +55,20 @@ export function ThemePreview() {
                 : "rounded-lg bg-teal px-5 py-2.5 font-semibold text-white shadow-sm"
             }`}
           >
-            ගෙවන්න
+            Pay now
           </span>
         </div>
 
         <div>
           <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
-            LKRFormatter
+            Price
           </p>
           <p
             className={`mt-3 text-xl transition-all duration-300 ${
               isBold ? "font-black" : "font-semibold text-ink/80"
             }`}
           >
-            රු. 1,500.00
+            $24.00
           </p>
         </div>
       </div>

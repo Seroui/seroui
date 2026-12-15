@@ -2,17 +2,28 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
+const PROMPT = `# Checkout button
+
+Build a checkout button with Sero UI.
+
+- label: "Pay now"
+- variant: brutalist
+- show price`;
+
 const COMMAND = "npx sero-ui init";
-const FILES = [
-  ".claude/skills/sero-ui/SKILL.md",
-  "AGENTS.md",
-  "llms.txt",
+
+const TERMINAL_LINES = [
+  "✓ wrote .claude/skills/sero-ui/SKILL.md",
+  "✓ wrote AGENTS.md and llms.txt",
+  '$ agent "build prompt.md"',
+  "→ reading prompt.md",
+  "→ reading SKILL.md",
+  "✓ created CheckoutButton.tsx",
 ];
 
-const AGENT_CODE = `import { Button, LKRFormatter } from "@sero-ui/react";
-
-<Button variant="brutalist">ගෙවන්න</Button>
-<LKRFormatter value={1500} />`;
+const PREVIEW_CODE = `<Button variant="brutalist">
+  Pay now
+</Button>`;
 
 function wait(ms: number) {
   return new Promise<void>((resolve) => {
@@ -32,196 +43,183 @@ function usePrefersReducedMotion() {
   );
 }
 
+function Cursor() {
+  return (
+    <span
+      aria-hidden
+      className="ml-0.5 inline-block h-3 w-1.5 animate-pulse bg-paper align-middle motion-reduce:animate-none"
+    />
+  );
+}
+
 export function InitDemo() {
-  const [run, setRun] = useState(0);
-  const [step, setStep] = useState(0);
-  const [typed, setTyped] = useState("");
+  const [prompt, setPrompt] = useState("");
+  const [command, setCommand] = useState("");
+  const [lineCount, setLineCount] = useState(0);
+  const [preview, setPreview] = useState(false);
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
     let cancelled = false;
 
-    async function play() {
+    async function loop() {
       await wait(0);
       if (cancelled) return;
 
       if (reduced) {
-        setTyped(COMMAND);
-        setStep(6);
+        setPrompt(PROMPT);
+        setCommand(COMMAND);
+        setLineCount(TERMINAL_LINES.length);
+        setPreview(true);
         return;
       }
 
-      setTyped("");
-      setStep(0);
-      await wait(450);
-      if (cancelled) return;
-
-      for (let index = 1; index <= COMMAND.length; index += 1) {
+      while (!cancelled) {
+        setPrompt("");
+        setCommand("");
+        setLineCount(0);
+        setPreview(false);
+        await wait(700);
         if (cancelled) return;
-        setTyped(COMMAND.slice(0, index));
-        await wait(45);
+
+        for (let index = 1; index <= PROMPT.length; index += 1) {
+          if (cancelled) return;
+          setPrompt(PROMPT.slice(0, index));
+          await wait(18);
+        }
+
+        await wait(450);
+        if (cancelled) return;
+
+        for (let index = 1; index <= COMMAND.length; index += 1) {
+          if (cancelled) return;
+          setCommand(COMMAND.slice(0, index));
+          await wait(45);
+        }
+
+        await wait(300);
+        if (cancelled) return;
+
+        for (let index = 1; index <= TERMINAL_LINES.length; index += 1) {
+          if (cancelled) return;
+          setLineCount(index);
+          await wait(index === 3 ? 550 : 360);
+        }
+
+        if (cancelled) return;
+        setPreview(true);
+        await wait(5000);
       }
-
-      await wait(300);
-      if (cancelled) return;
-      setStep(1);
-
-      await wait(800);
-      if (cancelled) return;
-      setStep(2);
-
-      await wait(1200);
-      if (cancelled) return;
-      setStep(3);
-
-      await wait(1400);
-      if (cancelled) return;
-      setStep(4);
-
-      await wait(900);
-      if (cancelled) return;
-      setStep(5);
-
-      await wait(1500);
-      if (cancelled) return;
-      setStep(6);
     }
 
-    void play();
+    void loop();
     return () => {
       cancelled = true;
     };
-  }, [run, reduced]);
+  }, [reduced]);
 
-  const filesVisible = step >= 2;
-  const agentVisible = step >= 3;
-  const previewVisible = step >= 4;
-  const clean = step >= 5;
+  const promptTyping = prompt.length < PROMPT.length;
+  const commandTyping = !promptTyping && command.length < COMMAND.length;
 
   return (
     <section
       id="demo"
-      aria-label="Animated demo: npx sero-ui init writes agent files and builds a component"
+      aria-label="Animated demo: a prompt file instructs Sero UI init and an agent builds a checkout button"
       className="scroll-mt-24"
     >
       <div className="overflow-hidden border-4 border-ink bg-white shadow-[8px_8px_0_0_#0a0a0a]">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-ink bg-paper px-4 py-2.5">
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest">
-            {COMMAND}
+            Prompt → component
           </p>
-          <button
-            type="button"
-            onClick={() => setRun((value) => value + 1)}
-            className="border-2 border-ink bg-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest transition hover:bg-paper active:translate-x-[1px] active:translate-y-[1px]"
-          >
-            ↻ Replay
-          </button>
+          <span className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
+            <span
+              aria-hidden
+              className="h-1.5 w-1.5 rounded-full bg-teal animate-pulse motion-reduce:animate-none"
+            />
+            auto
+          </span>
         </div>
 
         <div className="grid md:grid-cols-2">
-          <div className="min-h-[240px] bg-ink p-4 font-mono text-[12px] leading-relaxed text-paper/85 sm:text-[13px]">
-            <p className="break-all">
-              <span className="text-lime">$</span>{" "}
-              <span>{typed}</span>
-              {step === 0 && (
-                <span
-                  aria-hidden
-                  className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-paper align-middle motion-reduce:animate-none"
-                />
-              )}
-            </p>
-
-            <p
-              className={`mt-4 text-lime transition-opacity duration-300 ${
-                step >= 1 ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              ✓ wrote 3 agent files
-            </p>
-
-            <ul className="mt-2 space-y-1">
-              {FILES.map((file, index) => (
-                <li
-                  key={file}
-                  style={{ transitionDelay: filesVisible ? `${index * 120}ms` : "0ms" }}
-                  className={`break-all text-paper/60 transition-all duration-300 ${
-                    filesVisible
-                      ? "translate-y-0 opacity-100"
-                      : "translate-y-1 opacity-0"
-                  }`}
-                >
-                  <span className="text-saffron">└</span> {file}
-                </li>
-              ))}
-            </ul>
-
-            <p
-              className={`mt-4 text-paper/40 transition-opacity duration-300 ${
-                step >= 6 ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              ready · replay anytime
-            </p>
-          </div>
-
-          <div className="min-h-[240px] border-t-4 border-ink p-4 md:border-l-4 md:border-t-0">
-            <div className="flex items-center justify-between gap-2">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
-                Agent
-              </p>
-              <span
-                className={`border border-ink/30 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest transition-opacity duration-300 ${
-                  agentVisible ? "opacity-100" : "opacity-0"
-                }`}
-              >
-                reads SKILL.md
+          <div className="flex flex-col border-ink md:border-r-4">
+            <div className="flex items-center justify-between border-b-2 border-paper/15 bg-[#141414] px-4 py-2">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-paper/60">
+                prompt.md
+              </span>
+              <span className="font-mono text-[9px] uppercase tracking-widest text-lime">
+                {promptTyping ? "typing" : "saved"}
               </span>
             </div>
 
-            <pre
-              className={`mt-3 overflow-x-auto whitespace-pre-wrap break-words bg-paper p-3 font-mono text-[10.5px] leading-relaxed text-ink/80 transition-all duration-300 sm:text-[11px] ${
-                agentVisible
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-2 opacity-0"
-              }`}
-            >
-              <code>{AGENT_CODE}</code>
+            <pre className="min-h-[132px] whitespace-pre-wrap break-words bg-[#141414] p-4 font-mono text-[11px] leading-relaxed text-paper/85">
+              <code>{prompt}</code>
+              {promptTyping && <Cursor />}
             </pre>
 
+            <div className="flex-1 border-t-2 border-paper/15 bg-[#141414] px-4 py-3 font-mono text-[11px] leading-relaxed text-paper/85">
+              <p className="mb-2 border-b-2 border-paper/10 pb-2 text-[9px] uppercase tracking-widest text-paper/40">
+                terminal
+              </p>
+              <p className="break-all">
+                <span className="text-lime">$</span> <span>{command}</span>
+                {commandTyping && <Cursor />}
+              </p>
+              <ul className="mt-1.5 space-y-1">
+                {TERMINAL_LINES.slice(0, lineCount).map((line) => (
+                  <li
+                    key={line}
+                    className={`break-all ${
+                      line.startsWith("✓") ? "text-lime" : "text-paper/60"
+                    }`}
+                  >
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex min-h-[300px] flex-col justify-center border-t-4 border-ink p-5 md:border-t-0">
             <div
-              className={`mt-3 border-2 p-4 transition-all duration-300 ${
-                previewVisible
+              className={`transition-all duration-500 ${
+                preview
                   ? "translate-y-0 opacity-100"
-                  : "translate-y-2 opacity-0"
-              } ${clean ? "rounded-xl border-ink/10 shadow-sm" : "border-ink bg-paper"}`}
+                  : "translate-y-3 opacity-0"
+              }`}
             >
-              <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-muted">
-                preview.tsx
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-3">
-                <span
-                  className={`inline-block text-sm transition-all duration-300 ${
-                    clean
-                      ? "rounded-lg bg-teal px-4 py-2 font-semibold text-white shadow-sm"
-                      : "border-2 border-ink bg-saffron px-4 py-2 font-black shadow-[3px_3px_0_0_#0a0a0a]"
-                  }`}
-                >
-                  ගෙවන්න
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
+                  CheckoutButton.tsx
+                </p>
+                <span className="border border-ink/30 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest">
+                  brutalist
                 </span>
-                <span className="text-sm font-bold">රු. 1,500.00</span>
               </div>
-              <p className="mt-2 font-mono text-[9px] uppercase tracking-widest text-muted">
-                data-theme=&quot;{clean ? "clean" : "bold"}&quot;
-              </p>
+
+              <div className="mt-3 border-2 border-ink bg-paper p-5">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
+                  Order total
+                </p>
+                <p className="mt-1 text-2xl font-black tracking-tight">$24.00</p>
+                <span className="mt-4 inline-block border-2 border-ink bg-saffron px-5 py-2.5 text-sm font-black shadow-[4px_4px_0_0_#0a0a0a]">
+                  Pay now
+                </span>
+              </div>
+
+              <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-words border-2 border-ink bg-white p-3 font-mono text-[10.5px] leading-relaxed text-ink/80">
+                <code>{PREVIEW_CODE}</code>
+              </pre>
             </div>
           </div>
         </div>
       </div>
 
-      <p className="sr-only" aria-live="polite">
-        {step >= 6
-          ? "Demo complete. The init command wrote three agent files and the agent built a button and price formatter."
-          : ""}
+      <p className="sr-only">
+        Animated demo: a prompt.md file asks for a checkout button. The agent
+        runs sero-ui init, reads prompt.md and SKILL.md, then creates an English
+        “Pay now” checkout button. The animation loops automatically and is
+        static when reduced motion is enabled.
       </p>
     </section>
   );
