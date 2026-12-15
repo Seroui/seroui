@@ -2,10 +2,11 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-const PROMPT = `# Checkout button
+const PROMPT = `# Checkout card
 
-Build a checkout button with Sero UI.
+Build a checkout card with Sero UI.
 
+- plan: "Pro plan"
 - label: "Pay now"
 - variant: brutalist
 - show price`;
@@ -18,7 +19,7 @@ const TERMINAL_LINES = [
   '$ agent "build prompt.md"',
   "→ reading prompt.md",
   "→ reading SKILL.md",
-  "✓ created CheckoutButton.tsx",
+  "✓ created CheckoutCard.tsx",
 ];
 
 const PREVIEW_STEPS = 3;
@@ -151,7 +152,7 @@ export function InitDemo() {
               </span>
             </div>
 
-            <pre className="h-[150px] overflow-hidden whitespace-pre-wrap break-words bg-[#141414] p-4 font-mono text-[11px] leading-relaxed text-paper/85">
+            <pre className="h-[185px] overflow-hidden whitespace-pre-wrap break-words bg-[#141414] p-4 font-mono text-[11px] leading-relaxed text-paper/85">
               <code>{prompt}</code>
               {promptTyping && <Cursor />}
             </pre>
@@ -181,39 +182,21 @@ export function InitDemo() {
 
           <div className="flex min-h-[320px] items-center justify-center border-t-4 border-ink p-5 md:min-h-0 md:border-t-0">
             <div
-              className={`relative h-[240px] w-full max-w-[320px] transition-all duration-500 ${
+              className={`h-[240px] w-full max-w-[300px] transition-all duration-500 ${
                 show(1)
                   ? "translate-y-0 scale-100 opacity-100"
                   : "translate-y-3 scale-[0.97] opacity-0"
               }`}
             >
-              <span
-                className={`absolute -right-2 -top-3 z-10 rotate-6 border-2 border-ink bg-lime px-2 py-1 font-mono text-[9px] font-black uppercase tracking-widest shadow-[2px_2px_0_0_#0a0a0a] transition-all duration-300 ${
-                  show(3) ? "opacity-100" : "opacity-0"
-                }`}
-              >
-                ready
-              </span>
-
               <div className="flex h-full flex-col border-4 border-ink bg-white shadow-[8px_8px_0_0_#0a0a0a]">
-                <div className="flex items-center gap-3 border-b-4 border-ink bg-ink px-4 py-3 text-paper">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center border-2 border-paper bg-saffron text-sm font-black text-ink">
-                    S
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-black leading-tight">
-                      Sero UI Kit
-                    </p>
-                    <p className="font-mono text-[9px] uppercase tracking-widest text-paper/50">
-                      Order #1042
-                    </p>
-                  </div>
-                  <span className="ml-auto shrink-0 border-2 border-paper/30 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-lime">
-                    v0.1
+                <div className="flex items-center justify-between border-b-4 border-ink bg-paper px-4 py-2">
+                  <p className="text-sm font-black tracking-tight">Checkout</p>
+                  <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-muted">
+                    Secure
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-4">
+                <div className="flex flex-1 flex-col p-4">
                   <div
                     className={`transition-all duration-300 ${
                       show(2)
@@ -221,34 +204,34 @@ export function InitDemo() {
                         : "translate-y-1 opacity-0"
                     }`}
                   >
-                    <div className="flex items-end justify-between gap-3">
+                    <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-muted">
-                          Order total
+                        <p className="text-base font-black leading-tight">
+                          Pro plan
                         </p>
-                        <p className="mt-1 text-3xl font-black leading-none tracking-tight">
-                          $24.00
+                        <p className="mt-0.5 text-xs text-muted">
+                          1 seat · billed monthly
                         </p>
                       </div>
-                      <div className="flex shrink-0 gap-1" aria-hidden>
-                        {["bg-saffron", "bg-lime", "bg-teal", "bg-pink"].map(
-                          (color) => (
-                            <span
-                              key={color}
-                              className={`h-3 w-3 border border-ink ${color}`}
-                            />
-                          ),
-                        )}
-                      </div>
+                      <span className="border border-ink/20 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-widest">
+                        x1
+                      </span>
                     </div>
-                    <p className="mt-3 flex items-center gap-2 font-mono text-[9px] uppercase tracking-widest text-muted">
-                      <span className="h-1.5 w-1.5 bg-lime" aria-hidden />
-                      free shipping · 1 item
-                    </p>
+
+                    <div className="my-3 border-t-2 border-dashed border-ink/20" />
+
+                    <div className="flex items-center justify-between">
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
+                        Total
+                      </p>
+                      <p className="text-2xl font-black tracking-tight">
+                        $24.00
+                      </p>
+                    </div>
                   </div>
 
                   <div
-                    className={`transition-all duration-300 ${
+                    className={`mt-auto transition-all duration-300 ${
                       show(3)
                         ? "translate-y-0 scale-100 opacity-100"
                         : "translate-y-1 scale-95 opacity-0"
@@ -266,9 +249,9 @@ export function InitDemo() {
       </div>
 
       <p className="sr-only">
-        Animated demo: a prompt.md file asks for a checkout button. The agent
-        runs sero-ui init, reads prompt.md and SKILL.md, then generates an
-        English “Pay now” checkout button piece by piece. The animation loops
+        Animated demo: a prompt.md file asks for a checkout card. The agent runs
+        sero-ui init, reads prompt.md and SKILL.md, then generates a standard
+        brutalist checkout card with a “Pay now” button. The animation loops
         automatically and is static when reduced motion is enabled.
       </p>
     </section>
