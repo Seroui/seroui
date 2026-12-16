@@ -28,9 +28,9 @@ export function TypographyDoc() {
 
   return (
     <L10nDocShell
-      title="Sinhala & Tamil Type"
-      description="Grapheme-safe Sinhala & Tamil text reveals powered by Intl.Segmenter + ZWJ conjunct preservation, paired with 18 real script fonts and safe vertical line-height guards."
-      badges={["Intl.Segmenter", "10 Sinhala · 8 Tamil", "WCAG 2.2"]}
+      title="Sinhala, English & Tamil Type"
+      description="Grapheme-safe Sinhala, English & Tamil text reveals powered by Intl.Segmenter + ZWJ conjunct preservation, paired with curated script fonts and safe vertical line-height guards."
+      badges={["Intl.Segmenter", "Sinhala · English · Tamil", "WCAG 2.2"]}
       fileName="HeroHeading.tsx"
       defaultLocale="si"
       tsxCode={({ theme, locale, motion }) => `// <html lang="${locale}" data-theme="${theme}">
@@ -47,7 +47,7 @@ export function HeroHeading() {
     </h1>
   );
 }`}
-      aiSkillMd={`# Sero UI — Sinhala & Tamil Typography Skill
+      aiSkillMd={`# Sero UI — Sinhala, English & Tamil Typography Skill
 
 ## Non-Negotiable Rules
 1. NEVER split Sinhala or Tamil strings with \`.split("")\`. Always use \`<IndicTextReveal>\` or \`splitGraphemes(text, locale)\`.

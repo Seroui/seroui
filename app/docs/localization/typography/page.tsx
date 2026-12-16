@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { TypographyDoc } from "../../../_components/docs/l10n/typography-doc";
 
 export const metadata: Metadata = {
-  title: "Sinhala & Tamil Type",
+  title: "Sinhala, English & Tamil Type",
   description:
-    "Grapheme-safe Sinhala & Tamil text reveals, Intl.Segmenter conjunct protection, and 18 curated script fonts.",
+    "Grapheme-safe Sinhala, English & Tamil text reveals, Intl.Segmenter conjunct protection, and curated tri-lingual typography.",
 };
 
 export default function TypographyPage() {

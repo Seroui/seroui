@@ -5,7 +5,7 @@ import { RotateCcw } from "lucide-react";
 import { transliteratePhonetic } from "@/lib/sero/l10n";
 import { SriLankaFlag } from "./sri-lanka-flag";
 
-type ScriptKey = "si" | "ta";
+type ScriptKey = "si" | "en" | "ta";
 
 type FontOption = {
   key: string;
@@ -30,8 +30,8 @@ const SCRIPTS: Record<
     fonts: FontOption[];
   }
 > = {
-  si: {
-    key: "si",
+    si: {
+      key: "si",
     label: "සිංහල",
     englishName: "Sinhala",
     sentence: "ඔබේ ඇණවුම අද නොමිලේ ගෙන්වා ගන්න.",
@@ -137,6 +137,96 @@ const SCRIPTS: Record<
         utility: "font-sinhala-warna",
         className: "font-sinhala-warna",
         multiWeight: false,
+      },
+    ],
+  },
+  en: {
+    key: "en",
+    label: "English",
+    englishName: "English",
+    sentence: "Get your order delivered free today.",
+    sample: "Sri Lanka",
+    placeholder: "Type custom English text...",
+    fonts: [
+      {
+        key: "sans-en",
+        label: "UI Sans",
+        family: "System Sans",
+        category: "UI Sans",
+        source: "Google Fonts",
+        utility: "font-sans",
+        className: "font-sans",
+        multiWeight: true,
+      },
+      {
+        key: "google-sans-en",
+        label: "Google Sans",
+        family: "Google Sans",
+        category: "Geometric Sans",
+        source: "Google Fonts",
+        utility: "font-sinhala-google",
+        className: "font-sinhala-google",
+        multiWeight: true,
+      },
+      {
+        key: "noto-sans-en",
+        label: "Noto Sans",
+        family: "Noto Sans",
+        category: "Humanist Sans",
+        source: "Google Fonts",
+        utility: "font-sinhala",
+        className: "font-sinhala",
+        multiWeight: true,
+      },
+      {
+        key: "serif-en",
+        label: "Editorial Serif",
+        family: "Noto Serif",
+        category: "Editorial Serif",
+        source: "Google Fonts",
+        utility: "font-sinhala-serif",
+        className: "font-sinhala-serif",
+        multiWeight: true,
+      },
+      {
+        key: "abhaya-en",
+        label: "Abhaya Libre",
+        family: "Abhaya Libre",
+        category: "Book Serif",
+        source: "Google Fonts",
+        utility: "font-sinhala-abhaya",
+        className: "font-sinhala-abhaya",
+        multiWeight: true,
+      },
+      {
+        key: "gemunu-en",
+        label: "Gemunu Libre",
+        family: "Gemunu Libre",
+        category: "Squarish Display",
+        source: "Google Fonts",
+        utility: "font-sinhala-display",
+        className: "font-sinhala-display",
+        multiWeight: true,
+      },
+      {
+        key: "stencil-en",
+        label: "Stick No Bills",
+        family: "Stick No Bills",
+        category: "Galle Stencil",
+        source: "Google Fonts",
+        utility: "font-sinhala-stencil",
+        className: "font-sinhala-stencil",
+        multiWeight: true,
+      },
+      {
+        key: "mono-en",
+        label: "JetBrains Mono",
+        family: "Monospace",
+        category: "Monospace",
+        source: "Google Fonts",
+        utility: "font-mono",
+        className: "font-mono",
+        multiWeight: true,
       },
     ],
   },
@@ -318,10 +408,12 @@ export function SinhalaSpecimen() {
     Record<ScriptKey, string>
   >({
     si: SCRIPTS.si.fonts[0].key,
+    en: SCRIPTS.en.fonts[0].key,
     ta: SCRIPTS.ta.fonts[0].key,
   });
   const [customText, setCustomText] = useState<Record<ScriptKey, string>>({
     si: "",
+    en: "",
     ta: "",
   });
   const [replayCount, setReplayCount] = useState(0);
@@ -335,7 +427,9 @@ export function SinhalaSpecimen() {
 
   const rawCustom = customText[script].trim();
   const displaySentence = rawCustom
-    ? transliteratePhonetic(rawCustom, script)
+    ? script === "en"
+      ? rawCustom
+      : transliteratePhonetic(rawCustom, script)
     : currentScript.sentence;
 
   const chooseFont = (fontKey: string) => {
@@ -349,7 +443,7 @@ export function SinhalaSpecimen() {
         <div className="flex items-center gap-2">
           <SriLankaFlag className="h-4 w-7 shrink-0" />
           <p className="font-mono text-[10px] font-bold uppercase tracking-widest">
-            Sinhala &amp; Tamil type
+            Sinhala, English &amp; Tamil type
           </p>
           <span className="border border-ink/30 bg-paper px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-muted">
             {currentScript.fonts.length} fonts
@@ -362,7 +456,7 @@ export function SinhalaSpecimen() {
             aria-label="Script"
             className="flex border-2 border-ink"
           >
-            {(["si", "ta"] as const).map((key) => (
+            {(["si", "en", "ta"] as const).map((key) => (
               <button
                 key={key}
                 type="button"

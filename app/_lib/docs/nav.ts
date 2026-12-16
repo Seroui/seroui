@@ -178,7 +178,7 @@ export const navGroups: NavGroup[] = [
   {
     title: "Sri Lankan Localization",
     items: [
-      { label: "Sinhala & Tamil Type", href: "/docs/localization/typography" },
+      { label: "Sinhala, English & Tamil Type", href: "/docs/localization/typography" },
       { label: "Singlish & Tanglish Input", href: "/docs/localization/singlish-input" },
       { label: "NIC & +94 Phone", href: "/docs/localization/nic-phone" },
       { label: "LKR Currency", href: "/docs/localization/lkr-currency" },
