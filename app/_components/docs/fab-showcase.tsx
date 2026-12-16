@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion as m } from "motion/react";
 import {
   ArrowUp,
   Mail,
@@ -40,30 +41,6 @@ export function FabShowcase({
         <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
           Interactive Preview
         </span>
-        <div className="flex items-center gap-2.5">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
-            Motion
-          </span>
-          <div className="flex border-2 border-ink bg-white">
-            {[
-              { label: "On", value: true },
-              { label: "Off", value: false },
-            ].map((opt) => (
-              <button
-                key={opt.label}
-                type="button"
-                onClick={() => onMotionChange(opt.value)}
-                className={`px-3 py-1 font-mono text-xs font-bold uppercase transition ${
-                  motion === opt.value
-                    ? "bg-saffron text-ink"
-                    : "text-ink/70 hover:text-ink"
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
 
       <div className="space-y-8 p-6">
@@ -156,41 +133,55 @@ export function FabShowcase({
               Speed-Dial FAB
             </p>
             <div className="flex min-h-[210px] flex-col items-end justify-end">
-              {dialOpen && (
-                <div className="mb-3 flex flex-col items-end gap-2">
-                  {[
-                    { label: "WhatsApp", icon: <MessageCircle className="h-4 w-4" />, bg: "bg-emerald-300" },
-                    { label: "Call", icon: <Phone className="h-4 w-4" />, bg: "bg-sky-300" },
-                    { label: "Email", icon: <Mail className="h-4 w-4" />, bg: "bg-amber-300" },
-                    { label: "Map", icon: <MapPin className="h-4 w-4" />, bg: "bg-rose-300" },
-                  ].map((act) => (
-                    <button
-                      key={act.label}
-                      type="button"
-                      onClick={() => setDialOpen(false)}
-                      className={`inline-flex items-center gap-2 ${motionCls}`}
-                    >
-                      <span className="border-2 border-ink bg-white px-2 py-0.5 text-xs font-bold shadow-[2px_2px_0_0_#0a0a0a]">
-                        {act.label}
-                      </span>
-                      <span
-                        className={`grid h-10 w-10 place-items-center rounded-full border-2 border-ink ${act.bg} text-ink shadow-[2px_2px_0_0_#0a0a0a]`}
+              <AnimatePresence>
+                {dialOpen && (
+                  <div className="mb-3 flex flex-col items-end gap-2">
+                    {[
+                      { label: "WhatsApp", icon: <MessageCircle className="h-4 w-4" />, bg: "bg-emerald-300" },
+                      { label: "Call", icon: <Phone className="h-4 w-4" />, bg: "bg-sky-300" },
+                      { label: "Email", icon: <Mail className="h-4 w-4" />, bg: "bg-amber-300" },
+                      { label: "Map", icon: <MapPin className="h-4 w-4" />, bg: "bg-rose-300" },
+                    ].map((act, idx) => (
+                      <m.button
+                        key={act.label}
+                        type="button"
+                        initial={{ opacity: 0, y: 14, scale: 0.85 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 10, scale: 0.85 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 22,
+                          delay: idx * 0.04,
+                        }}
+                        onClick={() => setDialOpen(false)}
+                        className="inline-flex items-center gap-2"
                       >
-                        {act.icon}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
-              <button
+                        <span className="border-2 border-ink bg-white px-2 py-0.5 text-xs font-bold shadow-[2px_2px_0_0_#0a0a0a]">
+                          {act.label}
+                        </span>
+                        <span
+                          className={`grid h-10 w-10 place-items-center rounded-full border-2 border-ink ${act.bg} text-ink shadow-[2px_2px_0_0_#0a0a0a]`}
+                        >
+                          {act.icon}
+                        </span>
+                      </m.button>
+                    ))}
+                  </div>
+                )}
+              </AnimatePresence>
+              <m.button
                 type="button"
                 aria-label={dialOpen ? "Close quick actions" : "Open quick actions"}
                 aria-expanded={dialOpen}
                 onClick={() => setDialOpen((o) => !o)}
-                className={`grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-violet-300 text-ink shadow-[4px_4px_0_0_#0a0a0a] ${motionCls}`}
+                animate={{ rotate: dialOpen ? 135 : 0 }}
+                whileTap={{ scale: 0.92 }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                className="grid h-14 w-14 place-items-center rounded-full border-2 border-ink bg-violet-300 text-ink shadow-[4px_4px_0_0_#0a0a0a]"
               >
-                {dialOpen ? <X className="h-6 w-6" /> : <Plus className="h-6 w-6" />}
-              </button>
+                <Plus className="h-6 w-6" />
+              </m.button>
             </div>
           </div>
 

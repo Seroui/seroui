@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { AnimatePresence, motion as fm } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -49,18 +50,35 @@ function MegaMenuPreview({ motion }: { motion: boolean }) {
         Products
         <ChevronDown className={`h-4 w-4 ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && (
-        <div className="grid gap-4 border-2 border-ink bg-paper p-4 shadow-[4px_4px_0_0_#0a0a0a] sm:grid-cols-3">
-          {["UI Kit", "CLI Scaffolder", "AI Skills"].map((col) => (
-            <div key={col} className="border-2 border-ink bg-white p-3">
-              <p className="font-mono text-xs font-black uppercase">{col}</p>
-              <p className="mt-1 text-xs text-ink/70">
-                Brutalist components &amp; typed props.
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
+      <AnimatePresence>
+        {open && (
+          <fm.div
+            initial={{ opacity: 0, y: -8, rotateX: -12 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
+            exit={{ opacity: 0, y: -8, rotateX: -12 }}
+            transition={{ type: "spring", stiffness: 360, damping: 24 }}
+            className="grid gap-4 border-2 border-ink bg-paper p-4 shadow-[4px_4px_0_0_#0a0a0a] sm:grid-cols-3"
+          >
+            {[
+              { name: "UI Kit", bg: "bg-sky-200", desc: "40+ brutalist React blocks." },
+              { name: "CLI Scaffolder", bg: "bg-rose-200", desc: "Zero-config setup in seconds." },
+              { name: "AI Skills", bg: "bg-violet-200", desc: "Ready-to-paste agent specs." },
+            ].map((col, idx) => (
+              <fm.div
+                key={col.name}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.05, type: "spring", stiffness: 380, damping: 22 }}
+                whileHover={{ y: -4 }}
+                className={`border-2 border-ink ${col.bg} p-3 shadow-[3px_3px_0_0_#0a0a0a]`}
+              >
+                <p className="font-mono text-xs font-black uppercase">{col.name}</p>
+                <p className="mt-1 text-xs font-medium text-ink/80">{col.desc}</p>
+              </fm.div>
+            ))}
+          </fm.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -360,10 +378,10 @@ export const navCatalog: Record<string, NavDocConfig> = {
   "drawer-navigation": simpleConfig("Drawer Navigation", "Slide-in left or right navigation panel.", "DrawerNav", (m) => <DrawerNavPreview motion={m} />),
   sidebar: simpleConfig("Sidebar", "Collapsible grouped sidebar with mini icon mode.", "Sidebar", () => <SidebarPreview />),
   "route-tabs": simpleConfig("Route Tabs", "URL-synced navigation tabs for sub-pages.", "RouteTabs", () => (
-    <div className="flex gap-2 border-b-2 border-ink pb-2 text-xs font-bold">
-      <span className="border-2 border-ink bg-saffron px-3 py-1">General</span>
-      <span className="px-3 py-1 text-ink/60">Security</span>
-      <span className="px-3 py-1 text-ink/60">Billing</span>
+    <div className="flex flex-wrap gap-2 border-b-2 border-ink pb-2.5 text-xs font-bold">
+      <span className="border-2 border-ink bg-saffron px-3.5 py-1.5 shadow-[2px_2px_0_0_#0a0a0a]">General</span>
+      <span className="border-2 border-ink bg-sky-200 px-3.5 py-1.5">Security</span>
+      <span className="border-2 border-ink bg-rose-200 px-3.5 py-1.5">Billing</span>
     </div>
   )),
   pagination: simpleConfig("Pagination", "Numbered page navigation with previous and next controls.", "Pagination", () => <PaginationPreview />),
@@ -391,19 +409,34 @@ export const navCatalog: Record<string, NavDocConfig> = {
     </div>
   )),
   "bottom-navigation": simpleConfig("Bottom Navigation", "Mobile tab bar with icons and badges.", "BottomNav", () => (
-    <div className="flex max-w-xs justify-around border-2 border-ink bg-white py-2 shadow-[3px_3px_0_0_#0a0a0a]">
-      <Home className="h-5 w-5" />
-      <LayoutGrid className="h-5 w-5" />
-      <Bell className="h-5 w-5" />
-      <User className="h-5 w-5" />
+    <div className="flex max-w-xs justify-around border-2 border-ink bg-paper p-2 shadow-[4px_4px_0_0_#0a0a0a]">
+      <span className="grid h-10 w-10 place-items-center border-2 border-ink bg-saffron shadow-[2px_2px_0_0_#0a0a0a]"><Home className="h-5 w-5" /></span>
+      <span className="grid h-10 w-10 place-items-center border-2 border-ink bg-sky-200"><LayoutGrid className="h-5 w-5" /></span>
+      <span className="relative grid h-10 w-10 place-items-center border-2 border-ink bg-rose-200">
+        <Bell className="h-5 w-5" />
+        <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border border-ink bg-lime" />
+      </span>
+      <span className="grid h-10 w-10 place-items-center border-2 border-ink bg-violet-200"><User className="h-5 w-5" /></span>
     </div>
   )),
-  dock: simpleConfig("Dock", "Icon bar with brutalist hover lift.", "Dock", (m) => (
-    <div className="inline-flex gap-2 border-2 border-ink bg-paper p-2 shadow-[3px_3px_0_0_#0a0a0a]">
-      {[<Home key="h" className="h-4 w-4" />, <Search key="s" className="h-4 w-4" />, <Settings key="st" className="h-4 w-4" />].map((ic, i) => (
-        <button key={i} type="button" className={`grid h-10 w-10 place-items-center border-2 border-ink bg-white ${m ? "transition hover:-translate-y-1" : ""}`}>
-          {ic}
-        </button>
+  dock: simpleConfig("Dock", "Icon bar with spring hover magnification.", "Dock", () => (
+    <div className="inline-flex gap-2.5 border-2 border-ink bg-paper p-2.5 shadow-[4px_4px_0_0_#0a0a0a]">
+      {[
+        { ic: <Home className="h-4 w-4" />, bg: "bg-sky-300" },
+        { ic: <Search className="h-4 w-4" />, bg: "bg-saffron" },
+        { ic: <Compass className="h-4 w-4" />, bg: "bg-emerald-300" },
+        { ic: <Settings className="h-4 w-4" />, bg: "bg-violet-300" },
+      ].map((item, i) => (
+        <fm.button
+          key={i}
+          type="button"
+          whileHover={{ scale: 1.28, y: -8 }}
+          whileTap={{ scale: 0.95 }}
+          transition={{ type: "spring", stiffness: 450, damping: 18 }}
+          className={`grid h-11 w-11 place-items-center border-2 border-ink ${item.bg} shadow-[2px_2px_0_0_#0a0a0a]`}
+        >
+          {item.ic}
+        </fm.button>
       ))}
     </div>
   )),
