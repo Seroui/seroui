@@ -12,6 +12,7 @@ export function TabsShowcase({
 }) {
   const [tab, setTab] = useState<"Overview" | "Tokens" | "Examples">("Overview");
   const [pillTab, setPillTab] = useState<"All" | "New" | "Popular">("All");
+  const [vTab, setVTab] = useState<"Profile" | "Billing" | "Alerts">("Profile");
   const motionCls = motion ? "transition duration-150" : "transition-none";
 
   return (
@@ -104,6 +105,35 @@ export function TabsShowcase({
                 </span>
               </button>
             ))}
+          </div>
+        </div>
+
+        <div>
+          <p className="mb-2.5 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
+            Vertical Settings Tabs
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <div role="tablist" aria-orientation="vertical" className="flex flex-row gap-1.5 sm:w-36 sm:flex-col">
+              {(["Profile", "Billing", "Alerts"] as const).map((vt) => (
+                <button
+                  key={vt}
+                  type="button"
+                  role="tab"
+                  aria-selected={vTab === vt}
+                  onClick={() => setVTab(vt)}
+                  className={`border-2 border-ink px-3 py-1.5 text-left text-xs font-bold ${
+                    vTab === vt ? "bg-violet-300 shadow-[2px_2px_0_0_#0a0a0a]" : "bg-white hover:bg-paper"
+                  }`}
+                >
+                  {vt}
+                </button>
+              ))}
+            </div>
+            <div className="flex-1 border-2 border-ink bg-paper p-3 text-xs font-bold">
+              {vTab === "Profile" && "Edit display name, avatar, and Sinhala bio."}
+              {vTab === "Billing" && "Manage LKR invoices and payment methods."}
+              {vTab === "Alerts" && "Configure email, SMS, and WhatsApp notifications."}
+            </div>
           </div>
         </div>
       </div>
