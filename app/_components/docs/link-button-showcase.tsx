@@ -1,6 +1,16 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, Download, Mail, Phone } from "lucide-react";
+import { useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Download,
+  Mail,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 
 export function LinkButtonShowcase({
   motion,
@@ -9,7 +19,15 @@ export function LinkButtonShowcase({
   motion: boolean;
   onMotionChange: (m: boolean) => void;
 }) {
+  const [downloaded, setDownloaded] = useState(false);
   const motionCls = motion ? "transition duration-200" : "transition-none";
+
+  const handleDownloadDemo = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (downloaded) return;
+    setDownloaded(true);
+    setTimeout(() => setDownloaded(false), 1600);
+  };
 
   return (
     <div className="border-2 border-ink bg-white shadow-[4px_4px_0_0_#0a0a0a]">
@@ -17,7 +35,6 @@ export function LinkButtonShowcase({
         <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
           Interactive Preview
         </span>
-
         <div className="flex items-center gap-2.5">
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
             Motion
@@ -44,11 +61,11 @@ export function LinkButtonShowcase({
         </div>
       </div>
 
-      <div className="space-y-6 p-6">
-        {/* Inline text link */}
-        <div>
-          <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-            Text Link (Inline)
+      <div className="space-y-7 p-6">
+        {/* 1. Text Links */}
+        <div className="space-y-3">
+          <p className="font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
+            1. Text Links
           </p>
           <p className="text-sm text-ink/80">
             Read the{" "}
@@ -58,16 +75,26 @@ export function LinkButtonShowcase({
             >
               theming guidelines
             </a>{" "}
-            before customizing tokens.
+            or check{" "}
+            <a
+              href="#props"
+              className={`inline-flex items-center gap-1.5 font-bold underline underline-offset-4 hover:bg-sky-200 ${motionCls}`}
+            >
+              Changelog
+              <span className="border border-ink bg-lime px-1.5 py-0.5 font-mono text-[10px] font-black uppercase no-underline">
+                New
+              </span>
+            </a>{" "}
+            ·{" "}
+            <span
+              aria-disabled="true"
+              className="cursor-not-allowed font-bold text-ink/40 line-through"
+            >
+              Deprecated
+            </span>
           </p>
-        </div>
 
-        {/* Standalone + Back + External */}
-        <div className="flex flex-wrap items-center gap-6">
-          <div>
-            <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-              Standalone Link
-            </p>
+          <div className="flex flex-wrap items-center gap-6 pt-1">
             <a
               href="#usage"
               className={`group inline-flex items-center gap-1.5 px-1 text-sm font-bold text-ink underline underline-offset-4 hover:bg-sky-200 ${motionCls}`}
@@ -79,12 +106,7 @@ export function LinkButtonShowcase({
                 }`}
               />
             </a>
-          </div>
 
-          <div>
-            <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-              Back Link
-            </p>
             <a
               href="#preview"
               className={`group inline-flex items-center gap-1.5 text-sm font-bold text-ink underline-offset-4 hover:underline ${motionCls}`}
@@ -97,29 +119,13 @@ export function LinkButtonShowcase({
               Back to shop
             </a>
           </div>
-
-          <div>
-            <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-              External Link
-            </p>
-            <a
-              href="https://nextjs.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1 px-1 text-sm font-bold text-ink underline underline-offset-4 hover:bg-lime ${motionCls}`}
-            >
-              Next.js Docs
-              <ArrowUpRight className="h-4 w-4" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </div>
         </div>
 
-        {/* Nav link + Download + Email/Phone */}
+        {/* 2. Navigation Links */}
         <div className="flex flex-wrap items-center gap-6">
           <div>
             <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-              Nav Link (Active)
+              2. Nav Link (Active)
             </p>
             <nav className="flex items-center gap-2">
               <a
@@ -140,46 +146,84 @@ export function LinkButtonShowcase({
 
           <div>
             <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-              Download Link
+              Skip Link (Focus-visible)
             </p>
             <a
               href="#usage"
-              download
-              className={`inline-flex items-center gap-2 border-2 border-ink bg-white px-3 py-1.5 text-xs font-bold hover:bg-paper ${motionCls}`}
+              className="inline-block border-2 border-ink bg-lime px-3 py-1.5 font-mono text-xs font-bold text-ink shadow-[2px_2px_0_0_#0a0a0a]"
             >
-              <Download className="h-3.5 w-3.5" />
-              brand-kit.zip (2.4 MB)
+              Skip to content
             </a>
-          </div>
-
-          <div>
-            <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-              Email &amp; Phone
-            </p>
-            <div className="flex items-center gap-4 text-sm font-bold">
-              <a
-                href="mailto:hello@seroui.dev"
-                className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-indigo-600"
-              >
-                <Mail className="h-3.5 w-3.5" />
-                hello@seroui.dev
-              </a>
-              <a
-                href="tel:+94112345678"
-                className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-indigo-600"
-              >
-                <Phone className="h-3.5 w-3.5" />
-                +94 11 234 5678
-              </a>
-            </div>
           </div>
         </div>
 
-        {/* Button-style CTA + Sinhala */}
-        <div className="flex flex-wrap items-center gap-8">
+        {/* 3. External & Special */}
+        <div className="space-y-3">
+          <p className="font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
+            3. External &amp; Special
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="https://nextjs.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1 px-1 text-sm font-bold text-ink underline underline-offset-4 hover:bg-lime ${motionCls}`}
+            >
+              Next.js Docs
+              <ArrowUpRight className="h-4 w-4" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+
+            <a
+              href="#usage"
+              onClick={handleDownloadDemo}
+              className={`inline-flex items-center gap-2 border-2 border-ink px-3 py-1.5 text-xs font-bold ${motionCls} ${
+                downloaded
+                  ? "bg-emerald-300 text-ink shadow-[2px_2px_0_0_#0a0a0a]"
+                  : "bg-white hover:bg-paper"
+              }`}
+            >
+              {downloaded ? (
+                <Check className={`h-3.5 w-3.5 ${motion ? "scale-110 transition-transform" : ""}`} />
+              ) : (
+                <Download className="h-3.5 w-3.5" />
+              )}
+              {downloaded ? "Downloaded!" : "brand-kit.zip (2.4 MB)"}
+            </a>
+
+            <a
+              href="https://wa.me/94771234567"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1.5 border-2 border-ink bg-emerald-300 px-3 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0_0_#0a0a0a] ${motionCls}`}
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              WhatsApp
+            </a>
+
+            <a
+              href="mailto:hello@seroui.dev"
+              className="inline-flex items-center gap-1.5 text-sm font-bold underline underline-offset-4 hover:bg-sky-200"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              hello@seroui.dev
+            </a>
+
+            <a
+              href="tel:+94112345678"
+              className="inline-flex items-center gap-1.5 text-sm font-bold underline underline-offset-4 hover:bg-sky-200"
+            >
+              <Phone className="h-3.5 w-3.5" />
+              +94 11 234 5678
+            </a>
+          </div>
+        </div>
+
+        {/* 4. Button-Style, Card Link & Sinhala */}
+        <div className="flex flex-wrap items-center gap-6">
           <div>
             <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-              Button-Style Link (CTA)
+              4. Button-Style CTA
             </p>
             <a
               href="#usage"
@@ -190,12 +234,25 @@ export function LinkButtonShowcase({
             </a>
           </div>
 
-          <div>
-            <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-              Sinhala Link (underline-offset-4)
+          <div className="relative border-2 border-ink bg-paper p-3 shadow-[3px_3px_0_0_#0a0a0a] hover:bg-saffron/30">
+            <p className="font-mono text-[10px] font-bold uppercase text-ink/60">
+              Card Link
             </p>
             <a
               href="#usage"
+              className="text-sm font-black text-ink after:absolute after:inset-0"
+            >
+              Explore Components →
+            </a>
+          </div>
+
+          <div>
+            <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
+              Sinhala (underline-offset-4)
+            </p>
+            <a
+              href="#usage"
+              hrefLang="si"
               className={`text-sm font-bold text-ink underline underline-offset-4 hover:bg-saffron ${motionCls}`}
             >
               සම්පූර්ණ ලියකියවිලි කියවන්න →

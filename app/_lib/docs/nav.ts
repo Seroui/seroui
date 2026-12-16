@@ -51,7 +51,7 @@ export const navGroups: NavGroup[] = [
           { label: "Button", href: "/docs/components/actions/buttons" },
           { label: "Icon Buttons", href: "/docs/components/actions/icon-buttons" },
           { label: "Button Groups", href: "/docs/components/actions/button-groups" },
-          { label: "Link Button", href: "/docs/components/actions/link-button" },
+          { label: "Link Buttons", href: "/docs/components/actions/link-button" },
           { label: "Dropdown Menu", href: "/docs/components/actions/dropdown-menu" },
           { label: "Toggle", href: "/docs/components/actions/toggle" },
           { label: "Toggle Group", href: "/docs/components/actions/toggle-group" },
