@@ -122,8 +122,8 @@ export function NICInput({
             style={{
               borderWidth: "var(--sero-border-width)",
               borderColor: "var(--sero-border-color)",
-              borderRadius: "var(--sero-radius-card)",
-              backgroundColor: "var(--sero-bg-canvas)",
+              borderRadius: "var(--sero-radius-control)",
+              backgroundColor: "var(--sero-bg-subtle)",
             }}
             className="grid grid-cols-2 gap-3 border p-3.5 sm:grid-cols-4"
           >

@@ -92,7 +92,7 @@ export function SinglishInput({
                 borderWidth: "var(--sero-border-width)",
                 borderColor: "var(--sero-border-color)",
                 borderRadius: "var(--sero-radius-control)",
-                backgroundColor: "var(--sero-bg-surface)",
+                backgroundColor: "var(--sero-bg-subtle)",
               }}
               className="inline-flex border p-0.5"
             >
@@ -111,7 +111,7 @@ export function SinglishInput({
                             backgroundColor: "var(--sero-accent)",
                             color: "var(--sero-accent-fg)",
                             borderRadius:
-                              "calc(var(--sero-radius-control) * 0.65)",
+                              "max(0px, calc(var(--sero-radius-control) - 3px))",
                           }
                         : { color: "var(--sero-fg-primary)" }
                     }
@@ -164,7 +164,7 @@ export function SinglishInput({
           borderWidth: "var(--sero-border-width)",
           borderColor: "var(--sero-border-color)",
           borderRadius: "var(--sero-radius-control)",
-          backgroundColor: "var(--sero-bg-canvas)",
+          backgroundColor: "var(--sero-bg-subtle)",
         }}
         className="flex items-center justify-between gap-3 border px-3.5 py-2.5"
       >
@@ -200,6 +200,7 @@ export function SinglishInput({
             borderRadius: "var(--sero-radius-control)",
             backgroundColor: "var(--sero-accent)",
             color: "var(--sero-accent-fg)",
+            boxShadow: "var(--sero-shadow-accent)",
           }}
           className="inline-flex min-h-9 shrink-0 items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider transition disabled:opacity-40"
         >

@@ -188,29 +188,56 @@ export function ThemePreview() {
         </div>
       </div>
 
-      <div className="border-t-2 border-ink bg-paper p-5">
+      <div
+        data-theme={theme}
+        style={{
+          backgroundColor: "var(--sero-bg-canvas)",
+          color: "var(--sero-fg-primary)",
+        }}
+        className="border-t-2 border-ink p-5 transition-colors duration-300"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
-            Component preview
+          <p
+            style={{ color: "var(--sero-fg-muted)" }}
+            className="font-mono text-[10px] font-bold uppercase tracking-widest"
+          >
+            {isBold ? "Lanka Brutal · Bold" : "Ceylon Editorial · Clean"}
           </p>
+          {!isBold && (
+            <span className="rounded-full border border-[#b45309]/20 bg-[#b45309]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-[#92400e]">
+              Warm Stone · Layered Depth
+            </span>
+          )}
         </div>
 
         <div
-          className={`mt-5 grid gap-5 border-2 p-5 transition-all duration-300 sm:grid-cols-2 ${
-            isBold
-              ? "border-ink bg-white"
-              : "rounded-2xl border-ink/10 bg-white shadow-sm"
-          }`}
+          style={{
+            borderWidth: "var(--sero-border-width)",
+            borderColor: "var(--sero-border-color)",
+            borderRadius: "var(--sero-radius-card)",
+            backgroundColor: "var(--sero-bg-surface)",
+            boxShadow: "var(--sero-shadow-card)",
+          }}
+          className="mt-5 grid gap-5 border p-5 transition-all duration-300 sm:grid-cols-2"
         >
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
+            <p
+              style={{ color: "var(--sero-fg-muted)" }}
+              className="font-mono text-[10px] font-bold uppercase tracking-widest"
+            >
               Button
             </p>
             <span
-              className={`mt-3 inline-flex items-center gap-2 text-sm transition-all duration-300 ${
-                isBold
-                  ? "border-2 border-ink bg-saffron px-5 py-2.5 font-black text-ink shadow-[4px_4px_0_0_#0a0a0a]"
-                  : "rounded-lg bg-teal-clean px-5 py-2.5 font-semibold text-white shadow-sm"
+              style={{
+                borderWidth: "var(--sero-border-width)",
+                borderColor: isBold ? "var(--sero-border-color)" : "transparent",
+                borderRadius: "var(--sero-radius-control)",
+                backgroundColor: "var(--sero-accent)",
+                color: "var(--sero-accent-fg)",
+                boxShadow: "var(--sero-shadow-accent)",
+              }}
+              className={`mt-3 inline-flex items-center gap-2 border px-5 py-2.5 text-sm transition-all duration-300 ${
+                isBold ? "font-black" : "font-semibold tracking-[-0.01em]"
               }`}
             >
               <span>
@@ -231,12 +258,15 @@ export function ThemePreview() {
           </div>
 
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted">
+            <p
+              style={{ color: "var(--sero-fg-muted)" }}
+              className="font-mono text-[10px] font-bold uppercase tracking-widest"
+            >
               Price
             </p>
             <p
               className={`mt-3 text-2xl tabular-nums transition-all duration-300 ${
-                isBold ? "font-black" : "font-semibold text-ink/80"
+                isBold ? "font-black" : "font-semibold tracking-tight"
               }`}
             >
               <PriceCounter

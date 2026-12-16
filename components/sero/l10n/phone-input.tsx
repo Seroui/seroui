@@ -82,7 +82,7 @@ export function SLPhoneInput({
           style={{
             borderRightWidth: "var(--sero-border-width)",
             borderColor: "var(--sero-border-color)",
-            backgroundColor: "var(--sero-bg-canvas)",
+            backgroundColor: "var(--sero-bg-subtle)",
             color: "var(--sero-fg-primary)",
           }}
           className="inline-flex min-h-10 items-center gap-1.5 px-3 font-mono text-xs font-black"

@@ -166,7 +166,7 @@ npx sero-ui add sl-checkout-block`}
                 borderWidth: "var(--sero-border-width)",
                 borderColor: "var(--sero-border-color)",
                 borderRadius: "var(--sero-radius-control)",
-                backgroundColor: "var(--sero-bg-canvas)",
+                backgroundColor: "var(--sero-bg-subtle)",
               }}
               className="flex flex-wrap items-center justify-between gap-4 border p-4"
             >
@@ -192,7 +192,7 @@ npx sero-ui add sl-checkout-block`}
                   borderRadius: "var(--sero-radius-control)",
                   backgroundColor: "var(--sero-accent)",
                   color: "var(--sero-accent-fg)",
-                  boxShadow: "var(--sero-shadow-control)",
+                  boxShadow: "var(--sero-shadow-accent)",
                 }}
                 className="inline-flex min-h-11 items-center gap-2 border px-5 py-2.5 text-sm font-black transition hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px]"
               >

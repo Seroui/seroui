@@ -121,8 +121,9 @@ export default function IntroductionPage() {
                 <strong className="font-bold text-ink">Lanka Brutal</strong>, our
                 own warm-paper spin on Neo-Brutalism with thick ink borders and
                 hard shadows, and{" "}
-                <strong className="font-bold text-ink">Clean</strong>, a calm
-                ocean-teal style for product screens and enterprise apps. One{" "}
+                <strong className="font-bold text-ink">Clean</strong>, a quiet
+                Ceylon editorial style on warm stone with espresso-ink actions
+                and layered ambient depth for product screens. One{" "}
                 <code className="border border-ink/20 bg-white px-1 font-mono text-[13px]">
                   data-theme
                 </code>{" "}

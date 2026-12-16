@@ -162,7 +162,7 @@ npx sero-ui add lang-switcher`}
                     borderRadius: "var(--sero-radius-control)",
                     backgroundColor: "var(--sero-accent)",
                     color: "var(--sero-accent-fg)",
-                    boxShadow: "var(--sero-shadow-control)",
+                    boxShadow: "var(--sero-shadow-accent)",
                   }}
                   className="border px-4 py-2 text-sm font-black transition hover:brightness-95"
                 >

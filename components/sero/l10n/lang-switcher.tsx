@@ -151,7 +151,7 @@ export function LangSwitcher({
         borderWidth: "var(--sero-border-width)",
         borderColor: "var(--sero-border-color)",
         borderRadius: "var(--sero-radius-control)",
-        backgroundColor: "var(--sero-bg-surface)",
+        backgroundColor: "var(--sero-bg-subtle)",
         boxShadow: "var(--sero-shadow-control)",
       }}
       className={`inline-flex border p-1 ${className}`}
@@ -178,7 +178,8 @@ export function LangSwitcher({
                 transition={{ type: "spring", stiffness: 460, damping: 32 }}
                 style={{
                   backgroundColor: "var(--sero-accent)",
-                  borderRadius: "calc(var(--sero-radius-control) * 0.65)",
+                  borderRadius: "max(0px, calc(var(--sero-radius-control) - 3px))",
+                  boxShadow: "var(--sero-shadow-accent)",
                 }}
                 className="absolute inset-0"
               />

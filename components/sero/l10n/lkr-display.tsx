@@ -130,7 +130,7 @@ export function LKRInput({
           style={{
             borderRightWidth: "var(--sero-border-width)",
             borderColor: "var(--sero-border-color)",
-            backgroundColor: "var(--sero-bg-canvas)",
+            backgroundColor: "var(--sero-bg-subtle)",
             color: "var(--sero-fg-primary)",
           }}
           className="inline-flex min-h-10 items-center px-3 text-xs font-black"

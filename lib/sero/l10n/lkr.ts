@@ -59,18 +59,38 @@ export function parseLKRInput(raw: string): number {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
+const MONTHS_SHORT: Record<SeroLocale, string[]> = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  si: ["ජන", "පෙබ", "මාර්", "අප්‍රේ", "මැයි", "ජූනි", "ජූලි", "අගෝ", "සැප්", "ඔක්", "නොවැ", "දෙසැ"],
+  ta: ["ஜன", "பிப்", "மார்", "ஏப்", "மே", "ஜூன்", "ஜூலை", "ஆக", "செப்", "அக்", "நவ", "டிச"],
+};
+
+const MONTHS_LONG: Record<SeroLocale, string[]> = {
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  si: ["ජනවාරි", "පෙබරවාරි", "මාර්තු", "අප්‍රේල්", "මැයි", "ජූනි", "ජූලි", "අගෝස්තු", "සැප්තැම්බර්", "ඔක්තෝබර්", "නොවැම්බර්", "දෙසැම්බර්"],
+  ta: ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"],
+};
+
+const COLOMBO_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
 /**
- * Formats a Date in Asia/Colombo time for English, Sinhala, or Tamil.
+ * Deterministically formats a Date in Asia/Colombo (UTC+05:30) for English,
+ * Sinhala, or Tamil. Uses explicit month tables so SSR and all browsers always
+ * produce identical output with zero ICU hydration mismatches.
  */
 export function formatColomboDate(
   date: Date,
   locale: SeroLocale = "en",
   style: "short" | "long" = "long",
 ): string {
-  const bcp47 =
-    locale === "si" ? "si-LK" : locale === "ta" ? "ta-LK" : "en-LK";
-  return new Intl.DateTimeFormat(bcp47, {
-    timeZone: "Asia/Colombo",
-    dateStyle: style === "long" ? "long" : "medium",
-  }).format(date);
+  const shifted = new Date(date.getTime() + COLOMBO_OFFSET_MS);
+  const year = shifted.getUTCFullYear();
+  const monthIdx = shifted.getUTCMonth();
+  const day = shifted.getUTCDate();
+  const monthName = (style === "long" ? MONTHS_LONG : MONTHS_SHORT)[locale][monthIdx];
+
+  if (locale === "si" || locale === "ta") {
+    return `${year} ${monthName} ${day}`;
+  }
+  return `${monthName} ${day}, ${year}`;
 }
