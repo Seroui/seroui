@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { NavDocPageClient } from "../../../../_components/docs/nav-catalog-data";
 
@@ -29,7 +30,7 @@ export function generateStaticParams() {
   return navSlugs.map((slug) => ({ slug }));
 }
 
-export default async function NavigationComponentPage({
+async function NavigationContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -38,4 +39,20 @@ export default async function NavigationComponentPage({
   if (!navSlugs.includes(slug as (typeof navSlugs)[number])) notFound();
 
   return <NavDocPageClient slug={slug} />;
+}
+
+export default function NavigationComponentPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="h-64 animate-pulse border-2 border-ink bg-paper" />
+      }
+    >
+      <NavigationContent params={params} />
+    </Suspense>
+  );
 }
