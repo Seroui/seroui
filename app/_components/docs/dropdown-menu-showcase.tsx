@@ -65,30 +65,6 @@ export function DropdownMenuShowcase({
         <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
           Interactive Preview
         </span>
-        <div className="flex items-center gap-2.5">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
-            Motion
-          </span>
-          <div className="flex border-2 border-ink bg-white">
-            {[
-              { label: "On", value: true },
-              { label: "Off", value: false },
-            ].map((opt) => (
-              <button
-                key={opt.label}
-                type="button"
-                onClick={() => onMotionChange(opt.value)}
-                className={`px-3 py-1 font-mono text-xs font-bold uppercase transition ${
-                  motion === opt.value
-                    ? "bg-saffron text-ink"
-                    : "text-ink/70 hover:text-ink"
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
 
       <div className="space-y-8 p-6 pb-28">

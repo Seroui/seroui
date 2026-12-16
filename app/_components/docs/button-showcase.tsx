@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion as m } from "motion/react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -8,8 +9,38 @@ import {
   Lock,
   Plus,
   ShoppingCart,
+  Sparkles,
   Trash2,
 } from "lucide-react";
+
+function MagneticButton({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+
+  const handleMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = (e.clientX - (rect.left + rect.width / 2)) * 0.28;
+    const y = (e.clientY - (rect.top + rect.height / 2)) * 0.28;
+    setPos({ x, y });
+  };
+
+  return (
+    <m.button
+      ref={ref}
+      type="button"
+      onMouseMove={handleMove}
+      onMouseLeave={() => setPos({ x: 0, y: 0 })}
+      animate={{ x: pos.x, y: pos.y }}
+      whileTap={{ scale: 0.94 }}
+      transition={{ type: "spring", stiffness: 350, damping: 18 }}
+      className="inline-flex items-center gap-2 border-2 border-ink bg-saffron px-5 py-2.5 text-sm font-black text-ink shadow-[4px_4px_0_0_#0a0a0a]"
+    >
+      <Sparkles className="h-4 w-4" />
+      {children}
+    </m.button>
+  );
+}
 
 type Variant =
   | "solid"
@@ -82,31 +113,6 @@ export function ButtonShowcase({
           >
             සිං {sinhala ? "ON" : "OFF"}
           </button>
-
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
-              Motion
-            </span>
-            <div className="flex border-2 border-ink bg-white">
-              {[
-                { label: "On", value: true },
-                { label: "Off", value: false },
-              ].map((opt) => (
-                <button
-                  key={opt.label}
-                  type="button"
-                  onClick={() => onMotionChange(opt.value)}
-                  className={`px-3 py-1 font-mono text-xs font-bold uppercase transition ${
-                    motion === opt.value
-                      ? "bg-saffron text-ink"
-                      : "text-ink/70 hover:text-ink"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
 
@@ -193,9 +199,10 @@ export function ButtonShowcase({
         {/* 4. Content & Special */}
         <div>
           <p className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-            4. Content &amp; Special Buttons
+            4. Content, Magnetic &amp; Special Buttons
           </p>
           <div className="flex flex-wrap items-center gap-3">
+            <MagneticButton>Magnetic CTA</MagneticButton>
             <button
               type="button"
               className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-bold ${variantStyles.solid} ${motionCls}`}

@@ -120,8 +120,27 @@ function SidebarPanel({
     Object.fromEntries(navGroups.map((group) => [group.title, true])),
   );
 
+  const [openSubGroups, setOpenSubGroups] = useState<Record<string, boolean>>(
+    () => {
+      const initial: Record<string, boolean> = {};
+      for (const group of navGroups) {
+        for (const item of group.items) {
+          if (item.items && item.items.length > 0) {
+            const key = `${group.title}:${item.label}`;
+            initial[key] = item.items.some((sub) => sub.href === pathname);
+          }
+        }
+      }
+      return initial;
+    },
+  );
+
   function toggleGroup(title: string) {
     setOpenGroups((prev) => ({ ...prev, [title]: !prev[title] }));
+  }
+
+  function toggleSubGroup(key: string) {
+    setOpenSubGroups((prev) => ({ ...prev, [key]: !prev[key] }));
   }
 
   return (
@@ -183,29 +202,66 @@ function SidebarPanel({
                     id={groupId}
                     className="ml-[22px] flex flex-col border-l-2 border-ink/20 pb-1"
                   >
-                    {group.items.map((item) => (
-                      <div key={item.label}>
+                    {group.items.map((item) => {
+                      if (item.items && item.items.length > 0) {
+                        const subKey = `${group.title}:${item.label}`;
+                        const isSubOpen = !!openSubGroups[subKey];
+                        const hasSubActive = item.items.some(
+                          (sub) => sub.href === pathname,
+                        );
+                        return (
+                          <div key={item.label}>
+                            <button
+                              type="button"
+                              onClick={() => toggleSubGroup(subKey)}
+                              aria-expanded={isSubOpen}
+                              className={`relative flex w-full items-center gap-2 py-1 pl-4 pr-2 text-left text-[15px] tracking-tight transition hover:bg-white ${
+                                hasSubActive
+                                  ? "font-black text-ink"
+                                  : "font-bold text-ink/85"
+                              }`}
+                            >
+                              <Tick />
+                              <Chevron open={isSubOpen} />
+                              <FolderIcon />
+                              <span className="truncate">{item.label}</span>
+                            </button>
+                            <div
+                              className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                                isSubOpen
+                                  ? "grid-rows-[1fr]"
+                                  : "grid-rows-[0fr]"
+                              }`}
+                            >
+                              <div className="overflow-hidden">
+                                <div className="ml-[28px] flex flex-col border-l-2 border-ink/20 pb-1">
+                                  {item.items.map((subItem) => (
+                                    <NavItemRow
+                                      key={subItem.label}
+                                      item={subItem}
+                                      active={
+                                        !!subItem.href &&
+                                        subItem.href === pathname
+                                      }
+                                      onNavigate={onNavigate}
+                                    />
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      return (
                         <NavItemRow
+                          key={item.label}
                           item={item}
                           active={!!item.href && item.href === pathname}
                           onNavigate={onNavigate}
                         />
-                        {item.items && item.items.length > 0 && (
-                          <div className="ml-[22px] flex flex-col border-l-2 border-ink/20 pb-1">
-                            {item.items.map((subItem) => (
-                              <NavItemRow
-                                key={subItem.label}
-                                item={subItem}
-                                active={
-                                  !!subItem.href && subItem.href === pathname
-                                }
-                                onNavigate={onNavigate}
-                              />
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { AnimatePresence, motion as fm } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -49,23 +50,35 @@ function MegaMenuPreview({ motion }: { motion: boolean }) {
         Products
         <ChevronDown className={`h-4 w-4 ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && (
-        <div className="grid gap-4 border-2 border-ink bg-paper p-4 shadow-[4px_4px_0_0_#0a0a0a] sm:grid-cols-3">
-          {[
-            { name: "UI Kit", bg: "bg-sky-200", desc: "40+ brutalist React blocks." },
-            { name: "CLI Scaffolder", bg: "bg-rose-200", desc: "Zero-config setup in seconds." },
-            { name: "AI Skills", bg: "bg-violet-200", desc: "Ready-to-paste agent specs." },
-          ].map((col) => (
-            <div
-              key={col.name}
-              className={`border-2 border-ink ${col.bg} p-3 shadow-[3px_3px_0_0_#0a0a0a] ${motion ? "transition hover:-translate-y-0.5" : ""}`}
-            >
-              <p className="font-mono text-xs font-black uppercase">{col.name}</p>
-              <p className="mt-1 text-xs font-medium text-ink/80">{col.desc}</p>
-            </div>
-          ))}
-        </div>
-      )}
+      <AnimatePresence>
+        {open && (
+          <fm.div
+            initial={{ opacity: 0, y: -8, rotateX: -12 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
+            exit={{ opacity: 0, y: -8, rotateX: -12 }}
+            transition={{ type: "spring", stiffness: 360, damping: 24 }}
+            className="grid gap-4 border-2 border-ink bg-paper p-4 shadow-[4px_4px_0_0_#0a0a0a] sm:grid-cols-3"
+          >
+            {[
+              { name: "UI Kit", bg: "bg-sky-200", desc: "40+ brutalist React blocks." },
+              { name: "CLI Scaffolder", bg: "bg-rose-200", desc: "Zero-config setup in seconds." },
+              { name: "AI Skills", bg: "bg-violet-200", desc: "Ready-to-paste agent specs." },
+            ].map((col, idx) => (
+              <fm.div
+                key={col.name}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.05, type: "spring", stiffness: 380, damping: 22 }}
+                whileHover={{ y: -4 }}
+                className={`border-2 border-ink ${col.bg} p-3 shadow-[3px_3px_0_0_#0a0a0a]`}
+              >
+                <p className="font-mono text-xs font-black uppercase">{col.name}</p>
+                <p className="mt-1 text-xs font-medium text-ink/80">{col.desc}</p>
+              </fm.div>
+            ))}
+          </fm.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -406,7 +419,7 @@ export const navCatalog: Record<string, NavDocConfig> = {
       <span className="grid h-10 w-10 place-items-center border-2 border-ink bg-violet-200"><User className="h-5 w-5" /></span>
     </div>
   )),
-  dock: simpleConfig("Dock", "Icon bar with brutalist hover lift.", "Dock", (m) => (
+  dock: simpleConfig("Dock", "Icon bar with spring hover magnification.", "Dock", () => (
     <div className="inline-flex gap-2.5 border-2 border-ink bg-paper p-2.5 shadow-[4px_4px_0_0_#0a0a0a]">
       {[
         { ic: <Home className="h-4 w-4" />, bg: "bg-sky-300" },
@@ -414,13 +427,16 @@ export const navCatalog: Record<string, NavDocConfig> = {
         { ic: <Compass className="h-4 w-4" />, bg: "bg-emerald-300" },
         { ic: <Settings className="h-4 w-4" />, bg: "bg-violet-300" },
       ].map((item, i) => (
-        <button
+        <fm.button
           key={i}
           type="button"
-          className={`grid h-11 w-11 place-items-center border-2 border-ink ${item.bg} shadow-[2px_2px_0_0_#0a0a0a] ${m ? "transition hover:-translate-y-1.5 hover:scale-105" : ""}`}
+          whileHover={{ scale: 1.28, y: -8 }}
+          whileTap={{ scale: 0.95 }}
+          transition={{ type: "spring", stiffness: 450, damping: 18 }}
+          className={`grid h-11 w-11 place-items-center border-2 border-ink ${item.bg} shadow-[2px_2px_0_0_#0a0a0a]`}
         >
           {item.ic}
-        </button>
+        </fm.button>
       ))}
     </div>
   )),
