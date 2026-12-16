@@ -849,7 +849,7 @@ function AnnouncementPreview() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ type: "spring", stiffness: 380, damping: 24 }}
-          className="flex flex-wrap items-center justify-between gap-3 border-2 border-ink bg-gradient-to-r from-fuchsia-300 via-sky-200 to-emerald-200 px-4 py-2.5 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]"
+          className="flex flex-wrap items-center justify-between gap-3 border-2 border-ink bg-sky-300 px-4 py-2.5 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]"
         >
           <span className="flex items-center gap-2">
             <span className="border border-ink bg-lime px-1.5 py-0.5 font-mono text-[10px] font-black">
@@ -939,7 +939,7 @@ export const navCatalog: Record<string, NavDocConfig> = {
     </div>
   )),
   footer: simpleConfig("Footer", "Multi-column site footer with links and copyright.", "Footer", () => (
-    <footer className="flex flex-wrap items-center justify-between gap-4 border-2 border-ink bg-gradient-to-r from-sky-100 via-paper to-violet-100 p-4 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]">
+    <footer className="flex flex-wrap items-center justify-between gap-4 border-2 border-ink bg-emerald-200 p-4 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]">
       <span className="font-black">© 2026 Sero UI</span>
       <div className="flex gap-2">
         {["Docs", "GitHub", "MIT"].map((l) => (
