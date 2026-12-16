@@ -217,8 +217,8 @@ function SidebarPanel({
                               aria-expanded={isSubOpen}
                               className={`relative flex w-full items-center gap-2 py-1 pl-4 pr-2 text-left text-[15px] tracking-tight transition hover:bg-white ${
                                 hasSubActive
-                                  ? "font-black text-ink"
-                                  : "font-bold text-ink/85"
+                                  ? "bg-ink/5 font-bold text-ink"
+                                  : "font-medium text-ink/80"
                               }`}
                             >
                               <Tick />

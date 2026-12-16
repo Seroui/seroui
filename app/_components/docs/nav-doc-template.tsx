@@ -98,7 +98,11 @@ export function NavDocTemplate({
               </div>
             </div>
             <MotionConfig reducedMotion={motion ? "user" : "always"}>
-              <div className="p-6">{renderPreview(motion)}</div>
+              <div className="p-6">
+              <MotionConfig reducedMotion="never">
+                {renderPreview(motion)}
+              </MotionConfig>
+            </div>
             </MotionConfig>
           </div>
         </section>
