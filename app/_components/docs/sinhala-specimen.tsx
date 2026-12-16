@@ -2,6 +2,7 @@
 
 import { Fragment, useState, useSyncExternalStore } from "react";
 import { RotateCcw } from "lucide-react";
+import { transliteratePhonetic } from "@/lib/sero/l10n";
 import { SriLankaFlag } from "./sri-lanka-flag";
 
 type ScriptKey = "si" | "ta";
@@ -35,7 +36,7 @@ const SCRIPTS: Record<
     englishName: "Sinhala",
     sentence: "ඔබේ ඇණවුම අද නොමිලේ ගෙන්වා ගන්න.",
     sample: "ශ්‍රී ලංකාව",
-    placeholder: "සිංහල පෙළ ටයිප් කර බලන්න...",
+    placeholder: 'Type Singlish (e.g. "ayubowan sri lanka") or paste Sinhala...',
     fonts: [
       {
         key: "noto-sans-si",
@@ -145,7 +146,7 @@ const SCRIPTS: Record<
     englishName: "Tamil",
     sentence: "உங்கள் ஆர்டரை இன்று இலவசமாகப் பெறுங்கள்.",
     sample: "ஸ்ரீ லங்கா",
-    placeholder: "தமிழ் உரையை தட்டச்சு செய்து பார்க்கவும்...",
+    placeholder: 'Type Tanglish (e.g. "vanakkam ilankai") or paste Tamil...',
     fonts: [
       {
         key: "noto-sans-ta",
@@ -332,7 +333,10 @@ export function SinhalaSpecimen() {
     currentScript.fonts.find((option) => option.key === activeKey) ??
     currentScript.fonts[0];
 
-  const displaySentence = customText[script].trim() || currentScript.sentence;
+  const rawCustom = customText[script].trim();
+  const displaySentence = rawCustom
+    ? transliteratePhonetic(rawCustom, script)
+    : currentScript.sentence;
 
   const chooseFont = (fontKey: string) => {
     setSelectedFontByScript((prev) => ({ ...prev, [script]: fontKey }));
@@ -447,14 +451,13 @@ export function SinhalaSpecimen() {
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <input
             type="text"
-            lang={script}
             value={customText[script]}
             onChange={(e) =>
               setCustomText((prev) => ({ ...prev, [script]: e.target.value }))
             }
             placeholder={currentScript.placeholder}
-            aria-label={`Test custom ${currentScript.englishName} text`}
-            className={`${active.className} min-w-[200px] flex-1 border-2 border-ink bg-white px-3 py-1.5 text-sm text-ink placeholder:text-muted/70`}
+            aria-label={`Type phonetic ${currentScript.englishName} text`}
+            className="min-w-[200px] flex-1 border-2 border-ink bg-white px-3 py-1.5 font-sans text-sm text-ink placeholder:text-muted/70"
           />
           {customText[script] && (
             <button

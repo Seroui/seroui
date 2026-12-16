@@ -178,11 +178,12 @@ export const navGroups: NavGroup[] = [
   {
     title: "Sri Lankan Localization",
     items: [
-      { label: "Sinhala & Tamil Type", status: "soon" },
-      { label: "Singlish & Tanglish Input", status: "soon" },
-      { label: "NIC & +94 Phone", status: "soon" },
-      { label: "LKR Currency", status: "soon" },
-      { label: "Lang Switcher", status: "soon" },
+      { label: "Sinhala & Tamil Type", href: "/docs/localization/typography" },
+      { label: "Singlish & Tanglish Input", href: "/docs/localization/singlish-input" },
+      { label: "NIC & +94 Phone", href: "/docs/localization/nic-phone" },
+      { label: "LKR Currency", href: "/docs/localization/lkr-currency" },
+      { label: "Lang Switcher", href: "/docs/localization/lang-switcher" },
+      { label: "Sri Lankan Blocks", href: "/docs/localization/blocks" },
     ],
   },
 ];

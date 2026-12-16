@@ -109,35 +109,38 @@
   --sero-shadow-card: 0 6px 20px -6px rgba(0, 0, 0, 0.45);
 }
 
-html {
-  scroll-padding-top: 5rem;
-}
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
 
-body {
-  background-color: var(--color-paper);
-  color: var(--color-ink);
-  -webkit-font-smoothing: antialiased;
-}
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
 
-/* WCAG 2.2 SC 2.4.13: high-contrast offset focus ring that never vanishes into 2px ink borders */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
-}
+  /* WCAG 2.2 SC 2.4.13: high-contrast offset focus ring that never vanishes into 2px ink borders */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
 
-/* Indic (Sinhala & Tamil) typography guards: protect diacritics, ligatures, and vertical metrics */
-:where(:lang(si), :lang(ta)) {
-  line-height: 1.7;
-  text-transform: none;
-  letter-spacing: normal;
-}
+  /* Indic (Sinhala & Tamil) typography guards using [lang=...] attribute selectors
+     (not :lang(), which matches every child <span> and clobbers inherited .font-sinhala-* / .font-tamil-* utilities!) */
+  :where([lang="si"], [lang="ta"]) {
+    line-height: 1.7;
+    text-transform: none;
+    letter-spacing: normal;
+  }
 
-:where(:lang(si)) {
-  font-family: var(--font-sinhala);
-}
+  :where([lang="si"]) {
+    font-family: var(--font-sinhala);
+  }
 
-:where(:lang(ta)) {
-  font-family: var(--font-tamil);
+  :where([lang="ta"]) {
+    font-family: var(--font-tamil);
+  }
 }
 
 ::selection {
