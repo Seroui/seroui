@@ -209,8 +209,8 @@ export function ThemePreview() {
             <span
               className={`mt-3 inline-flex items-center gap-2 text-sm transition-all duration-300 ${
                 isBold
-                  ? "border-2 border-ink bg-saffron px-5 py-2.5 font-black shadow-[4px_4px_0_0_#0a0a0a]"
-                  : "rounded-lg bg-teal px-5 py-2.5 font-semibold text-white shadow-sm"
+                  ? "border-2 border-ink bg-saffron px-5 py-2.5 font-black text-ink shadow-[4px_4px_0_0_#0a0a0a]"
+                  : "rounded-lg bg-teal-clean px-5 py-2.5 font-semibold text-white shadow-sm"
               }`}
             >
               <span>

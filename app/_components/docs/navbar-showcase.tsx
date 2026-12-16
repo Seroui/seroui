@@ -12,7 +12,11 @@ export function NavbarShowcase({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("Docs");
-  const [lang, setLang] = useState<"සිං" | "EN">("EN");
+  const [lang, setLang] = useState<"EN" | "සිං" | "த">("EN");
+
+  const nextLang = () =>
+    setLang((l) => (l === "EN" ? "සිං" : l === "සිං" ? "த" : "EN"));
+  const langCode = lang === "සිං" ? "si" : lang === "த" ? "ta" : "en";
 
   const motionCls = motion ? "transition duration-150" : "transition-none";
 
@@ -22,6 +26,30 @@ export function NavbarShowcase({
         <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
           Interactive Preview
         </span>
+        <div
+          role="group"
+          aria-label="Preview motion"
+          className="flex border-2 border-ink bg-white"
+        >
+          {[
+            { label: "Motion On", value: true },
+            { label: "Off", value: false },
+          ].map((opt) => (
+            <button
+              key={opt.label}
+              type="button"
+              aria-pressed={motion === opt.value}
+              onClick={() => onMotionChange(opt.value)}
+              className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition ${
+                motion === opt.value
+                  ? "bg-saffron text-ink"
+                  : "text-ink/70 hover:text-ink"
+              } ${!opt.value ? "border-l-2 border-ink" : ""}`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="p-6">
@@ -65,8 +93,10 @@ export function NavbarShowcase({
               </div>
               <button
                 type="button"
-                onClick={() => setLang((l) => (l === "EN" ? "සිං" : "EN"))}
-                className="hidden border-2 border-ink bg-white px-2 py-1 font-mono text-xs font-bold hover:bg-saffron sm:inline-block"
+                lang={langCode}
+                aria-label="Switch language"
+                onClick={nextLang}
+                className="hidden border-2 border-ink bg-white px-2.5 py-1 text-xs font-bold hover:bg-saffron sm:inline-block"
               >
                 {lang}
               </button>

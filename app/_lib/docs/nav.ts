@@ -176,11 +176,11 @@ export const navGroups: NavGroup[] = [
     ],
   },
   {
-    title: "Sinhala & Localization",
+    title: "Sri Lankan Localization",
     items: [
-      { label: "Sinhala Typography", status: "soon" },
-      { label: "Singlish Input", status: "soon" },
-      { label: "NIC & Phone", status: "soon" },
+      { label: "Sinhala & Tamil Type", status: "soon" },
+      { label: "Singlish & Tanglish Input", status: "soon" },
+      { label: "NIC & +94 Phone", status: "soon" },
       { label: "LKR Currency", status: "soon" },
       { label: "Lang Switcher", status: "soon" },
     ],

@@ -5,7 +5,10 @@
   --color-ink: #0a0a0a;
   --color-saffron: #ffb703;
   --color-teal: #04a3a0;
+  --color-teal-clean: #037e7b;
+  --color-teal-ink: #036b68;
   --color-pink: #ff5e5b;
+  --color-pink-ink: #c82333;
   --color-lime: #c9f24a;
   --color-muted: #5b5445;
 
@@ -16,12 +19,125 @@
     serif;
   --font-sinhala-display: var(--font-gemunu-libre), var(--font-noto-sinhala),
     sans-serif;
+  --font-sinhala-abhaya: var(--font-abhaya-libre), var(--font-noto-serif-sinhala),
+    serif;
+  --font-sinhala-yaldevi: var(--font-yaldevi), var(--font-noto-sinhala),
+    sans-serif;
+  --font-sinhala-stencil: var(--font-stick-no-bills), var(--font-noto-sinhala),
+    sans-serif;
+  --font-sinhala-maname: var(--font-maname), var(--font-noto-serif-sinhala),
+    serif;
+  --font-sinhala-google: var(--font-google-sans-indic), var(--font-noto-sinhala),
+    sans-serif;
+  --font-sinhala-sandarenu: var(--font-af-sandarenu), var(--font-noto-sinhala),
+    sans-serif;
+  --font-sinhala-warna: var(--font-warna), var(--font-noto-sinhala), sans-serif;
+  --font-tamil: var(--font-noto-tamil), var(--font-geist-sans), sans-serif;
+  --font-tamil-serif: var(--font-noto-serif-tamil), var(--font-noto-tamil),
+    serif;
+  --font-tamil-display: var(--font-baloo-thambi), var(--font-noto-tamil),
+    sans-serif;
+  --font-tamil-anek: var(--font-anek-tamil), var(--font-noto-tamil), sans-serif;
+  --font-tamil-catamaran: var(--font-catamaran), var(--font-noto-tamil),
+    sans-serif;
+  --font-tamil-arima: var(--font-arima), var(--font-noto-tamil), sans-serif;
+  --font-tamil-kavivanar: var(--font-kavivanar), var(--font-noto-tamil),
+    cursive;
+  --font-tamil-google: var(--font-google-sans-indic), var(--font-noto-tamil),
+    sans-serif;
+}
+
+/* Semantic theme tokens: single API across Bold (Lanka Brutal), Clean, and Dark modes */
+:root,
+[data-theme="bold"] {
+  --sero-bg-canvas: #fff8e7;
+  --sero-bg-surface: #ffffff;
+  --sero-fg-primary: #0a0a0a;
+  --sero-fg-muted: #5b5445;
+  --sero-accent: #ffb703;
+  --sero-accent-fg: #0a0a0a;
+  --sero-border-color: #0a0a0a;
+  --sero-border-width: 2px;
+  --sero-radius-control: 0px;
+  --sero-radius-card: 0px;
+  --sero-shadow-control: 4px 4px 0 0 #0a0a0a;
+  --sero-shadow-card: 6px 6px 0 0 #0a0a0a;
+}
+
+[data-theme="clean"] {
+  --sero-bg-canvas: #faf9f6;
+  --sero-bg-surface: #ffffff;
+  --sero-fg-primary: #0f172a;
+  --sero-fg-muted: #475569;
+  --sero-accent: #037e7b;
+  --sero-accent-fg: #ffffff;
+  --sero-border-color: rgba(15, 23, 42, 0.14);
+  --sero-border-width: 1px;
+  --sero-radius-control: 8px;
+  --sero-radius-card: 16px;
+  --sero-shadow-control: 0 1px 2px 0 rgba(15, 23, 42, 0.08);
+  --sero-shadow-card: 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="bold-dark"] {
+  --sero-bg-canvas: #141311;
+  --sero-bg-surface: #1f1e1b;
+  --sero-fg-primary: #fff8e7;
+  --sero-fg-muted: #c2b9a5;
+  --sero-accent: #f0ad00;
+  --sero-accent-fg: #0a0a0a;
+  --sero-border-color: #e8dec8;
+  --sero-border-width: 2px;
+  --sero-radius-control: 0px;
+  --sero-radius-card: 0px;
+  --sero-shadow-control: 4px 4px 0 0 #000000;
+  --sero-shadow-card: 6px 6px 0 0 #000000;
+}
+
+[data-theme="clean-dark"] {
+  --sero-bg-canvas: #0f1419;
+  --sero-bg-surface: #182026;
+  --sero-fg-primary: #f1f5f9;
+  --sero-fg-muted: #94a3b8;
+  --sero-accent: #14b8a6;
+  --sero-accent-fg: #042f2e;
+  --sero-border-color: rgba(241, 245, 249, 0.14);
+  --sero-border-width: 1px;
+  --sero-radius-control: 8px;
+  --sero-radius-card: 16px;
+  --sero-shadow-control: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+  --sero-shadow-card: 0 6px 20px -6px rgba(0, 0, 0, 0.45);
+}
+
+html {
+  scroll-padding-top: 5rem;
 }
 
 body {
   background-color: var(--color-paper);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+}
+
+/* WCAG 2.2 SC 2.4.13: high-contrast offset focus ring that never vanishes into 2px ink borders */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Indic (Sinhala & Tamil) typography guards: protect diacritics, ligatures, and vertical metrics */
+:where(:lang(si), :lang(ta)) {
+  line-height: 1.7;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+:where(:lang(si)) {
+  font-family: var(--font-sinhala);
+}
+
+:where(:lang(ta)) {
+  font-family: var(--font-tamil);
 }
 
 ::selection {

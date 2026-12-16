@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion as m } from "motion/react";
+import { MotionConfig, motion as m } from "motion/react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -13,11 +13,18 @@ import {
   Trash2,
 } from "lucide-react";
 
-function MagneticButton({ children }: { children: React.ReactNode }) {
+function MagneticButton({
+  children,
+  motionEnabled = true,
+}: {
+  children: React.ReactNode;
+  motionEnabled?: boolean;
+}) {
   const ref = useRef<HTMLButtonElement>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
   const handleMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!motionEnabled) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const x = (e.clientX - (rect.left + rect.width / 2)) * 0.28;
@@ -31,10 +38,10 @@ function MagneticButton({ children }: { children: React.ReactNode }) {
       type="button"
       onMouseMove={handleMove}
       onMouseLeave={() => setPos({ x: 0, y: 0 })}
-      animate={{ x: pos.x, y: pos.y }}
-      whileTap={{ scale: 0.94 }}
+      animate={motionEnabled ? { x: pos.x, y: pos.y } : { x: 0, y: 0 }}
+      whileTap={motionEnabled ? { scale: 0.94 } : undefined}
       transition={{ type: "spring", stiffness: 350, damping: 18 }}
-      className="inline-flex items-center gap-2 border-2 border-ink bg-saffron px-5 py-2.5 text-sm font-black text-ink shadow-[4px_4px_0_0_#0a0a0a]"
+      className="inline-flex items-center gap-2 border-2 border-ink bg-saffron px-5 py-2.5 text-sm font-black text-ink shadow-[4px_4px_0_0_#0a0a0a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
       <Sparkles className="h-4 w-4" />
       {children}
@@ -78,14 +85,27 @@ export function ButtonShowcase({
   loading: boolean;
   onTriggerLoading: () => void;
 }) {
-  const [sinhala, setSinhala] = useState(false);
+  const [locale, setLocale] = useState<"en" | "si" | "ta">("en");
   const [saved, setSaved] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [addedCart, setAddedCart] = useState(false);
 
-  const motionCls = motion
-    ? "transition duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[3px] active:translate-y-[3px] active:scale-[0.97] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-    : "transition-none";
+  const focusCls =
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  const motionCls = `${focusCls} ${
+    motion
+      ? "transition duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[3px] active:translate-y-[3px] active:scale-[0.97] active:shadow-none"
+      : "transition-none"
+  }`;
+
+  const solidLabel =
+    locale === "si" ? "සුරකින්න" : locale === "ta" ? "சேமிக்கவும்" : "Solid";
+  const continueLabel =
+    locale === "si"
+      ? "ඉදිරියට යන්න"
+      : locale === "ta"
+        ? "தொடரவும்"
+        : "Continue";
 
   const handleStateMorph = () => {
     if (loading || saved) return;
@@ -97,22 +117,67 @@ export function ButtonShowcase({
   };
 
   return (
+    <MotionConfig reducedMotion={motion ? "user" : "always"}>
     <div className="border-2 border-ink bg-white shadow-[4px_4px_0_0_#0a0a0a]">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink/15 bg-paper px-4 py-3">
         <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
           Interactive Preview
         </span>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <button
-            type="button"
-            onClick={() => setSinhala((s) => !s)}
-            className={`border-2 border-ink px-2.5 py-1 font-mono text-xs font-bold transition ${
-              sinhala ? "bg-emerald-300 text-ink" : "bg-white text-ink/70"
-            }`}
+        <div className="flex flex-wrap items-center gap-3">
+          <div
+            role="group"
+            aria-label="Preview language"
+            className="flex border-2 border-ink bg-white"
           >
-            සිං {sinhala ? "ON" : "OFF"}
-          </button>
+            {(
+              [
+                { key: "en", label: "EN" },
+                { key: "si", label: "සිං" },
+                { key: "ta", label: "த" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                lang={opt.key}
+                aria-pressed={locale === opt.key}
+                onClick={() => setLocale(opt.key)}
+                className={`px-2.5 py-1 text-xs font-bold transition ${
+                  locale === opt.key
+                    ? "bg-emerald-300 text-ink"
+                    : "text-ink/70 hover:text-ink"
+                } ${opt.key !== "en" ? "border-l-2 border-ink" : ""}`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            role="group"
+            aria-label="Preview motion"
+            className="flex border-2 border-ink bg-white"
+          >
+            {[
+              { label: "Motion On", value: true },
+              { label: "Off", value: false },
+            ].map((opt) => (
+              <button
+                key={opt.label}
+                type="button"
+                aria-pressed={motion === opt.value}
+                onClick={() => onMotionChange(opt.value)}
+                className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition ${
+                  motion === opt.value
+                    ? "bg-saffron text-ink"
+                    : "text-ink/70 hover:text-ink"
+                } ${!opt.value ? "border-l-2 border-ink" : ""}`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -127,10 +192,11 @@ export function ButtonShowcase({
               <button
                 key={v}
                 type="button"
+                lang={v === "solid" ? locale : "en"}
                 className={`px-3.5 py-2 text-sm font-bold tracking-tight ${variantStyles[v]} ${motionCls}`}
               >
-                {sinhala && v === "solid"
-                  ? "සුරකින්න"
+                {v === "solid"
+                  ? solidLabel
                   : v.charAt(0).toUpperCase() + v.slice(1)}
               </button>
             ))}
@@ -202,12 +268,13 @@ export function ButtonShowcase({
             4. Content, Magnetic &amp; Special Buttons
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <MagneticButton>Magnetic CTA</MagneticButton>
+            <MagneticButton motionEnabled={motion}>Magnetic CTA</MagneticButton>
             <button
               type="button"
+              lang={locale}
               className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-bold ${variantStyles.solid} ${motionCls}`}
             >
-              {sinhala ? "ඉදිරියට යන්න" : "Continue"}
+              {continueLabel}
               <ArrowRight className="h-4 w-4" />
             </button>
 
@@ -309,5 +376,6 @@ export function ButtonShowcase({
         </div>
       </div>
     </div>
+    </MotionConfig>
   );
 }

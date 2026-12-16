@@ -4,12 +4,13 @@ import { FileCard } from "../../_components/docs/file-card";
 import { HowItWorks } from "../../_components/docs/how-it-works";
 import { InitDemo } from "../../_components/docs/init-demo";
 import { SinhalaSpecimen } from "../../_components/docs/sinhala-specimen";
+import { ThemePreview } from "../../_components/docs/theme-preview";
 import { Toc } from "../../_components/docs/toc";
 
 export const metadata: Metadata = {
   title: "Introduction",
   description:
-    "Sero UI is an animated React and Tailwind CSS component library built for AI-assisted development. Your agent installs it, reads the skill file, and builds with typed props.",
+    "Sero UI by Vertexcore AI is a Sri Lanka–first animated React and Tailwind CSS component library with Bold & Clean themes, AI-native setup, and Sinhala & Tamil localization.",
 };
 
 const tocItems = [
@@ -17,45 +18,48 @@ const tocItems = [
   { id: "what-is", label: "What is Sero UI?" },
   { id: "agent-files", label: "Why AI-native?" },
   { id: "how-it-works", label: "How it works" },
-  { id: "localization", label: "Sinhala type" },
+  { id: "themes", label: "Two themes" },
+  { id: "localization", label: "Sinhala & Tamil" },
   { id: "next", label: "What's next" },
 ];
 
-const badges = ["MIT licensed", "AI-native", "Typed props"];
+const badges = ["MIT licensed", "AI-native", "Sinhala · Tamil · EN"];
 
 const skillFile = `# Sero UI Coding Skill
 
 ## Rules
-- Never split Sinhala with .split("")
+- Toggle themes with data-theme="bold" | "clean"
+- Never split Sinhala or Tamil with .split("")
 - Use Intl.Segmenter for grapheme-safe text
 
 ## Signatures
 - Button: variant "primary" | "secondary"
   | "brutalist" | "ghost", loading
-- SinhalaTextReveal: text, variant, delay
-- LKRFormatter: value, locale`;
+- IndicTextReveal: text, locale ("si" | "ta"), delay
+- LKRFormatter: value, locale ("en" | "si" | "ta")`;
 
 const agentsFile = `## Sero UI
 
 - Install: npm i @sero-ui/react
 - Run: npx sero-ui init
-- Theme: data-theme="bold" on <html>
-- Sinhala text: use <SinhalaTextReveal>
+- Theme: data-theme="bold" | "clean" on <html>
+- Sinhala & Tamil: use <IndicTextReveal>
   or Intl.Segmenter, never .split("")
 - Currency: use <LKRFormatter>`;
 
-const llmsFile = `# Sero UI
-> Animated React components for AI-assisted development.
+const llmsFile = `# Sero UI (by Vertexcore AI)
+> Sri Lanka–first animated React components for AI-assisted development.
 
 ## Docs
 - Introduction: /docs/introduction
-- Components: /docs/components/actions
+- Components: /docs/components/actions/buttons
 - Agent setup: /docs/agents/setup
 - Skill: /skill.md
 
 ## Notes
-- Tailwind CSS v4, React 19, MIT licensed
-- Theme: Lanka Brutal`;
+- Tailwind CSS v4, React 19, Base UI primitives, MIT licensed
+- Themes: bold (Lanka Brutal) and clean
+- Scripts: Sinhala (si), Tamil (ta), English (en)`;
 
 export default function IntroductionPage() {
   return (
@@ -110,16 +114,25 @@ export default function IntroductionPage() {
             </h2>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
               <p>
-                Sero UI is a component library built around the{" "}
-                <strong className="font-bold text-ink">Lanka Brutal</strong>{" "}
-                aesthetic: a warm saffron style with thick ink borders, hard
-                offset shadows, and typed props.
+                Built by{" "}
+                <strong className="font-bold text-ink">Vertexcore AI</strong>,
+                Sero UI is a Sri Lanka–first component library with typed props
+                and two built-in looks —{" "}
+                <strong className="font-bold text-ink">Lanka Brutal</strong>, our
+                own warm-paper spin on Neo-Brutalism with thick ink borders and
+                hard shadows, and{" "}
+                <strong className="font-bold text-ink">Clean</strong>, a calm
+                ocean-teal style for product screens and enterprise apps. One{" "}
+                <code className="border border-ink/20 bg-white px-1 font-mono text-[13px]">
+                  data-theme
+                </code>{" "}
+                attribute switches between them.
               </p>
               <p>
-                Localization is first-class too: grapheme-safe Sinhala text, NIC
-                validation, +94 phone numbers, LKR formatting and a tri-lingual
-                switcher are available as optional utilities. The core library
-                stays general purpose.
+                Localization is first-class too: grapheme-safe Sinhala and Tamil
+                typography, NIC validation, +94 phone numbers, LKR formatting,
+                and a tri-lingual switcher ship as modular utilities while the
+                core library stays general purpose.
               </p>
             </div>
           </section>
@@ -168,34 +181,62 @@ export default function IntroductionPage() {
             <HowItWorks />
           </section>
 
-          <section id="localization" className="scroll-mt-24">
+          <section id="themes" className="scroll-mt-24">
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-              Sinhala typography
+              Two themes, one API
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">
-              Sinhala letters are not single characters. A reveal that splits by
-              code unit breaks{" "}
-              <span className="font-sinhala text-[15px] font-bold text-ink">
+              Components read semantic tokens from the root{" "}
+              <code className="border border-ink/20 bg-white px-1 font-mono text-[13px]">
+                data-theme
+              </code>{" "}
+              attribute, so switching between Lanka Brutal and Clean never means
+              a second import. Try it:
+            </p>
+            <div className="mt-6">
+              <ThemePreview />
+            </div>
+          </section>
+
+          <section id="localization" className="scroll-mt-24">
+            <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
+              Sinhala &amp; Tamil typography
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted">
+              Sinhala and Tamil letters are abugida clusters, not single code
+              units. Splitting by character breaks{" "}
+              <span lang="si" className="font-sinhala text-[15px] font-bold text-ink">
                 ක්‍ර
-              </span>{" "}
-              and{" "}
-              <span className="font-sinhala text-[15px] font-bold text-ink">
+              </span>
+              ,{" "}
+              <span lang="si" className="font-sinhala text-[15px] font-bold text-ink">
                 ශ්‍රී
+              </span>
+              , and{" "}
+              <span lang="ta" className="font-tamil text-[15px] font-bold text-ink">
+                ஸ்ரீ
               </span>{" "}
-              into loose pieces mid-animation. Sero UI segments by grapheme cluster
-              with{" "}
+              into loose pieces mid-animation. Sero UI segments by grapheme
+              cluster with{" "}
               <code className="border border-ink/20 bg-white px-1 font-mono text-[13px]">
                 Intl.Segmenter
-              </code>
-              , so a whole letter moves as one. Type is set in real Sinhala faces,
-              not a Latin fallback:
+              </code>{" "}
+              and pairs real Sinhala &amp; Tamil typefaces with safe vertical
+              line-height guards:
             </p>
             <div className="mt-6">
               <SinhalaSpecimen />
             </div>
             <p className="mt-4 border-l-4 border-saffron bg-white px-4 py-3 text-sm leading-relaxed text-muted">
-              Sinhala ships today. More scripts land as they are designed, not as
-              an afterthought.
+              Sinhala and Tamil ship together from day one—tested with{" "}
+              <code className="border border-ink/20 bg-paper px-1 font-mono text-[12px]">
+                lang=&quot;si&quot;
+              </code>{" "}
+              and{" "}
+              <code className="border border-ink/20 bg-paper px-1 font-mono text-[12px]">
+                lang=&quot;ta&quot;
+              </code>{" "}
+              line-height and ligature protections.
             </p>
           </section>
 
