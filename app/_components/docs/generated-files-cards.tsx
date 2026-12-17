@@ -6,12 +6,22 @@ const cards = [
   {
     file: "sero.config.json",
     bg: "bg-sky-200",
-    desc: "Stores your chosen script, font family, Lanka Brutal preset, starter pack, and Sinhala line-height tokens.",
+    desc: "Stores your chosen script, font family, style preset, starter pack, agents, and accessibility settings.",
   },
   {
-    file: ".sero/agent-guide.json",
+    file: ".sero/skills/sero-ui/SKILL.md",
+    bg: "bg-saffron/70",
+    desc: "The shared workflow and task router every selected agent reads, with focused references for themes, components, accessibility, motion, testing, and security.",
+  },
+  {
+    file: "Native agent files",
     bg: "bg-emerald-200",
-    desc: "Gives OpenCode, Claude Code, Gemini CLI, Codex, and Cursor instant context on your Sero UI setup.",
+    desc: "Only for your selected agents: SKILL.md in each agent's discovery folder, or a Cursor rule, plus a managed pointer in AGENTS.md, CLAUDE.md, or GEMINI.md.",
+  },
+  {
+    file: ".sero/install-manifest.json",
+    bg: "bg-violet-200",
+    desc: "Records installed files and checksums so later setup runs update untouched files and preserve your edits.",
   },
 ];
 
@@ -36,7 +46,7 @@ export function GeneratedFilesCards() {
             style={{ boxShadow: "4px 4px 0px #0a0a0a" }}
             className={`cursor-pointer border-2 border-ink ${card.bg} p-4`}
           >
-            <p className="font-mono text-xs font-black uppercase">{card.file}</p>
+            <p className="break-words font-mono text-xs font-black uppercase">{card.file}</p>
             <p className="mt-1 text-xs font-bold text-ink/80">{card.desc}</p>
           </fm.div>
         ))}

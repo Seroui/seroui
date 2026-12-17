@@ -25,41 +25,59 @@ const tocItems = [
 
 const badges = ["MIT licensed", "AI-native", "Sinhala · Tamil · EN"];
 
-const skillFile = `# Sero UI Coding Skill
+const skillFile = `---
+name: sero-ui
+description: Build, style, test, and review Sero UI interfaces
+in this project.
+metadata:
+  kit-version: "0.1.0"
+---
 
-## Rules
-- Toggle themes with data-theme="bold" | "clean"
-- Never split Sinhala or Tamil with .split("")
-- Use Intl.Segmenter for grapheme-safe text
+# Sero UI
 
-## Signatures
-- Button: variant "primary" | "secondary"
-  | "brutalist" | "ghost", loading
-- IndicTextReveal: text, locale ("si" | "ta"), delay
-- LKRFormatter: value, locale ("en" | "si" | "ta")`;
+## Before changing code
+1. Read sero.config.json and references/project.md.
+2. Inspect the actual Sero UI files available in this project.
+3. Read only the references needed for the task.
 
-const agentsFile = `## Sero UI
+## Task routing
+| Request                    | Read                    |
+| -------------------------- | ----------------------- |
+| Theme, colours, typography | references/themes.md    |
+| Add or compose a component | references/components.md|
+| Keyboard, focus, scripts   | references/accessibility.md |
+| Tests and checks           | references/testing.md   |`;
 
-- Install: npm i @sero-ui/react
-- Run: npx sero-ui init
-- Theme: data-theme="bold" | "clean" on <html>
-- Sinhala & Tamil: use <IndicTextReveal>
-  or Intl.Segmenter, never .split("")
-- Currency: use <LKRFormatter>`;
+const agentsFile = `<!-- sero-ui-agent-kit:start -->
+## Sero UI agent kit
 
-const llmsFile = `# Sero UI (by Vertexcore AI)
-> Sri Lanka–first animated React components for AI-assisted development.
+This project uses Sero UI. Before creating, changing, or reviewing UI,
+read \`.sero/skills/sero-ui/SKILL.md\` and follow only the references
+needed for the task.
 
-## Docs
-- Introduction: /docs/introduction
-- Components: /docs/components/actions/buttons
-- Agent setup: /docs/agents/setup
-- Skill: /skill.md
+- OpenCode: load the \`sero-ui\` skill (or mention \`@sero-ui\`).
+- Claude Code: use \`/sero-ui\`.
 
-## Notes
-- Tailwind CSS v4, React 19, Base UI primitives, MIT licensed
-- Themes: bold (Lanka Brutal) and clean
-- Scripts: Sinhala (si), Tamil (ta), English (en)`;
+This block is maintained by the Sero UI installer. Edit outside the
+markers instead of editing inside them.
+<!-- sero-ui-agent-kit:end -->`;
+
+const llmsFile = `# Sero UI
+
+> Sri Lanka-first React and Next.js component library by Vertexcore AI.
+
+## Start here
+- [Introduction](https://seroui.dev/docs/introduction): What Sero UI is.
+- [Installation](https://seroui.dev/docs/installation): Install and run setup.
+
+## AI Agents
+- [Agent Setup](https://seroui.dev/docs/agents/setup): Supported agents and installed files.
+- [Skill File](https://seroui.dev/docs/agents/skill-file): How the installed guide works.
+
+## Components
+- [Button](https://seroui.dev/docs/components/actions/buttons)
+- [Breadcrumb](https://seroui.dev/docs/components/navigation/breadcrumb)
+...`;
 
 export default function IntroductionPage() {
   return (
@@ -144,34 +162,41 @@ export default function IntroductionPage() {
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted">
               Most component libraries expect you to paste documentation into a
-              chat. Sero UI writes its documentation into your project instead.
-              One command creates three files your agent already knows how to
-              read.
+              chat. Sero UI writes instructions into your project instead. One
+              setup writes your configuration, a shared agent guide, and a native
+              entry for each coding agent you select.
             </p>
 
             <div className="mt-6 space-y-3">
               <FileCard
-                name=".claude/skills/sero-ui/SKILL.md"
-                purpose="Exact props, variants and signatures. Your agent reads this before writing a component."
+                name=".sero/skills/sero-ui/SKILL.md"
+                purpose="Shared workflow. It reads your configuration, routes the agent to focused references, and sets verification rules. Every selected agent uses this same guide."
                 code={skillFile}
               />
               <FileCard
-                name="AGENTS.md"
-                purpose="Always-on project rules. Keeps theme and localization rules in context for every session."
+                name="AGENTS.md / CLAUDE.md / GEMINI.md"
+                purpose="The native entry for each selected agent points to the shared guide. Existing root files are kept; setup only appends a marked block with your confirmation."
                 code={agentsFile}
               />
               <FileCard
-                name="llms.txt"
-                purpose="A discovery index at the project root, so tools that look for llms.txt find the docs."
+                name="llms.txt (docs site)"
+                purpose="Served at seroui.dev/llms.txt as an index of documentation pages for language models. It is separate from the agent skill and is not generated into your project root."
                 code={llmsFile}
               />
             </div>
 
             <p className="mt-4 border-l-4 border-saffron bg-white px-4 py-3 text-sm leading-relaxed text-muted">
-              Writing both <strong className="text-ink">AGENTS.md</strong> and{" "}
-              <strong className="text-ink">SKILL.md</strong> is deliberate:
-              always-on rules plus a deep reference covers more than either file
-              alone.
+              A native entry plus one shared guide is deliberate: the entry is
+              placed where the agent already looks, while themes, accessibility,
+              testing, and security rules stay consistent across agents. Read{" "}
+              <a href="/docs/agents/setup" className="font-bold text-ink underline decoration-2 underline-offset-4">
+                Agent Setup
+              </a>{" "}
+              and{" "}
+              <a href="/docs/agents/skill-file" className="font-bold text-ink underline decoration-2 underline-offset-4">
+                Skill File
+              </a>{" "}
+              for the full flow.
             </p>
           </section>
 

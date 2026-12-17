@@ -33,7 +33,7 @@ const sampleConfig = `{
   },
   "stylePreset": "brutal",
   "starterPack": "core-feedback-motion",
-  "agents": ["opencode", "claude-code"],
+  "agents": ["opencode", "claude"],
   "accessibility": {
     "respectReducedMotion": true,
     "minTouchTargetPx": 44,
