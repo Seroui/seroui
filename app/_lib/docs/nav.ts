@@ -28,9 +28,9 @@ export const navGroups: NavGroup[] = [
   {
     title: "AI Agents",
     items: [
-      { label: "Agent Setup", status: "soon" },
-      { label: "Skill File", status: "soon" },
-      { label: "llms.txt", status: "soon" },
+      { label: "Agent Setup", href: "/docs/agents/setup" },
+      { label: "Skill File", href: "/docs/agents/skill-file" },
+      { label: "llms.txt", href: "/docs/agents/llms-txt" },
     ],
   },
   {

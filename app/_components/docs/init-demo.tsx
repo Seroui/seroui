@@ -14,11 +14,12 @@ Build a checkout card with Sero UI.
 const COMMAND = "npx sero-ui init";
 
 const TERMINAL_LINES = [
+  "✓ wrote .sero/skills/sero-ui/SKILL.md",
+  "✓ wrote CLAUDE.md managed block",
   "✓ wrote .claude/skills/sero-ui/SKILL.md",
-  "✓ wrote AGENTS.md and llms.txt",
   '$ agent "build prompt.md"',
   "→ reading prompt.md",
-  "→ reading SKILL.md",
+  "→ reading .sero/skills/sero-ui/SKILL.md",
   "✓ created CheckoutCard.tsx",
 ];
 
