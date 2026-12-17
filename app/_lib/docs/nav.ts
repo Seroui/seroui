@@ -20,9 +20,9 @@ export const navGroups: NavGroup[] = [
     title: "Getting Started",
     items: [
       { label: "Introduction", href: "/docs/introduction" },
-      { label: "Installation", status: "soon" },
-      { label: "CLI (init)", status: "soon" },
-      { label: "Changelog", status: "soon" },
+      { label: "Installation", href: "/docs/installation" },
+      { label: "CLI (init)", href: "/docs/cli" },
+      { label: "Changelog", href: "/docs/changelog" },
     ],
   },
   {

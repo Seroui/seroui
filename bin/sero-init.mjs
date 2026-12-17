@@ -2,10 +2,13 @@ import * as p from '@clack/prompts';
 import figlet from 'figlet';
 import gradient from 'gradient-string';
 import { exec } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { access, mkdir, writeFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
+import { installAgentKit } from '../lib/agent-kit/index.mjs';
 
 const run = promisify(exec);
+const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 const check = (value) => {
   if (p.isCancel(value)) {
@@ -214,7 +217,7 @@ try {
   await new Promise((r) => setTimeout(r, 800));
   s.stop('Core & font packages installed');
 
-  s.start('Writing sero.config.json and agent context...');
+  s.start('Writing sero.config.json...');
   const config = {
     name: 'sero-ui',
     script,
@@ -251,14 +254,59 @@ try {
       2
     )
   );
-  s.stop('Configuration & agent files written');
+  s.stop('Configuration written');
 } catch (err) {
   s.stop('Installation failed');
   p.log.error(err.message);
   process.exit(1);
 }
 
-// 9. Post-Install Guidance
+// 9. Agent Kit Installation
+let agentKit;
+try {
+  agentKit = await installAgentKit({
+    projectRoot: process.cwd(),
+    agents,
+    version: packageJson.version,
+    confirm: async ({ message }) =>
+      check(
+        await p.confirm({
+          message,
+          initialValue: false,
+        })
+      ),
+  });
+} catch (err) {
+  p.log.error(`Agent kit installation failed: ${err.message}`);
+  process.exit(1);
+}
+
+const symbolByKind = {
+  written: '+',
+  updated: '~',
+  skipped: '!',
+};
+
+const changed = agentKit.changes.filter((change) => change.kind !== 'unchanged');
+const unchangedCount = agentKit.changes.filter((change) => change.kind === 'unchanged').length;
+
+if (changed.length > 0) {
+  p.note(
+    changed
+      .map((change) => `${symbolByKind[change.kind]} ${change.path}${change.reason ? ` — ${change.reason}` : ''}`)
+      .join('\n'),
+    'Agent kit files (+ written, ~ updated, ! skipped)'
+  );
+}
+
+const skippedCount = changed.filter((change) => change.kind === 'skipped').length;
+if (unchangedCount > 0 || skippedCount > 0) {
+  p.log.info(
+    `${unchangedCount} agent kit file${unchangedCount === 1 ? '' : 's'} already up to date${skippedCount > 0 ? `; ${skippedCount} skipped to preserve local changes` : ''}.`
+  );
+}
+
+// 10. Post-Install Guidance
 if (selectedFont.pkg) {
   p.note(
     `import '@fontsource/${selectedFont.pkg}';\nimport { MotionConfig } from 'motion/react';\n\n/* CSS: font-family: ${selectedFont.hint}; */`,
@@ -270,5 +318,10 @@ if (selectedFont.pkg) {
     'Custom font setup note'
   );
 }
+
+p.note(
+  'Use the sero-ui skill to add a pricing card in the configured style and language, then run the relevant checks.',
+  'Try it with your agent'
+);
 
 p.outro(colors('Sero UI is ready!'));

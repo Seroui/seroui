@@ -44,3 +44,11 @@ next-env.d.ts
 # local docs
 /docs/
 
+# Sero UI generated local setup and agent rules (recreated by the installer)
+/.sero/
+/sero.config.json
+/.opencode/skills/sero-ui/
+/.claude/skills/sero-ui/
+/.agents/skills/sero-ui/
+/.gemini/skills/sero-ui/
+/.cursor/rules/sero-ui.mdc
