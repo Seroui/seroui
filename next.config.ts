@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/",
+        destination: "/docs/introduction",
+        permanent: false,
+      },
+      {
         source: "/docs/components/cards-layout/badge-tag-chip",
         destination: "/docs/components/feedback/status-badge",
         permanent: true,

@@ -136,22 +136,26 @@ export default function CookiesPage() {
 
       <LegalSection id="contact" title="Contact" index={7}>
         <p>
-          Questions about cookies or privacy:{" "}
+          Questions about cookies or privacy are handled through the{" "}
           <a
-            href={`mailto:${legalInfo.privacyEmail}`}
+            href={legalInfo.githubOrgUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-bold text-ink underline decoration-2 underline-offset-4"
           >
-            {legalInfo.privacyEmail}
-          </a>
-        </p>
-        <p>
-          General questions:{" "}
+            {legalInfo.githubHandle} GitHub organization
+          </a>{" "}
+          and{" "}
           <a
-            href={`mailto:${legalInfo.generalEmail}`}
+            href={legalInfo.issues}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-bold text-ink underline decoration-2 underline-offset-4"
           >
-            {legalInfo.generalEmail}
+            issue tracker
           </a>
+          . Sero UI does not publish an email address; please do not post
+          personal or sensitive information in a public issue.
         </p>
       </LegalSection>
     </LegalPage>

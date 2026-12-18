@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { SiteSearch } from "../docs/site-search";
+import { GithubStarButton } from "../github-star-button";
 
 const links = [
   { label: "Docs", href: "/docs/introduction" },
@@ -31,7 +32,7 @@ export function LegalHeader() {
           Legal
         </Link>
 
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex items-center gap-3 sm:gap-4">
           <SiteSearch className="hidden w-48 md:block xl:w-56" />
           <nav aria-label="Legal pages" className="flex items-center gap-3 sm:gap-5">
             {links.map((link) => (
@@ -44,6 +45,9 @@ export function LegalHeader() {
               </Link>
             ))}
           </nav>
+          <div className="hidden sm:block">
+            <GithubStarButton />
+          </div>
         </div>
       </div>
     </motion.header>

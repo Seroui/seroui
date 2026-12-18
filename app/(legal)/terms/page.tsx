@@ -225,23 +225,25 @@ export default function TermsPage() {
 
       <LegalSection id="contact" title="Contact" index={13}>
         <p>
-          Questions about these terms:{" "}
+          Questions about these terms can be raised through the{" "}
           <a
-            href={`mailto:${legalInfo.generalEmail}`}
+            href={legalInfo.githubOrgUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-bold text-ink underline decoration-2 underline-offset-4"
           >
-            {legalInfo.generalEmail}
-          </a>
-        </p>
-        <p>
-          Project issues can also be raised at{" "}
+            {legalInfo.githubHandle} GitHub organization
+          </a>{" "}
+          or in the{" "}
           <a
-            href={legalInfo.repository}
+            href={legalInfo.issues}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-bold text-ink underline decoration-2 underline-offset-4"
           >
-            github.com/Seroui/seroui
+            Sero UI issue tracker
           </a>
-          .
+          . Do not include personal or sensitive information in a public issue.
         </p>
       </LegalSection>
     </LegalPage>

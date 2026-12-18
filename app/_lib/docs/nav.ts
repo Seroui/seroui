@@ -135,6 +135,7 @@ export const navGroups: NavGroup[] = [
           { label: "OTP Input", href: "/docs/components/forms/otp-input" },
           { label: "File Drop Zone", href: "/docs/components/forms/file-drop-zone" },
           { label: "Image Upload", href: "/docs/components/forms/image-upload" },
+          { label: "Sign In Form", href: "/docs/components/forms/sign-in-form" },
         ],
       },
       {

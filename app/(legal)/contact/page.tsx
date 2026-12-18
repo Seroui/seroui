@@ -10,11 +10,11 @@ import { legalInfo } from "../../_lib/legal";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Sero UI for general questions, privacy requests, security reports, and project issues.",
+    "Contact Sero UI through the project's GitHub organization for general questions, privacy requests, security reports, and project issues.",
 };
 
 const toc = [
-  { id: "general", label: "General questions" },
+  { id: "general", label: "GitHub organization" },
   { id: "privacy", label: "Privacy requests" },
   { id: "security", label: "Security reports" },
   { id: "bugs", label: "Bugs and feature requests" },
@@ -24,20 +24,23 @@ const toc = [
 const channels = [
   {
     label: "General",
-    email: legalInfo.generalEmail,
+    linkLabel: `${legalInfo.githubHandle} on GitHub`,
+    href: legalInfo.githubOrgUrl,
     note: "Documentation, licensing, partnerships, and everything else.",
     tone: "bg-saffron",
   },
   {
     label: "Privacy",
-    email: legalInfo.privacyEmail,
-    note: "Access, correction, deletion, and other data protection requests.",
+    linkLabel: "Open a minimal issue",
+    href: legalInfo.issues,
+    note: "Ask for a private channel without posting personal or sensitive data.",
     tone: "bg-teal/30",
   },
   {
     label: "Security",
-    email: legalInfo.securityEmail,
-    note: "Vulnerability reports and security concerns in the project.",
+    linkLabel: "GitHub security advisories",
+    href: `${legalInfo.repository}/security/advisories/new`,
+    note: "Report vulnerabilities privately if advisory reporting is enabled.",
     tone: "bg-pink/25",
   },
 ];
@@ -49,13 +52,13 @@ export default function ContactPage() {
       title="Contact"
       breadcrumb="Sero UI project"
       updated={legalInfo.lastUpdated}
-      intro="Choose the channel that fits your request. Email is best for private matters; GitHub is best for reproducible bugs and public feature requests."
+      intro="Sero UI does not publish an email address. Use the project's GitHub organization and issue tracker for questions, bugs, and feature requests. Do not post personal or security-sensitive details publicly."
       toc={toc}
     >
       <div className="grid gap-4 sm:grid-cols-3">
         {channels.map((channel, index) => (
           <LegalSection
-            key={channel.email}
+            key={channel.label}
             id={index === 0 ? "general" : index === 1 ? "privacy" : "security"}
             title={channel.label}
             index={index + 1}
@@ -64,10 +67,12 @@ export default function ContactPage() {
               className={`border-2 border-ink ${channel.tone} p-3 shadow-[4px_4px_0_0_#0a0a0a]`}
             >
               <a
-                href={`mailto:${channel.email}`}
+                href={channel.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="break-words font-mono text-xs font-black text-ink underline decoration-2 underline-offset-4"
               >
-                {channel.email}
+                {channel.linkLabel}
               </a>
               <p className="mt-2 text-xs leading-relaxed text-ink/75">
                 {channel.note}
@@ -82,17 +87,20 @@ export default function ContactPage() {
           For reproducible bugs, documentation corrections, and public feature
           requests, open an issue in the{" "}
           <a
-            href={legalInfo.repository}
+            href={legalInfo.issues}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-bold text-ink underline decoration-2 underline-offset-4"
           >
-            Sero UI repository
+            Sero UI issue tracker
           </a>
           . Search existing issues first so the same problem is not reported
           twice.
         </p>
         <p>
           Do not put passwords, API keys, personal data, or unpublished security
-          details in a public issue. Use the security address for vulnerabilities.
+          details in a public issue. Use GitHub&apos;s private security advisory
+          channel for vulnerabilities.
         </p>
       </LegalSection>
 
@@ -104,8 +112,9 @@ export default function ContactPage() {
           <li>Clear reproduction steps and the expected result.</li>
           <li>Relevant logs or screenshots with secrets removed.</li>
           <li>
-            For privacy requests, the email address or interaction you want us to
-            review.
+            For privacy requests, a brief description of the request. Do not
+            include identity documents or sensitive personal data in a public
+            issue.
           </li>
         </ul>
         <LegalCallout>

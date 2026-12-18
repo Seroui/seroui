@@ -7,10 +7,11 @@ import {
   ArrowUpRight,
   Check,
   Download,
-  Mail,
   MessageCircle,
   Phone,
 } from "lucide-react";
+import { legalInfo } from "../../_lib/legal";
+import { GithubMark } from "../github-star-button";
 
 export function LinkButtonShowcase({
   motion,
@@ -178,11 +179,13 @@ export function LinkButtonShowcase({
             </a>
 
             <a
-              href="mailto:hello@seroui.dev"
+              href={legalInfo.githubOrgUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-bold underline underline-offset-4 hover:bg-sky-200"
             >
-              <Mail className="h-3.5 w-3.5" />
-              hello@seroui.dev
+              <GithubMark className="h-3.5 w-3.5" />
+              {legalInfo.githubHandle} on GitHub
             </a>
 
             <a

@@ -128,22 +128,37 @@ SOFTWARE.`}</code>
 
       <LegalSection id="questions" title="Questions" index={6}>
         <p>
-          Licensing questions:{" "}
+          Licensing questions can be raised through the{" "}
           <a
-            href={`mailto:${legalInfo.generalEmail}`}
+            href={legalInfo.githubOrgUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-bold text-ink underline decoration-2 underline-offset-4"
           >
-            {legalInfo.generalEmail}
+            {legalInfo.githubHandle} GitHub organization
+          </a>{" "}
+          or in the{" "}
+          <a
+            href={legalInfo.issues}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-ink underline decoration-2 underline-offset-4"
+          >
+            Sero UI issue tracker
           </a>
+          .
         </p>
         <p>
-          Security reports:{" "}
+          Security reports should use{" "}
           <a
-            href={`mailto:${legalInfo.securityEmail}`}
+            href={`${legalInfo.repository}/security/advisories/new`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-bold text-ink underline decoration-2 underline-offset-4"
           >
-            {legalInfo.securityEmail}
+            GitHub security advisories
           </a>
+          . Sero UI does not publish an email address.
         </p>
       </LegalSection>
     </LegalPage>

@@ -1,7 +1,6 @@
 /**
- * Shared legal and contact details.
- * Update these values before publishing if the operating entity, contact
- * addresses, or effective date change.
+ * Shared legal and project details. Contact is handled through the Sero UI
+ * GitHub organization; no public email addresses are published.
  */
 export const legalInfo = {
   product: "Sero UI",
@@ -9,9 +8,9 @@ export const legalInfo = {
   jurisdiction: "Sri Lanka",
   effectiveDate: "17 December 2026",
   lastUpdated: "17 December 2026",
-  generalEmail: "hello@seroui.dev",
-  privacyEmail: "privacy@seroui.dev",
-  securityEmail: "security@seroui.dev",
+  githubHandle: "@Seroui",
+  githubOrgUrl: "https://github.com/Seroui",
   repository: "https://github.com/Seroui/seroui",
+  issues: "https://github.com/Seroui/seroui/issues",
   docs: "/docs/introduction",
 } as const;

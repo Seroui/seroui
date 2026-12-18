@@ -40,6 +40,7 @@ const ALIASES: Record<string, string> = {
   "/docs/components/forms/otp-input": "code verification 2fa one time password",
   "/docs/components/forms/file-drop-zone": "upload drag drop attachment",
   "/docs/components/forms/image-upload": "photo avatar gallery cover",
+  "/docs/components/forms/sign-in-form": "login signin auth password account credentials alerts",
   "/docs/components/charts/line-area-chart": "graph data visualization line area",
   "/docs/components/charts/bar-chart": "graph data visualization column",
   "/docs/components/charts/pie-donut-chart": "graph data visualization segment",
@@ -317,8 +318,10 @@ export function SiteSearch({
     }
 
     function onKeyDown(event: KeyboardEvent) {
+      if (!event || typeof event.key !== "string") return;
       if (!isVisible()) return;
 
+      const key = event.key;
       const target = event.target as HTMLElement | null;
       const editable = Boolean(
         target &&
@@ -329,9 +332,9 @@ export function SiteSearch({
       );
 
       const isCommandK =
-        event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey);
+        (key === "k" || key === "K") && (event.metaKey || event.ctrlKey);
 
-      if (isCommandK || (event.key === "/" && !editable)) {
+      if (isCommandK || (key === "/" && !editable)) {
         event.preventDefault();
         if (variant === "trigger") setOverlayOpen(true);
         else inputRef.current?.focus();
@@ -345,7 +348,7 @@ export function SiteSearch({
   useEffect(() => {
     if (!overlayOpen) return;
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOverlayOpen(false);
+      if (event && event.key === "Escape") setOverlayOpen(false);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

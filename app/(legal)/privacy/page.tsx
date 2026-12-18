@@ -10,7 +10,7 @@ import { legalInfo } from "../../_lib/legal";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Sero UI and Vertexcore AI handle information on the documentation site, in contact messages, and through the local installer.",
+    "How Sero UI and Vertexcore AI handle information on the documentation site, through GitHub project interactions, and in the local installer.",
 };
 
 const toc = [
@@ -45,20 +45,33 @@ export default function PrivacyPage() {
         <p>
           <strong className="font-bold text-ink">seroui.dev</strong> is the
           documentation site for Sero UI, an open-source React and Next.js
-          component library. The project is operated under the{" "}
+          component library maintained under the{" "}
+          <a
+            href={legalInfo.githubOrgUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-ink underline decoration-2 underline-offset-4"
+          >
+            {legalInfo.githubHandle} GitHub organization
+          </a>
+          . The site is operated under the{" "}
           <strong className="font-bold text-ink">Vertexcore AI</strong> name in{" "}
           {legalInfo.jurisdiction}.
         </p>
         <p>
-          For privacy questions, contact{" "}
+          Sero UI does not publish an email address. For privacy questions, use
+          the project&apos;s GitHub organization and{" "}
           <a
-            href={`mailto:${legalInfo.privacyEmail}`}
+            href={legalInfo.issues}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-bold text-ink underline decoration-2 underline-offset-4"
           >
-            {legalInfo.privacyEmail}
+            issue tracker
           </a>
-          . If you need formal entity details for a legal request, email us and
-          we will provide the available information.
+          , and do not post personal or sensitive information publicly. If you
+          need formal entity details for a legal request, open a minimal issue
+          asking for an appropriate private channel.
         </p>
       </LegalSection>
 
@@ -71,7 +84,10 @@ export default function PrivacyPage() {
             index.
           </li>
           <li>The Sero UI installer and command-line setup tool.</li>
-          <li>Messages you send us by email or through project channels.</li>
+          <li>
+            Interactions you choose to start through the project&apos;s GitHub
+            organization, such as issues, discussions, and pull requests.
+          </li>
         </ul>
         <p>
           It does not cover third-party websites, package registries, or agent
@@ -95,9 +111,10 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong className="font-bold text-ink">Information you send us.</strong>{" "}
-          When you email us or open a project issue, we receive the information
-          you choose to include, such as your name, email address, message, and
-          any attachments.
+          When you open an issue, discussion, or pull request on GitHub, we
+          receive the information you choose to include, such as your GitHub
+          username, message, attachments, and any public profile information you
+          make available.
         </p>
         <p>
           <strong className="font-bold text-ink">No accounts or payments.</strong>{" "}
@@ -180,10 +197,9 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-2 pl-5">
           <li>Hosting and infrastructure providers.</li>
           <li>DNS, content delivery, and security providers.</li>
-          <li>Email providers used to receive and respond to messages.</li>
           <li>
-            Source code hosting and issue tracking providers, when you choose to
-            interact with the project there.
+            Source code hosting and issue tracking providers, including GitHub,
+            when you choose to interact with the project there.
           </li>
           <li>
             Professional advisers, regulators, or authorities where required by
@@ -213,8 +229,8 @@ export default function PrivacyPage() {
             required for an investigation.
           </li>
           <li>
-            Emails and issue reports are kept for as long as needed to respond and
-            maintain a record of the request.
+            Issue reports and project discussions are kept for as long as needed
+            to respond and maintain a record of the request.
           </li>
           <li>
             We do not retain analytics profiles because we do not currently use
@@ -235,8 +251,8 @@ export default function PrivacyPage() {
         </p>
         <p>
           No internet transmission or storage system is completely secure. We
-          cannot guarantee absolute security, and you should avoid sending
-          sensitive personal data through general contact channels.
+          cannot guarantee absolute security, and you should avoid posting
+          sensitive personal data in public GitHub issues or discussions.
         </p>
       </LegalSection>
 
@@ -247,16 +263,21 @@ export default function PrivacyPage() {
           withdraw consent where consent is the basis for processing.
         </p>
         <p>
-          Send requests to{" "}
+          Sero UI does not publish an email address. To make a privacy request,
+          open a minimal issue through the{" "}
           <a
-            href={`mailto:${legalInfo.privacyEmail}`}
+            href={legalInfo.issues}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-bold text-ink underline decoration-2 underline-offset-4"
           >
-            {legalInfo.privacyEmail}
-          </a>
-          . We may need to verify your identity before acting on a request. You
-          may also complain to the Data Protection Authority of Sri Lanka or the
-          supervisory authority in your jurisdiction.
+            Sero UI issue tracker
+          </a>{" "}
+          asking for an appropriate private channel, without posting personal or
+          sensitive data publicly. We may need to verify your identity before
+          acting on a request. You may also complain to the Data Protection
+          Authority of Sri Lanka or the supervisory authority in your
+          jurisdiction.
         </p>
       </LegalSection>
 
@@ -289,22 +310,25 @@ export default function PrivacyPage() {
 
       <LegalSection id="contact" title="Contact" index={15}>
         <p>
-          Privacy requests:{" "}
+          General questions and privacy requests are handled through the{" "}
           <a
-            href={`mailto:${legalInfo.privacyEmail}`}
+            href={legalInfo.githubOrgUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-bold text-ink underline decoration-2 underline-offset-4"
           >
-            {legalInfo.privacyEmail}
-          </a>
-        </p>
-        <p>
-          General questions:{" "}
+            {legalInfo.githubHandle} GitHub organization
+          </a>{" "}
+          and{" "}
           <a
-            href={`mailto:${legalInfo.generalEmail}`}
+            href={legalInfo.issues}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-bold text-ink underline decoration-2 underline-offset-4"
           >
-            {legalInfo.generalEmail}
+            issue tracker
           </a>
+          . Do not post personal or sensitive information in a public issue.
         </p>
         <p>
           This policy is provided for transparency and does not create rights

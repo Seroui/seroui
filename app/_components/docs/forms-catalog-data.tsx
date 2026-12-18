@@ -21,6 +21,8 @@ import {
   FileText,
   Image as ImageIcon,
   LoaderCircle,
+  LockKeyhole,
+  Mail,
   RefreshCw,
   Smartphone,
   Trash2,
@@ -1367,6 +1369,399 @@ function ImageUploadPreview({ motion }: { motion: boolean }) {
 }
 
 /* -------------------------------------------------------------------------- */
+/*  Sign In Form                                                              */
+/* -------------------------------------------------------------------------- */
+
+const DEMO_EMAIL = "demo@seroui.dev";
+const DEMO_PASSWORD = "sero1234";
+
+type SignInTone = "error" | "success" | "info";
+type SignInStatus = "idle" | "submitting" | "success" | "error";
+
+type SignInAlert = {
+  id: number;
+  tone: SignInTone;
+  title: string;
+  message: string;
+};
+
+function SignInFormPreview({ motion }: { motion: boolean }) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [status, setStatus] = useState<SignInStatus>("idle");
+  const [alert, setAlert] = useState<SignInAlert | null>(null);
+  const alertSeq = useRef(0);
+  const timeoutRef = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+    },
+    []
+  );
+
+  function nextAlert(tone: SignInTone, title: string, message: string) {
+    alertSeq.current += 1;
+    setAlert({ id: alertSeq.current, tone, title, message });
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "submitting") return;
+
+    const nextErrors: { email?: string; password?: string } = {};
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      nextErrors.email = "Email address is required.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      nextErrors.email = "Enter a valid email address, for example demo@seroui.dev.";
+    }
+    if (!password) {
+      nextErrors.password = "Password is required.";
+    } else if (password.length < 8) {
+      nextErrors.password = "Password must be at least 8 characters.";
+    }
+
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      setStatus("error");
+      nextAlert(
+        "error",
+        "Check the highlighted fields",
+        "Fix the validation errors above, then try signing in again."
+      );
+      return;
+    }
+
+    setStatus("submitting");
+    setAlert(null);
+    timeoutRef.current = window.setTimeout(() => {
+      if (trimmedEmail.toLowerCase() === DEMO_EMAIL && password === DEMO_PASSWORD) {
+        setStatus("success");
+        nextAlert(
+          "success",
+          "Signed in successfully",
+          `Welcome back, ${trimmedEmail}. This demo does not create a session or store credentials.`
+        );
+      } else {
+        setStatus("error");
+        nextAlert(
+          "error",
+          "Sign in failed",
+          "Incorrect email or password. Use the demo credentials or reset the fields and try again."
+        );
+      }
+    }, 1100);
+  }
+
+  function handleForgotPassword() {
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setStatus("error");
+      setErrors((current) => ({
+        ...current,
+        email: "Enter a valid email address before requesting a reset link.",
+      }));
+      nextAlert(
+        "error",
+        "Email needed for reset",
+        "Type your email address first so we know where a reset link would go."
+      );
+      return;
+    }
+    nextAlert(
+      "info",
+      "Password reset requested",
+      `If an account exists for ${trimmedEmail}, a reset link would be sent. No email is sent from this demo.`
+    );
+  }
+
+  function fillDemoCredentials() {
+    if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
+    setErrors({});
+    setStatus("idle");
+    nextAlert(
+      "info",
+      "Demo credentials filled",
+      "Submit the form to see the loading state and success alert."
+    );
+  }
+
+  function resetToSignIn() {
+    if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+    setEmail("");
+    setPassword("");
+    setErrors({});
+    setAlert(null);
+    setStatus("idle");
+    setShowPassword(false);
+  }
+
+  const alertToneClass =
+    alert?.tone === "success"
+      ? "border-emerald-900 bg-emerald-100 text-emerald-950"
+      : alert?.tone === "error"
+        ? "border-red-900 bg-rose-100 text-red-950"
+        : "border-sky-900 bg-sky-100 text-sky-950";
+
+  return (
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_16rem]">
+      <div className="border-2 border-ink bg-white shadow-[4px_4px_0_0_#0a0a0a]">
+        <div className="flex items-center justify-between border-b-2 border-ink bg-saffron px-4 py-2.5">
+          <p className="flex items-center gap-1.5 font-mono text-[11px] font-black uppercase tracking-wider">
+            <LockKeyhole className="h-3.5 w-3.5" aria-hidden /> Account access
+          </p>
+          <span className="border border-ink bg-white px-1.5 py-0.5 font-mono text-[9px] font-black">
+            DEMO ONLY
+          </span>
+        </div>
+
+        <AnimatePresence mode="wait">
+          {status === "success" ? (
+            <fm.div
+              key="signin-success"
+              initial={motion ? { opacity: 0, scale: 0.96 } : false}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={motion ? { opacity: 0, scale: 0.96 } : { opacity: 0 }}
+              transition={{ type: "spring", stiffness: 360, damping: 24, duration: motion ? undefined : 0 }}
+              className="space-y-4 p-6 text-center"
+            >
+              <fm.span
+                initial={motion ? { scale: 0, rotate: -20 } : false}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: "spring", stiffness: 460, damping: 18, delay: motion ? 0.05 : 0 }}
+                className="mx-auto grid h-14 w-14 place-items-center border-2 border-ink bg-emerald-300 shadow-[3px_3px_0_0_#0a0a0a]"
+              >
+                <Check className="h-7 w-7" aria-hidden />
+              </fm.span>
+              <div>
+                <p className="text-lg font-black">You&apos;re signed in</p>
+                <p className="mt-1 text-sm font-medium text-ink/65">
+                  Signed in as {email.trim()}. No session or credentials are stored by this demo.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={resetToSignIn}
+                className="inline-flex items-center gap-1.5 border-2 border-ink bg-white px-3 py-1.5 font-mono text-[11px] font-black uppercase shadow-[2px_2px_0_0_#0a0a0a] transition hover:bg-saffron active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              >
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden /> Back to sign in
+              </button>
+            </fm.div>
+          ) : (
+            <fm.form
+              key="signin-form"
+              noValidate
+              onSubmit={handleSubmit}
+              initial={motion ? { opacity: 0 } : false}
+              animate={{ opacity: 1 }}
+              exit={motion ? { opacity: 0 } : { opacity: 0 }}
+              transition={{ duration: motion ? 0.2 : 0 }}
+              className="space-y-4 p-5"
+            >
+              <AnimatePresence initial={false}>
+                {alert && (
+                  <fm.div
+                    key={alert.id}
+                    role={alert.tone === "error" ? "alert" : "status"}
+                    aria-live={alert.tone === "error" ? "assertive" : "polite"}
+                    initial={motion ? { opacity: 0, y: -8, x: 0 } : false}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      x: motion && alert.tone === "error" ? [0, -6, 6, -4, 4, 0] : 0,
+                    }}
+                    exit={motion ? { opacity: 0, y: -6 } : { opacity: 0 }}
+                    transition={{ duration: motion ? 0.28 : 0, ease: "easeOut" }}
+                    className={`flex items-start gap-2 border-2 px-3 py-2.5 text-xs font-bold ${alertToneClass}`}
+                  >
+                    {alert.tone === "success" ? (
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                    ) : (
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                    )}
+                    <span>
+                      <span className="block font-black">{alert.title}</span>
+                      <span className="mt-0.5 block font-medium opacity-80">{alert.message}</span>
+                    </span>
+                  </fm.div>
+                )}
+              </AnimatePresence>
+
+              <div className="space-y-1.5">
+                <label htmlFor="sero-signin-email" className={labelClass}>
+                  Email address
+                </label>
+                <div className="relative">
+                  <Mail
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/45"
+                    aria-hidden
+                  />
+                  <input
+                    id="sero-signin-email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      setErrors((current) => ({ ...current, email: undefined }));
+                    }}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "sero-signin-email-error" : "sero-signin-email-help"}
+                    placeholder="you@example.com"
+                    className={`${inputClass} pl-9`}
+                  />
+                </div>
+                {errors.email ? (
+                  <FieldError id="sero-signin-email-error">{errors.email}</FieldError>
+                ) : (
+                  <p id="sero-signin-email-help" className="text-xs font-medium text-ink/55">
+                    Use the demo email to preview a successful sign in.
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="sero-signin-password" className={labelClass}>
+                  Password
+                </label>
+                <div className="relative">
+                  <input
+                    id="sero-signin-password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(event) => {
+                      setPassword(event.target.value);
+                      setErrors((current) => ({ ...current, password: undefined }));
+                    }}
+                    aria-invalid={Boolean(errors.password)}
+                    aria-describedby={
+                      errors.password ? "sero-signin-password-error" : "sero-signin-password-help"
+                    }
+                    placeholder="At least 8 characters"
+                    className={`${inputClass} pr-11`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((value) => !value)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-pressed={showPassword}
+                    className="absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center border-2 border-ink bg-paper text-ink transition hover:bg-saffron"
+                  >
+                    <fm.span
+                      key={showPassword ? "hide" : "show"}
+                      initial={motion ? { scale: 0.6, opacity: 0 } : false}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: motion ? 0.16 : 0 }}
+                      className="grid place-items-center"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" aria-hidden />
+                      ) : (
+                        <Eye className="h-4 w-4" aria-hidden />
+                      )}
+                    </fm.span>
+                  </button>
+                </div>
+                {errors.password ? (
+                  <FieldError id="sero-signin-password-error">{errors.password}</FieldError>
+                ) : (
+                  <p id="sero-signin-password-help" className="text-xs font-medium text-ink/55">
+                    Passwords stay in local component state only.
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-ink/75">
+                  <input
+                    type="checkbox"
+                    checked={remember}
+                    onChange={(event) => setRemember(event.target.checked)}
+                    className="h-4 w-4 accent-[#0a0a0a]"
+                  />
+                  Remember me
+                </label>
+                <button
+                  type="button"
+                  onClick={handleForgotPassword}
+                  className="font-mono text-[10px] font-black uppercase tracking-wider text-ink/65 underline decoration-2 underline-offset-2 transition hover:text-ink"
+                >
+                  Forgot password?
+                </button>
+              </div>
+
+              <div className="space-y-2 border-t-2 border-ink/10 pt-4">
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  className="inline-flex w-full items-center justify-center gap-2 border-2 border-ink bg-saffron px-4 py-2.5 text-xs font-black uppercase shadow-[3px_3px_0_0_#0a0a0a] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#0a0a0a] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none disabled:cursor-wait disabled:opacity-70"
+                >
+                  {status === "submitting" && (
+                    <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden />
+                  )}
+                  {status === "submitting" ? "Signing in..." : "Sign in"}
+                </button>
+                <button
+                  type="button"
+                  onClick={fillDemoCredentials}
+                  className="inline-flex w-full items-center justify-center gap-1.5 border-2 border-ink bg-white px-4 py-2 font-mono text-[10px] font-black uppercase tracking-wider transition hover:bg-paper"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" aria-hidden /> Fill demo credentials
+                </button>
+              </div>
+            </fm.form>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <aside className="space-y-3">
+        <div className="border-2 border-ink bg-sky-200 p-4 shadow-[4px_4px_0_0_#0a0a0a]">
+          <p className="font-mono text-[10px] font-black uppercase tracking-wider">Demo credentials</p>
+          <dl className="mt-3 space-y-2 text-xs font-bold">
+            <div>
+              <dt className="font-mono text-[9px] uppercase tracking-wider text-ink/55">Email</dt>
+              <dd className="mt-0.5 select-all font-mono">{DEMO_EMAIL}</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[9px] uppercase tracking-wider text-ink/55">Password</dt>
+              <dd className="mt-0.5 select-all font-mono">{DEMO_PASSWORD}</dd>
+            </div>
+          </dl>
+          <p className="mt-3 text-[11px] font-medium leading-relaxed text-ink/70">
+            Wrong credentials trigger the error alert. Invalid fields show inline messages first.
+          </p>
+        </div>
+        <div className="border-2 border-ink bg-emerald-200 p-4 shadow-[4px_4px_0_0_#0a0a0a]">
+          <p className="font-mono text-[10px] font-black uppercase tracking-wider">Alert states</p>
+          <ul className="mt-2 space-y-1.5 text-xs font-bold text-ink/80">
+            <li>Error — role=&quot;alert&quot;</li>
+            <li>Success — role=&quot;status&quot;</li>
+            <li>Info — role=&quot;status&quot;</li>
+          </ul>
+        </div>
+        <div className="border-2 border-dashed border-ink/40 p-4">
+          <p className="font-mono text-[10px] font-black uppercase tracking-wider text-ink/50">
+            Frontend demo
+          </p>
+          <p className="mt-2 text-xs font-medium leading-relaxed text-ink/60">
+            No network request is made. Real authentication needs a server, secure password
+            hashing, and HttpOnly session cookies.
+          </p>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /*  Configs                                                                   */
 /* -------------------------------------------------------------------------- */
 
@@ -1718,6 +2113,73 @@ export function ImageUploadDemo() {
         transition={{ type: "spring", stiffness: 360, damping: 24, duration: motion ? undefined : 0 }}
       >
         <ImageUploadPreview motion={motion} />
+      </fm.div>
+    ),
+  },
+
+  "sign-in-form": {
+    title: "Sign In Form",
+    description:
+      "Email and password sign-in with show/hide password, remember me, inline validation, loading state, and animated error, info, and success alerts.",
+    fileName: "SignInFormDemo.tsx",
+    mdName: "sign-in-form.md",
+    tsxCode: () => `import { SignInForm } from "@sero-ui/react";
+
+export function SignInFormDemo() {
+  return (
+    <SignInForm
+      defaultEmail=""
+      showRememberMe
+      showForgotPassword
+      onForgotPassword={() => console.log("Reset requested")}
+      onSubmit={async ({ email, password, remember }) => {
+        await new Promise((resolve) => setTimeout(resolve, 900));
+        if (email === "demo@seroui.dev" && password === "sero1234") {
+          return { ok: true };
+        }
+        return { ok: false, message: "Incorrect email or password." };
+      }}
+    />
+  );
+}`,
+    mdCode: () => `# SignInForm - Sero UI Skill
+
+## Parts
+- Email field with type="email", autoComplete="email", and inline validation.
+- Password field with show/hide toggle and autoComplete="current-password".
+- Remember me checkbox and optional Forgot password action.
+- Submit button with loading spinner; disabled while submitting.
+- Form-level alert for error, success, and info messages.
+
+## Alerts
+- Error alerts use role="alert" and shake/fade in on failure.
+- Success and info alerts use role="status" so they are announced politely.
+- Explain what happened and how to recover; do not blame the user.
+- Inline field errors use aria-describedby and aria-invalid on the input.
+
+## Motion
+- Respect the Motion On / Off toggle; when off, show final states instantly.
+- Keep animations short (150-300ms) so error feedback stays immediate.
+
+## Security
+- Demo only: no request is sent, no credentials are stored, no session is created.
+- Never log passwords. Real auth requires a server, password hashing, rate limiting, and HttpOnly cookies.`,
+    propsList: [
+      { name: "onSubmit", type: "(credentials: { email: string; password: string; remember: boolean }) => Promise<{ ok: boolean; message?: string }> | void", defaultVal: "-", description: "Called with the credentials on submit; controls success or error state." },
+      { name: "defaultEmail", type: "string", defaultVal: '""', description: "Initial email value." },
+      { name: "status", type: '"idle" | "submitting" | "success" | "error"', defaultVal: '"idle"', description: "Controlled form state for loading and result UI." },
+      { name: "alert", type: "{ tone: 'error' | 'success' | 'info'; title: string; message: string } | null", defaultVal: "null", description: "Form-level alert content announced to assistive tech." },
+      { name: "showRememberMe", type: "boolean", defaultVal: "true", description: "Shows the remember me checkbox." },
+      { name: "showForgotPassword", type: "boolean", defaultVal: "true", description: "Shows the forgot password action." },
+      { name: "onForgotPassword", type: "() => void", defaultVal: "-", description: "Called when the forgot password action is triggered." },
+    ],
+    renderPreview: (motion) => (
+      <fm.div
+        initial={motion ? { opacity: 0, y: 10 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 360, damping: 24, duration: motion ? undefined : 0 }}
+      >
+        <SignInFormPreview motion={motion} />
       </fm.div>
     ),
   },

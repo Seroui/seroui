@@ -9,6 +9,7 @@ const formSlugs = [
   "otp-input",
   "file-drop-zone",
   "image-upload",
+  "sign-in-form",
 ] as const;
 
 export function generateStaticParams() {
