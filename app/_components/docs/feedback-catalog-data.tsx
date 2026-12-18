@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion as fm } from "motion/react";
 import {
+  Activity,
   AlertTriangle,
   Bell,
   Check,
@@ -32,59 +33,237 @@ export type FeedbackDocConfig = {
   renderPreview: (motion: boolean) => ReactNode;
 };
 
-function ToastPreview() {
-  const [visible, setVisible] = useState(true);
+type ToastTone = "success" | "error" | "warning" | "info";
+
+type ToastItem = {
+  id: number;
+  tone: ToastTone;
+  title: string;
+  description?: string;
+  action?: string;
+  duration: number;
+  remaining: number;
+  paused: boolean;
+};
+
+const TOAST_STYLES: Record<ToastTone, { bg: string; icon: ReactNode }> = {
+  success: { bg: "bg-emerald-300", icon: <CheckCircle2 className="h-4 w-4" aria-hidden /> },
+  error: { bg: "bg-rose-300", icon: <X className="h-4 w-4" aria-hidden /> },
+  warning: { bg: "bg-amber-200", icon: <AlertTriangle className="h-4 w-4" aria-hidden /> },
+  info: { bg: "bg-sky-200", icon: <Info className="h-4 w-4" aria-hidden /> },
+};
+
+const TOAST_PRESETS: Record<ToastTone, { title: string; description: string; duration: number }> = {
+  success: { title: "Order #1042 confirmed", description: "Receipt sent to kamal@example.lk", duration: 4500 },
+  error: { title: "Payment could not be processed", description: "Check the card details and try again.", duration: 6000 },
+  warning: { title: "Low stock on Ceylon cinnamon", description: "Only 4 units left in the Colombo warehouse.", duration: 5500 },
+  info: { title: "Draft saved automatically", description: "Last edit 2 seconds ago.", duration: 3500 },
+};
+
+function ToastPreview({ motion }: { motion: boolean }) {
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [nextId, setNextId] = useState(1);
+  const [position, setPosition] = useState<"bottom-right" | "top-right" | "top-center">("bottom-right");
+
+  // Tick every 100ms while at least one toast is running and not paused.
+  useEffect(() => {
+    if (!toasts.some((toast) => !toast.paused && toast.remaining > 0)) return;
+    const timer = window.setInterval(() => {
+      setToasts((current) =>
+        current
+          .map((toast) =>
+            toast.paused || toast.remaining <= 0
+              ? toast
+              : { ...toast, remaining: Math.max(0, toast.remaining - 100) }
+          )
+          .filter((toast) => toast.remaining > 0 || toast.paused)
+      );
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [toasts]);
+
+  function pushToast(tone: ToastTone, action?: string) {
+    const preset = TOAST_PRESETS[tone];
+    const id = nextId;
+    setNextId((value) => value + 1);
+    setToasts((current) => [
+      ...current.slice(-2),
+      {
+        id,
+        tone,
+        title: action ? "Item archived" : preset.title,
+        description: action ? "You can restore it for 10 seconds." : preset.description,
+        action,
+        duration: action ? 8000 : preset.duration,
+        remaining: action ? 8000 : preset.duration,
+        paused: false,
+      },
+    ]);
+  }
+
+  function dismiss(id: number) {
+    setToasts((current) => current.filter((toast) => toast.id !== id));
+  }
+
+  function setPaused(id: number, paused: boolean) {
+    setToasts((current) =>
+      current.map((toast) => (toast.id === id ? { ...toast, paused } : toast))
+    );
+  }
+
+  const positionClass =
+    position === "bottom-right"
+      ? "right-3 bottom-3"
+      : position === "top-right"
+        ? "right-3 top-3"
+        : "left-1/2 top-3 -translate-x-1/2";
+
   return (
     <div className="space-y-4">
-      <button
-        type="button"
-        onClick={() => setVisible((v) => !v)}
-        className="border-2 border-ink bg-saffron px-3 py-1.5 font-mono text-xs font-black shadow-[2px_2px_0_0_#0a0a0a]"
-      >
-        {visible ? "Dismiss Toasts" : "Trigger Toasts"}
-      </button>
-      <AnimatePresence>
-        {visible && (
-          <div className="grid gap-3 md:grid-cols-2">
-            {/* Brutal Toast */}
-            <fm.div
-              initial={{ opacity: 0, x: 24, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: 24 }}
-              transition={{ type: "spring", stiffness: 380, damping: 24 }}
-              className="flex items-center justify-between border-2 border-ink bg-emerald-300 p-3 shadow-[4px_4px_0_0_#0a0a0a]"
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          {(["success", "error", "warning", "info"] as ToastTone[]).map((tone) => (
+            <button
+              key={tone}
+              type="button"
+              onClick={() => pushToast(tone)}
+              className={`border-2 border-ink px-3 py-1.5 font-mono text-[11px] font-black uppercase shadow-[2px_2px_0_0_#0a0a0a] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_#0a0a0a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${TOAST_STYLES[tone].bg}`}
             >
-              <div className="flex items-center gap-2 text-xs font-black">
-                <CheckCircle2 className="h-4 w-4" /> Order #1042 confirmed!
-              </div>
-              <button type="button" onClick={() => setVisible(false)} className="border border-ink bg-white px-1.5 text-[10px] font-black">✕</button>
-            </fm.div>
+              {tone}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => pushToast("info", "Undo")}
+            className="border-2 border-ink bg-white px-3 py-1.5 font-mono text-[11px] font-black uppercase shadow-[2px_2px_0_0_#0a0a0a] transition hover:bg-paper active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+          >
+            Action / Undo
+          </button>
+        </div>
 
-            {/* Split Action Toast */}
-            <fm.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              className="flex items-center justify-between divide-x-2 divide-ink border-2 border-ink bg-white shadow-[3px_3px_0_0_#0a0a0a]"
+        <div
+          role="group"
+          aria-label="Toast position"
+          className="inline-flex divide-x-2 divide-ink border-2 border-ink bg-white"
+        >
+          {(
+            [
+              ["top-right", "Top R"],
+              ["top-center", "Top C"],
+              ["bottom-right", "Bottom R"],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={position === value}
+              onClick={() => setPosition(value)}
+              className={`px-2 py-1 font-mono text-[10px] font-black uppercase transition ${
+                position === value ? "bg-saffron" : "bg-white hover:bg-paper"
+              }`}
             >
-              <span className="px-3 py-2 text-xs font-bold">Item archived</span>
-              <button type="button" className="bg-sky-200 px-3 py-2 font-mono text-xs font-black hover:bg-sky-300">
-                UNDO
-              </button>
-            </fm.div>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
 
-            {/* Pill Compact Toast */}
-            <fm.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-amber-200 px-4 py-1.5 text-xs font-black"
-            >
-              <Info className="h-3.5 w-3.5" /> Draft saved automatically
-            </fm.div>
-          </div>
+      <div className="relative h-72 overflow-hidden border-2 border-ink bg-paper/70 shadow-[4px_4px_0_0_#0a0a0a]">
+        <p className="absolute left-3 top-3 font-mono text-[10px] font-bold uppercase tracking-wider text-ink/35">
+          Toast viewport · hover or focus pauses the timer
+        </p>
+
+        {toasts.length === 0 && (
+          <p className="absolute inset-0 grid place-items-center px-4 text-center text-xs font-bold text-ink/40">
+            Trigger a toast above. It auto-dismisses, pauses on hover/focus, and stacks up to three.
+          </p>
         )}
-      </AnimatePresence>
+
+        <div
+          aria-live="polite"
+          aria-atomic="false"
+          className={`pointer-events-none absolute z-10 flex w-[min(20rem,calc(100%-1.5rem))] flex-col gap-2 ${positionClass}`}
+        >
+          <AnimatePresence initial={false} mode="popLayout">
+            {toasts.map((toast) => {
+              const style = TOAST_STYLES[toast.tone];
+              const progress = Math.max(0, (toast.remaining / toast.duration) * 100);
+              return (
+                <fm.div
+                  key={toast.id}
+                  layout
+                  role={toast.tone === "error" ? "alert" : "status"}
+                  initial={motion ? { opacity: 0, x: 28, scale: 0.95 } : false}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={motion ? { opacity: 0, x: 28, scale: 0.92 } : { opacity: 0 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 26, duration: motion ? undefined : 0 }}
+                  onMouseEnter={() => setPaused(toast.id, true)}
+                  onMouseLeave={() => setPaused(toast.id, false)}
+                  onFocus={() => setPaused(toast.id, true)}
+                  onBlur={() => setPaused(toast.id, false)}
+                  className="pointer-events-auto overflow-hidden border-2 border-ink bg-white shadow-[4px_4px_0_0_#0a0a0a]"
+                >
+                  <div className={`flex items-start gap-2.5 p-3 ${toast.paused ? "bg-paper" : "bg-white"}`}>
+                    <span className={`grid h-7 w-7 shrink-0 place-items-center border-2 border-ink ${style.bg}`}>
+                      {style.icon}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-black leading-snug">{toast.title}</p>
+                      {toast.description && (
+                        <p className="mt-0.5 text-[11px] font-medium leading-snug text-ink/60">
+                          {toast.description}
+                        </p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => dismiss(toast.id)}
+                      aria-label={`Dismiss ${toast.title}`}
+                      className="grid h-5 w-5 shrink-0 place-items-center border border-ink bg-white text-[10px] font-black transition hover:bg-rose-200"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  {toast.action && (
+                    <div className="border-t-2 border-ink">
+                      <button
+                        type="button"
+                        onClick={() => dismiss(toast.id)}
+                        className="w-full bg-sky-200 px-3 py-1.5 text-left font-mono text-[11px] font-black uppercase transition hover:bg-sky-300"
+                      >
+                        {toast.action}
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="h-1.5 w-full bg-paper" aria-hidden>
+                    <fm.div
+                      animate={{ width: `${progress}%` }}
+                      transition={{ duration: motion ? 0.1 : 0 }}
+                      className={`h-full ${toast.paused ? "bg-ink/30" : "bg-ink"}`}
+                    />
+                  </div>
+                </fm.div>
+              );
+            })}
+          </AnimatePresence>
+        </div>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="flex items-center gap-2 border-2 border-ink bg-white p-3 text-xs font-bold shadow-[3px_3px_0_0_#0a0a0a]">
+          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />
+          <span className="truncate">Order #1042 confirmed</span>
+        </div>
+        <div className="flex items-center gap-2 rounded-full border-2 border-ink bg-amber-100 px-3 py-2 text-xs font-bold">
+          <Info className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          <span className="truncate">Draft saved automatically</span>
+        </div>
+        <div className="border-2 border-ink bg-ink p-3 font-mono text-[11px] font-bold text-paper shadow-[3px_3px_0_0_#ffb703]">
+          role=&quot;status&quot; · aria-live=&quot;polite&quot;
+        </div>
+      </div>
     </div>
   );
 }
@@ -238,6 +417,174 @@ function ConfettiPreview() {
   );
 }
 
+const initialChips = ["React", "Sinhala", "LKR", "Colombo"];
+
+function StatusBadgePreview({ motion }: { motion: boolean }) {
+  const [chips, setChips] = useState(initialChips);
+  const [filters, setFilters] = useState(["Design", "Localization"]);
+  const [count, setCount] = useState(0);
+
+  function toggleFilter(name: string) {
+    setFilters((current) =>
+      current.includes(name)
+        ? current.filter((item) => item !== name)
+        : [...current, name]
+    );
+  }
+
+  return (
+    <div className="space-y-7">
+      <div>
+        <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-ink/50">
+          Status badges &amp; sizes
+        </p>
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-black">
+          <span className="inline-flex items-center gap-1.5 border-2 border-ink bg-emerald-300 px-2.5 py-0.5">
+            <span className="relative flex h-2 w-2">
+              {motion && (
+                <fm.span
+                  animate={{ scale: [1, 1.9, 1], opacity: [0.8, 0, 0.8] }}
+                  transition={{ repeat: Infinity, duration: 1.6 }}
+                  className="absolute inset-0 rounded-full bg-ink"
+                />
+              )}
+              <span className="relative h-2 w-2 rounded-full bg-ink" />
+            </span>
+            ACTIVE
+          </span>
+          <span className="border-2 border-ink bg-amber-300 px-2.5 py-0.5">PENDING</span>
+          <span className="border-2 border-ink bg-rose-300 px-2.5 py-0.5">FAILED</span>
+          <span className="border-2 border-ink bg-white px-2.5 py-0.5 text-ink">BETA</span>
+          <span className="rounded-full border-2 border-ink bg-violet-300 px-3 py-0.5">NEW</span>
+          <span className="border-2 border-ink bg-sky-200 px-1.5 py-0.5 text-[9px]">SM</span>
+          <span className="border-2 border-ink bg-sky-300 px-2.5 py-0.5 text-[11px]">MD</span>
+          <span className="border-2 border-ink bg-sky-400 px-3 py-1 text-xs">LG</span>
+        </div>
+      </div>
+
+      <div className="grid gap-5 md:grid-cols-2">
+        <div>
+          <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-ink/50">
+            Dismissible chips
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <AnimatePresence mode="popLayout">
+              {chips.map((chip) => (
+                <fm.button
+                  key={chip}
+                  type="button"
+                  layout
+                  initial={motion ? { opacity: 0, scale: 0.85, y: 6 } : false}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={motion ? { opacity: 0, scale: 0.7 } : { opacity: 0 }}
+                  whileTap={motion ? { scale: 0.94 } : undefined}
+                  transition={{ type: "spring", stiffness: 420, damping: 26, duration: motion ? undefined : 0 }}
+                  onClick={() => setChips((current) => current.filter((item) => item !== chip))}
+                  className="inline-flex items-center gap-1.5 border-2 border-ink bg-white px-2.5 py-1 text-xs font-bold shadow-[2px_2px_0_0_#0a0a0a]"
+                >
+                  {chip}
+                  <X className="h-3 w-3" aria-hidden />
+                  <span className="sr-only">Remove {chip} filter</span>
+                </fm.button>
+              ))}
+            </AnimatePresence>
+            {chips.length === 0 && (
+              <button
+                type="button"
+                onClick={() => setChips(initialChips)}
+                className="border-2 border-ink bg-saffron px-2.5 py-1 font-mono text-[11px] font-black uppercase"
+              >
+                Reset chips
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-ink/50">
+            Selectable filters
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {["Design", "Engineering", "Localization", "Accessibility"].map((name) => {
+              const selected = filters.includes(name);
+              return (
+                <fm.button
+                  key={name}
+                  type="button"
+                  aria-pressed={selected}
+                  whileTap={motion ? { scale: 0.94 } : undefined}
+                  animate={motion ? { y: selected ? -2 : 0, scale: selected ? 1.02 : 1 } : { y: 0, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 460, damping: 22, duration: motion ? undefined : 0 }}
+                  onClick={() => toggleFilter(name)}
+                  className={`inline-flex items-center gap-1.5 border-2 border-ink px-2.5 py-1 text-xs font-bold transition-colors ${
+                    selected ? "bg-lime shadow-[2px_2px_0_0_#0a0a0a]" : "bg-white hover:bg-paper"
+                  }`}
+                >
+                  {selected && <Check className="h-3 w-3" aria-hidden />}
+                  {name}
+                </fm.button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-5">
+        <div>
+          <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-ink/50">
+            Notification count
+          </p>
+          <button
+            type="button"
+            onClick={() => setCount((value) => value + 1)}
+            aria-label={`Notifications: ${count + 3} unread`}
+            className="relative grid h-11 w-11 place-items-center border-2 border-ink bg-white shadow-[3px_3px_0_0_#0a0a0a] transition active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+          >
+            <Activity className="h-5 w-5" aria-hidden />
+            <fm.span
+              key={count}
+              initial={motion ? { scale: 0.5, rotate: -12, opacity: 0 } : false}
+              animate={{ scale: 1, rotate: 0, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 520, damping: 16, duration: motion ? undefined : 0 }}
+              className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full border-2 border-ink bg-pink px-1 font-mono text-[9px] font-black text-ink"
+            >
+              {count + 3 > 9 ? "9+" : count + 3}
+            </fm.span>
+          </button>
+        </div>
+
+        <div>
+          <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-ink/50">
+            Sticker badge
+          </p>
+          <fm.span
+            whileHover={motion ? { rotate: -3, y: -3, scale: 1.04 } : undefined}
+            whileTap={motion ? { scale: 0.95 } : undefined}
+            transition={{ type: "spring", stiffness: 420, damping: 20 }}
+            className="inline-block -rotate-2 border-2 border-ink bg-pink px-3 py-1.5 font-mono text-[11px] font-black uppercase tracking-wider text-ink shadow-[3px_3px_0_0_#0a0a0a]"
+          >
+            New drop
+          </fm.span>
+        </div>
+
+        <div>
+          <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-ink/50">
+            Sinhala &amp; Tamil padding
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <span lang="si" className="border-2 border-ink bg-saffron px-3 py-1 text-sm font-bold leading-[1.7]">
+              නවතම
+            </span>
+            <span lang="ta" className="border-2 border-ink bg-teal/25 px-3 py-1 text-sm font-bold leading-[1.7]">
+              புதியது
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const makeFbConfig = (
   title: string,
   description: string,
@@ -258,9 +605,9 @@ const makeFbConfig = (
   ],
   renderPreview: (motion) => (
     <fm.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ type: "spring", stiffness: 360, damping: 24 }}
+      initial={motion ? { opacity: 0, y: 10, scale: 0.99 } : false}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ type: "spring", stiffness: 360, damping: 24, duration: motion ? undefined : 0 }}
     >
       {preview(motion)}
     </fm.div>
@@ -268,7 +615,21 @@ const makeFbConfig = (
 });
 
 export const feedbackCatalog: Record<string, FeedbackDocConfig> = {
-  toast: makeFbConfig("Toast", "Multi-format toasts: Brutal card, Split-action undo, and Compact pill.", "Toast", () => <ToastPreview />),
+  toast: makeFbConfig(
+    "Toast",
+    "Success, error, warning, and info toasts with an auto-dismiss timer, pause on hover/focus, stacked queue, undo action, and position options.",
+    "Toast",
+    (motion) => (
+      <div className="space-y-5">
+        <ToastPreview motion={motion} />
+        <p className="text-xs font-bold leading-relaxed text-ink/60">
+          Use role=&quot;status&quot; for polite updates and role=&quot;alert&quot; for errors. Toasts never steal
+          focus, pause their timer while hovered or focused, and respect reduced motion
+          {motion ? " (currently on)" : " (currently off)"}.
+        </p>
+      </div>
+    )
+  ),
   "alert-banner": makeFbConfig("Alert / Banner", "Brutal strip, soft callout, and minimal inline rule alerts.", "AlertBanner", () => (
     <div className="space-y-3">
       <fm.div whileHover={{ x: 4 }} transition={{ type: "spring", stiffness: 400, damping: 22 }} className="flex items-center gap-2 border-2 border-ink bg-amber-200 p-3 text-xs font-black shadow-[3px_3px_0_0_#0a0a0a]">
@@ -372,15 +733,61 @@ export const feedbackCatalog: Record<string, FeedbackDocConfig> = {
       <p className="flex items-center gap-1.5 text-emerald-700"><Check className="h-3.5 w-3.5" /> Phone number verified (+94 77 123 4567).</p>
     </div>
   )),
-  "status-badge": makeFbConfig("Status Badge", "Live dot and solid status pills.", "StatusBadge", () => (
-    <div className="flex flex-wrap gap-2 font-mono text-xs font-black">
-      <fm.span whileHover={{ y: -2, scale: 1.05 }} className="inline-flex cursor-pointer items-center gap-1.5 border-2 border-ink bg-emerald-300 px-2.5 py-1">
-        <fm.span animate={{ scale: [1, 1.5, 1], opacity: [1, 0.4, 1] }} transition={{ repeat: Infinity, duration: 1.4 }} className="h-2 w-2 rounded-full bg-ink" /> ONLINE
-      </fm.span>
-      <fm.span whileHover={{ y: -2, scale: 1.05 }} className="inline-flex cursor-pointer items-center gap-1.5 border-2 border-ink bg-amber-300 px-2.5 py-1">PENDING</fm.span>
-      <fm.span whileHover={{ y: -2, scale: 1.05 }} className="inline-flex cursor-pointer items-center gap-1.5 border-2 border-ink bg-rose-300 px-2.5 py-1">CLOSED</fm.span>
+  "status-badge": {
+    title: "Status Badge / Tag / Chip",
+    description:
+      "Live status badges, count pills, dismissible chips, selectable filter chips, sticker badges, and Sinhala-safe padding.",
+    fileName: "StatusBadgeDemo.tsx",
+    mdName: "status-badge.md",
+    tsxCode: () => `import { Badge, Chip } from "@sero-ui/react";
+
+export function StatusBadgeDemo() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Badge tone="success" dot pulse>Active</Badge>
+      <Badge tone="warning">Pending</Badge>
+      <Badge tone="danger">Failed</Badge>
+      <Badge tone="neutral" variant="outline">Beta</Badge>
+      <Badge count={9} max={9} />
+      <Chip removable onRemove={() => {}}>React</Chip>
+      <Chip selectable selected onSelectedChange={() => {}}>Design</Chip>
     </div>
-  )),
+  );
+}`,
+    mdCode: () => `# StatusBadge - Sero UI Skill
+
+## Variants
+- Status badges: solid, soft, outline, brutal; semantic tones, live dot, and sizes.
+- Notification count badge with max overflow ("9+").
+- Dismissible chip with a real remove button and aria-label.
+- Selectable filter chip using aria-pressed.
+- Sticker badge for playful highlights.
+- Sinhala and Tamil labels keep mixed case and generous vertical padding.
+
+## Rules
+- Never use color alone for status; include text or an icon.
+- Use at least 2px ink borders in the Bold theme.
+- Animate dismissal with a scale/fade, or instantly when motion is off.`,
+    propsList: [
+      { name: "tone", type: '"neutral" | "primary" | "success" | "warning" | "danger" | "info"', defaultVal: '"neutral"', description: "Semantic color treatment." },
+      { name: "variant", type: '"solid" | "soft" | "outline" | "brutal"', defaultVal: '"solid"', description: "Visual format for the badge." },
+      { name: "size", type: '"sm" | "md" | "lg"', defaultVal: '"md"', description: "Controls padding and font size." },
+      { name: "dot", type: "boolean", defaultVal: "false", description: "Shows a status dot; add pulse for live states." },
+      { name: "count", type: "number", defaultVal: "-", description: "Renders a numeric notification pill." },
+      { name: "max", type: "number", defaultVal: "9", description: "Maximum count before showing a plus suffix." },
+      { name: "removable", type: "boolean", defaultVal: "false", description: "Adds a dismiss button to a chip." },
+      { name: "selected", type: "boolean", defaultVal: "false", description: "Marks a filter chip as selected." },
+    ],
+    renderPreview: (motion) => (
+      <fm.div
+        initial={motion ? { opacity: 0, y: 10, scale: 0.99 } : false}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: "spring", stiffness: 360, damping: 24, duration: motion ? undefined : 0 }}
+      >
+        <StatusBadgePreview motion={motion} />
+      </fm.div>
+    ),
+  },
   "notification-list": makeFbConfig("Notification List", "Unread alert rows with timestamps.", "NotificationList", () => (
     <div className="max-w-sm divide-y-2 divide-ink border-2 border-ink bg-white text-xs font-bold shadow-[3px_3px_0_0_#0a0a0a]">
       <fm.div whileHover={{ x: 4 }} className="flex cursor-pointer items-center gap-2 bg-sky-100 p-3"><Bell className="h-4 w-4" /> New order received · 2m ago</fm.div>
@@ -436,5 +843,5 @@ export const feedbackCatalog: Record<string, FeedbackDocConfig> = {
 export function FeedbackDocPageClient({ slug }: { slug: string }) {
   const config = feedbackCatalog[slug];
   if (!config) return null;
-  return <NavDocTemplate {...config} />;
+  return <NavDocTemplate {...config} category="Feedback" />;
 }

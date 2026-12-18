@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navGroups, type NavItem } from "../_lib/docs/nav";
+import { SiteSearch } from "./docs/site-search";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -321,16 +322,19 @@ export function Sidebar() {
   return (
     <>
       {/* Small screens: compact bar with the menu button */}
-      <div className="sticky top-0 z-50 flex items-center justify-between border-b-4 border-ink bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
-        <Link href="/docs/introduction" className="flex items-center">
+      <div className="sticky top-0 z-50 flex items-center gap-2.5 border-b-4 border-ink bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
+        <Link href="/docs/introduction" className="flex shrink-0 items-center">
           <SeroLogo compact />
         </Link>
+        <div className="ml-auto min-w-0 max-w-sm flex-1">
+          <SiteSearch className="w-full" />
+        </div>
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open menu"
           aria-expanded={open}
-          className="flex items-center gap-2 border-2 border-ink bg-white px-3 py-1.5 text-xs font-black uppercase tracking-widest shadow-[3px_3px_0_0_#0a0a0a] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+          className="flex shrink-0 items-center gap-2 border-2 border-ink bg-white px-3 py-1.5 text-xs font-black uppercase tracking-widest shadow-[3px_3px_0_0_#0a0a0a] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
         >
           Menu
           <span aria-hidden className="flex flex-col gap-0.5">

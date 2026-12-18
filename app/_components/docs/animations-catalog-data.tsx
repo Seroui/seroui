@@ -402,5 +402,5 @@ export const animationsCatalog: Record<string, AnimDocConfig> = {
 export function AnimationsDocPageClient({ slug }: { slug: string }) {
   const config = animationsCatalog[slug];
   if (!config) return null;
-  return <NavDocTemplate {...config} />;
+  return <NavDocTemplate {...config} category="Animations" />;
 }

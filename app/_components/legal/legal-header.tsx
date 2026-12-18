@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
+import { SiteSearch } from "../docs/site-search";
 
 const links = [
   { label: "Docs", href: "/docs/introduction" },
@@ -30,17 +31,20 @@ export function LegalHeader() {
           Legal
         </Link>
 
-        <nav aria-label="Legal pages" className="flex items-center gap-3 sm:gap-5">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-[11px] font-bold text-ink/65 underline decoration-transparent decoration-2 underline-offset-4 transition hover:text-ink hover:decoration-saffron sm:text-xs"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="flex items-center gap-3 sm:gap-5">
+          <SiteSearch className="hidden w-48 md:block xl:w-56" />
+          <nav aria-label="Legal pages" className="flex items-center gap-3 sm:gap-5">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-[11px] font-bold text-ink/65 underline decoration-transparent decoration-2 underline-offset-4 transition hover:text-ink hover:decoration-saffron sm:text-xs"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
     </motion.header>
   );

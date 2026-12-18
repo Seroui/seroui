@@ -163,6 +163,24 @@
   }
 }
 
+/* Palm / hand cursor across the whole site, with a closed-palm press state. */
+html,
+body {
+  cursor: grab;
+}
+
+body *,
+body *::before,
+body *::after {
+  cursor: inherit;
+}
+
+body *:active,
+body *:active::before,
+body *:active::after {
+  cursor: grabbing;
+}
+
 ::selection {
   background: var(--color-saffron);
   color: var(--color-ink);
