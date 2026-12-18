@@ -1,17 +1,30 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { MotionConfig } from "motion/react";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { AnimatePresence, MotionConfig, motion as m } from "motion/react";
+import { ArrowRight, Bookmark, Check, Code2, Copy, Eye, MapPin } from "lucide-react";
 import {
+  LKRDisplay,
   LangSwitcher,
   SeroLocaleProvider,
   SeroThemeProvider,
   type SeroTheme,
 } from "@/components/sero/l10n";
 import type { SeroLocale } from "@/lib/sero/l10n";
+import { LandingCliStrip } from "./landing-cli-strip";
+import { LandingMotionStrip } from "./landing-motion-strip";
 import { LandingShowcase } from "./landing-showcase";
+
+const HERO_CARD_CODE = `<Card className="overflow-hidden">
+  <Image src="/galle-fort.jpg" alt="Galle Fort" fill />
+  <div className="p-4">
+    <h3>Galle Fort Courtyard</h3>
+    <LKRDisplay amount={28500} locale="en" decimals={0} />
+    <Button variant="accent">Reserve stay</Button>
+  </div>
+</Card>`;
 
 const THEME_OPTIONS: { key: SeroTheme; label: string }[] = [
   { key: "bold", label: "Bold" },
@@ -63,6 +76,9 @@ export function LandingPage() {
   const [theme, setTheme] = useState<SeroTheme>("bold");
   const [locale, setLocale] = useState<SeroLocale>("en");
   const [copiedCmd, setCopiedCmd] = useState(false);
+  const [heroTab, setHeroTab] = useState<"preview" | "code">("preview");
+  const [heroSaved, setHeroSaved] = useState(false);
+  const [heroBooked, setHeroBooked] = useState(false);
 
   const isBold = theme === "bold" || theme === "bold-dark";
 
@@ -208,26 +224,28 @@ export function LandingPage() {
             </header>
 
             {/* Hero */}
-            <section className="relative overflow-hidden px-5 pb-12 pt-16 lg:px-8 lg:pb-16 lg:pt-24">
+            <section className="relative overflow-hidden px-5 pb-12 pt-14 lg:px-8 lg:pb-16 lg:pt-20">
               <div
                 aria-hidden
                 className={`pointer-events-none absolute inset-0 ${
                   isBold ? "sero-grid opacity-35" : "opacity-0"
                 }`}
               />
-              <div className="relative mx-auto max-w-7xl">
-                <div className="max-w-3xl">
-                  <h1 className="text-4xl font-black leading-[1.06] tracking-tight sm:text-6xl">
-                    React components built for Sri Lanka.
+              <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                <div className="lg:col-span-7">
+                  <h1 className="text-4xl font-black leading-[1.06] tracking-tight sm:text-5xl xl:text-6xl">
+                    The first animated React UI library
+                    <br />
+                    with a Sri Lankan twist.
                   </h1>
 
                   <p
                     style={{ color: "var(--sero-fg-muted)" }}
                     className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg"
                   >
-                    Sinhala and Tamil typography, local form inputs, and two
-                    themes in one library. Works with React 19, Tailwind v4, and
-                    coding agents.
+                    Neo-Brutalist themes, accessible Base UI primitives, and
+                    first-class Sinhala, Tamil, and localized Sri Lankan
+                    components.
                   </p>
 
                   <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -307,12 +325,201 @@ export function LandingPage() {
                     ))}
                   </div>
                 </div>
+
+                {/* Live Interactive Photo + Code Hero Card */}
+                <div className="lg:col-span-5">
+                  <div
+                    style={cardStyle}
+                    className="overflow-hidden border"
+                  >
+                    <div
+                      style={{
+                        borderColor: "var(--sero-hairline-color)",
+                        backgroundColor: "var(--sero-bg-subtle)",
+                      }}
+                      className="flex items-center justify-between gap-2 border-b px-3.5 py-2.5"
+                    >
+                      <span
+                        style={{ color: "var(--sero-fg-muted)" }}
+                        className="font-mono text-[11px] font-semibold"
+                      >
+                        galle-stay-card.tsx
+                      </span>
+
+                      <div
+                        role="tablist"
+                        aria-label="Hero card view"
+                        style={{
+                          borderColor: "var(--sero-hairline-color)",
+                          borderRadius: "var(--sero-radius-control)",
+                          backgroundColor: "var(--sero-bg-surface)",
+                        }}
+                        className="inline-flex border p-0.5"
+                      >
+                        {(
+                          [
+                            { key: "preview", label: "Preview", icon: Eye },
+                            { key: "code", label: "Code", icon: Code2 },
+                          ] as const
+                        ).map((tab) => {
+                          const Icon = tab.icon;
+                          const active = heroTab === tab.key;
+                          return (
+                            <button
+                              key={tab.key}
+                              type="button"
+                              role="tab"
+                              aria-selected={active}
+                              onClick={() => setHeroTab(tab.key)}
+                              style={
+                                active
+                                  ? {
+                                      backgroundColor: "var(--sero-accent)",
+                                      color: "var(--sero-accent-fg)",
+                                      borderRadius:
+                                        "max(0px, calc(var(--sero-radius-control) - 2px))",
+                                    }
+                                  : { color: "var(--sero-fg-muted)" }
+                              }
+                              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold transition"
+                            >
+                              <Icon className="h-3 w-3" />
+                              {tab.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <AnimatePresence mode="wait" initial={false}>
+                      {heroTab === "preview" ? (
+                        <m.div
+                          key="hero-preview"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.18 }}
+                          className="p-4"
+                        >
+                          <div
+                            style={{
+                              borderColor: "var(--sero-hairline-color)",
+                              borderRadius: "var(--sero-radius-control)",
+                            }}
+                            className="relative aspect-[16/10] w-full overflow-hidden border"
+                          >
+                            <Image
+                              src="/images/landing/galle-fort.jpg"
+                              alt="Sunlit limestone courtyard and terracotta rooftops in Galle Fort, Sri Lanka"
+                              fill
+                              priority
+                              sizes="(max-width: 1024px) 100vw, 40vw"
+                              className="object-cover transition-transform duration-500 hover:scale-[1.03]"
+                            />
+                            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
+                            <div className="absolute inset-x-3 bottom-2.5 flex items-end justify-between gap-2 text-white">
+                              <div>
+                                <p className="text-sm font-bold leading-tight">
+                                  Galle Fort Courtyard
+                                </p>
+                                <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-white/85">
+                                  <MapPin className="h-3 w-3" />
+                                  Southern Province, LK
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                aria-label={heroSaved ? "Remove from saved" : "Save stay"}
+                                aria-pressed={heroSaved}
+                                onClick={() => setHeroSaved((s) => !s)}
+                                style={{
+                                  backgroundColor: heroSaved
+                                    ? "var(--sero-accent)"
+                                    : "rgba(20, 17, 15, 0.72)",
+                                  color: heroSaved
+                                    ? "var(--sero-accent-fg)"
+                                    : "#ffffff",
+                                  borderRadius: "var(--sero-radius-control)",
+                                }}
+                                className="grid h-8 w-8 place-items-center backdrop-blur-sm transition hover:brightness-110"
+                              >
+                                <Bookmark
+                                  className={`h-3.5 w-3.5 ${heroSaved ? "fill-current" : ""}`}
+                                />
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="mt-4 flex items-center justify-between gap-3">
+                            <div>
+                              <p
+                                style={{ color: "var(--sero-fg-muted)" }}
+                                className="text-[11px] font-medium"
+                              >
+                                Per night · Colombo tax incl.
+                              </p>
+                              <p className="text-xl font-black tracking-tight">
+                                <LKRDisplay
+                                  amount={28500}
+                                  locale="en"
+                                  decimals={0}
+                                />
+                              </p>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => setHeroBooked((b) => !b)}
+                              style={{
+                                borderWidth: "var(--sero-border-width)",
+                                borderColor: "var(--sero-border-color)",
+                                borderRadius: "var(--sero-radius-control)",
+                                backgroundColor: heroBooked
+                                  ? "var(--sero-success)"
+                                  : "var(--sero-accent)",
+                                color: heroBooked
+                                  ? "var(--sero-success-fg)"
+                                  : "var(--sero-accent-fg)",
+                                boxShadow: "var(--sero-shadow-accent)",
+                              }}
+                              className="inline-flex min-h-10 items-center gap-1.5 border px-4 py-2 text-xs font-bold transition hover:brightness-95 active:translate-x-[2px] active:translate-y-[2px]"
+                            >
+                              {heroBooked && <Check className="h-3.5 w-3.5" />}
+                              {heroBooked ? "Reserved" : "Reserve stay"}
+                            </button>
+                          </div>
+                        </m.div>
+                      ) : (
+                        <m.div
+                          key="hero-code"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.18 }}
+                          className="p-4"
+                        >
+                          <pre
+                            style={{
+                              borderColor: "var(--sero-hairline-color)",
+                              borderRadius: "var(--sero-radius-control)",
+                              backgroundColor: "var(--sero-bg-subtle)",
+                              color: "var(--sero-fg-primary)",
+                            }}
+                            className="overflow-x-auto border p-4 font-mono text-xs leading-relaxed"
+                          >
+                            <code>{HERO_CARD_CODE}</code>
+                          </pre>
+                        </m.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </div>
               </div>
             </section>
 
             {/* Live Component Showcase */}
             <section className="px-5 pb-16 lg:px-8">
-              <div className="mx-auto max-w-7xl space-y-5">
+              <div className="mx-auto max-w-7xl space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <h2 className="text-lg font-bold tracking-tight sm:text-xl">
                     Examples
@@ -321,6 +528,15 @@ export function LandingPage() {
                 </div>
 
                 <LandingShowcase locale={locale} />
+
+                <LandingMotionStrip locale={locale} />
+              </div>
+            </section>
+
+            {/* Install & Coding Agents CLI Strip */}
+            <section className="px-5 pb-16 lg:px-8">
+              <div className="mx-auto max-w-7xl">
+                <LandingCliStrip />
               </div>
             </section>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion as m } from "motion/react";
@@ -81,8 +82,8 @@ type Product = {
   origin: string;
   price: number;
   tag: string;
-  bgVar: string;
-  fgVar: string;
+  image: string;
+  alt: string;
 };
 
 const PRODUCTS: Product[] = [
@@ -94,8 +95,8 @@ const PRODUCTS: Product[] = [
     origin: "Single Estate · 250g",
     price: 3450,
     tag: "Nuwara Eliya",
-    bgVar: "var(--sero-success)",
-    fgVar: "var(--sero-success-fg)",
+    image: "/images/landing/ceylon-tea.jpg",
+    alt: "Ceylon Silver Tips tea tin and porcelain tasting cup in Nuwara Eliya morning light",
   },
   {
     id: "handloom",
@@ -105,8 +106,8 @@ const PRODUCTS: Product[] = [
     origin: "100% Cotton · Artisan",
     price: 4800,
     tag: "Kandy",
-    bgVar: "var(--sero-danger)",
-    fgVar: "var(--sero-danger-fg)",
+    image: "/images/landing/kandy-handloom.jpg",
+    alt: "Handwoven Sri Lankan cotton tote bag with saffron and terracotta stripes",
   },
   {
     id: "ceramic",
@@ -116,8 +117,8 @@ const PRODUCTS: Product[] = [
     origin: "Kiln Fired · Matte Ink",
     price: 6200,
     tag: "Galle",
-    bgVar: "var(--sero-info)",
-    fgVar: "var(--sero-info-fg)",
+    image: "/images/landing/galle-ceramic.jpg",
+    alt: "Matte charcoal stoneware pour-over coffee carafe crafted in Galle",
   },
 ];
 
@@ -453,26 +454,36 @@ export function LandingShowcase({ locale }: { locale: SeroLocale }) {
                   borderWidth: "var(--sero-border-width)",
                   borderColor: "var(--sero-border-color)",
                   borderRadius: "var(--sero-radius-control)",
-                  backgroundColor: activeProduct.bgVar,
-                  color: activeProduct.fgVar,
                 }}
-                className="relative flex h-36 flex-col justify-between overflow-hidden border p-4"
+                className="relative aspect-[16/10] w-full overflow-hidden border"
               >
-                <span
-                  style={{
-                    backgroundColor: "var(--sero-accent)",
-                    color: "var(--sero-accent-fg)",
-                    borderRadius: "var(--sero-radius-control)",
-                  }}
-                  className="w-fit px-2 py-0.5 text-[11px] font-bold"
-                >
-                  {activeProduct.tag}
-                </span>
-                <div>
-                  <p className="text-xs opacity-80">{activeProduct.origin}</p>
-                  <p lang={locale} className="text-lg font-bold leading-snug">
-                    {productTitle(activeProduct)}
-                  </p>
+                <Image
+                  src={activeProduct.image}
+                  alt={activeProduct.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 hover:scale-[1.04]"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                <div className="relative flex h-full flex-col justify-between p-3.5 text-white">
+                  <span
+                    style={{
+                      backgroundColor: "var(--sero-accent)",
+                      color: "var(--sero-accent-fg)",
+                      borderRadius: "var(--sero-radius-control)",
+                    }}
+                    className="w-fit px-2 py-0.5 text-[11px] font-bold"
+                  >
+                    {activeProduct.tag}
+                  </span>
+                  <div>
+                    <p className="text-[11px] text-white/85">
+                      {activeProduct.origin}
+                    </p>
+                    <p lang={locale} className="text-base font-bold leading-snug sm:text-lg">
+                      {productTitle(activeProduct)}
+                    </p>
+                  </div>
                 </div>
               </div>
 
