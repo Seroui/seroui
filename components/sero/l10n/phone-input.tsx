@@ -110,15 +110,6 @@ export function SLPhoneInput({
             {parsed.error}
           </p>
         )}
-        {parsed && parsed.valid && (
-          <p
-            style={{ color: "var(--sero-fg-muted)" }}
-            className="font-mono text-[11px] font-medium tabular-nums"
-          >
-            E.164: <strong style={{ color: "var(--sero-fg-primary)" }}>{parsed.e164}</strong> · Local:{" "}
-            <strong style={{ color: "var(--sero-fg-primary)" }}>{parsed.local}</strong>
-          </p>
-        )}
       </div>
     </div>
   );

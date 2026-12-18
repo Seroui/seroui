@@ -2,8 +2,13 @@
 
 @theme inline {
   --color-paper: #fff8e7;
+  --color-parchment: #f3ead6;
   --color-ink: #0a0a0a;
+  --color-letterpress: #14110f;
   --color-saffron: #ffb703;
+  --color-terracotta: #c23f27;
+  --color-tea: #1f6f54;
+  --color-ocean: #1b6b84;
   --color-teal: #04a3a0;
   --color-teal-clean: #037e7b;
   --color-teal-ink: #036b68;
@@ -14,7 +19,10 @@
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-sinhala: var(--font-noto-sinhala), var(--font-geist-sans), sans-serif;
+  --font-sinhala: var(--font-warna), var(--font-noto-sinhala),
+    var(--font-geist-sans), sans-serif;
+  --font-sinhala-noto: var(--font-noto-sinhala), var(--font-geist-sans),
+    sans-serif;
   --font-sinhala-serif: var(--font-noto-serif-sinhala), var(--font-noto-sinhala),
     serif;
   --font-sinhala-display: var(--font-gemunu-libre), var(--font-noto-sinhala),
@@ -47,23 +55,30 @@
     sans-serif;
 }
 
-/* Semantic theme tokens: single API across Bold (Lanka Brutal), Clean (Ceylon Editorial), and Dark modes */
+/* Semantic theme tokens: single API across Bold (Lanka Brutal / Ceylon Print), Clean (Ceylon Editorial), and Dark modes */
 :root,
 [data-theme="bold"] {
   --sero-bg-canvas: #fff8e7;
   --sero-bg-surface: #ffffff;
-  --sero-bg-subtle: #fff8e7;
-  --sero-fg-primary: #0a0a0a;
+  --sero-bg-subtle: #f3ead6;
+  --sero-fg-primary: #14110f;
   --sero-fg-muted: #5b5445;
   --sero-accent: #ffb703;
-  --sero-accent-fg: #0a0a0a;
-  --sero-border-color: #0a0a0a;
+  --sero-accent-fg: #14110f;
+  --sero-success: #1f6f54;
+  --sero-success-fg: #fff8e7;
+  --sero-danger: #c23f27;
+  --sero-danger-fg: #fff8e7;
+  --sero-info: #1b6b84;
+  --sero-info-fg: #fff8e7;
+  --sero-border-color: #14110f;
+  --sero-hairline-color: rgba(20, 17, 15, 0.22);
   --sero-border-width: 2px;
-  --sero-radius-control: 0px;
+  --sero-radius-control: 3px;
   --sero-radius-card: 0px;
-  --sero-shadow-control: 4px 4px 0 0 #0a0a0a;
-  --sero-shadow-card: 6px 6px 0 0 #0a0a0a;
-  --sero-shadow-accent: 4px 4px 0 0 #0a0a0a;
+  --sero-shadow-control: 4px 4px 0 0 #14110f;
+  --sero-shadow-card: 6px 6px 0 0 #14110f;
+  --sero-shadow-accent: 4px 4px 0 0 #14110f;
 }
 
 /* Ceylon Editorial — Warm stone ground, espresso-ink primary actions with top sheen, multi-layered ambient shadows */
@@ -75,7 +90,14 @@
   --sero-fg-muted: #665f53;
   --sero-accent: #1a1815;
   --sero-accent-fg: #faf8f4;
+  --sero-success: #1f6f54;
+  --sero-success-fg: #faf8f4;
+  --sero-danger: #c23f27;
+  --sero-danger-fg: #faf8f4;
+  --sero-info: #1b6b84;
+  --sero-info-fg: #faf8f4;
   --sero-border-color: rgba(26, 24, 21, 0.11);
+  --sero-hairline-color: rgba(26, 24, 21, 0.1);
   --sero-border-width: 1px;
   --sero-radius-control: 10px;
   --sero-radius-card: 18px;
@@ -96,14 +118,21 @@
   --sero-fg-primary: #fff8e7;
   --sero-fg-muted: #c2b9a5;
   --sero-accent: #f0ad00;
-  --sero-accent-fg: #0a0a0a;
+  --sero-accent-fg: #14110f;
+  --sero-success: #2a8a69;
+  --sero-success-fg: #fff8e7;
+  --sero-danger: #d9573f;
+  --sero-danger-fg: #fff8e7;
+  --sero-info: #2682a0;
+  --sero-info-fg: #fff8e7;
   --sero-border-color: #e8dec8;
+  --sero-hairline-color: rgba(232, 222, 200, 0.22);
   --sero-border-width: 2px;
-  --sero-radius-control: 0px;
+  --sero-radius-control: 3px;
   --sero-radius-card: 0px;
   --sero-shadow-control: 4px 4px 0 0 #000000;
   --sero-shadow-card: 6px 6px 0 0 #000000;
-  --sero-shadow-accent: 4px 4px 0 0 #000000;
+  --sero-shadow-accent: 4px 4px 0 0 #c23f27;
 }
 
 /* Ceylon Midnight — Warm obsidian ground, subtle ivory top-edge light catch, crisp ivory primary actions */
@@ -115,7 +144,14 @@
   --sero-fg-muted: #a39b8d;
   --sero-accent: #f5f1e8;
   --sero-accent-fg: #141311;
+  --sero-success: #2a8a69;
+  --sero-success-fg: #f5f1e8;
+  --sero-danger: #d9573f;
+  --sero-danger-fg: #f5f1e8;
+  --sero-info: #2682a0;
+  --sero-info-fg: #f5f1e8;
   --sero-border-color: rgba(245, 241, 232, 0.11);
+  --sero-hairline-color: rgba(245, 241, 232, 0.1);
   --sero-border-width: 1px;
   --sero-radius-control: 10px;
   --sero-radius-card: 18px;

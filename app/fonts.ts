@@ -34,6 +34,8 @@ const notoSinhala = Noto_Sans_Sinhala({
   variable: "--font-noto-sinhala",
   subsets: ["sinhala"],
   weight: ["400", "500", "700"],
+  preload: false,
+  display: "swap",
 });
 
 const notoTamil = Noto_Sans_Tamil({
@@ -113,7 +115,7 @@ const warna = localFont({
   src: "./fonts/WARNA.ttf",
   variable: "--font-warna",
   weight: "400",
-  preload: false,
+  preload: true,
   display: "swap",
 });
 
