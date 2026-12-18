@@ -13,6 +13,7 @@ export const PREVIEW_THEME_OPTIONS: { key: SeroTheme; label: string }[] = [
   { key: "clean", label: "Clean" },
   { key: "bold-dark", label: "Bold Dark" },
   { key: "clean-dark", label: "Clean Dark" },
+  { key: "drawably", label: "Drawably" },
 ];
 
 type PreviewThemeMeta = {
@@ -76,6 +77,18 @@ export const PREVIEW_THEME_META: Record<SeroTheme, PreviewThemeMeta> = {
     border: "1px solid rgba(245, 241, 232, 0.17)",
     radius: "10px controls / 18px cards",
     shadow: "soft layered dark shadow",
+  },
+  drawably: {
+    label: "Drawably",
+    name: "Hand-Drawn Sketchbook",
+    appearance: "Light",
+    canvas: "#fdfbf7",
+    surface: "#ffffff",
+    ink: "#1e1e1e",
+    accent: "#ffd166",
+    border: "2px solid #1e1e1e (hand-drawn organic radius)",
+    radius: "255px 15px 225px 15px / 15px 225px 15px 255px",
+    shadow: "sketchy ink offset 3px 3px 0 0 #1e1e1e",
   },
 };
 

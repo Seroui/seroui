@@ -8,7 +8,12 @@ import {
 } from "react";
 import type { SeroLocale } from "@/lib/sero/l10n";
 
-export type SeroTheme = "bold" | "clean" | "bold-dark" | "clean-dark";
+export type SeroTheme =
+  | "bold"
+  | "clean"
+  | "bold-dark"
+  | "clean-dark"
+  | "drawably";
 
 type LocaleContextValue = {
   locale: SeroLocale;

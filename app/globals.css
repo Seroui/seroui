@@ -903,3 +903,70 @@ body *:active::after {
 .sero-preview-root .bg-ink:is(.text-ink, [class*="text-ink/"], .text-white, .text-paper, [class*="text-paper/"]) {
   color: var(--pv-inverse-fg) !important;
 }
+
+
+/* ==========================================================================
+   Drawably Theme (Hand-Drawn Sketchbook Aesthetic)
+   ========================================================================== */
+[data-theme="drawably"] {
+  --sero-bg-canvas: #fdfbf7;
+  --sero-bg-surface: #ffffff;
+  --sero-bg-subtle: #f5efe3;
+  --sero-fg-primary: #1e1e1e;
+  --sero-fg-muted: #5a554c;
+  --sero-accent: #ffd166;
+  --sero-accent-fg: #1e1e1e;
+  --sero-success: #2a9d8f;
+  --sero-success-fg: #ffffff;
+  --sero-danger: #e76f51;
+  --sero-danger-fg: #ffffff;
+  --sero-info: #457b9d;
+  --sero-info-fg: #ffffff;
+  --sero-border-color: #1e1e1e;
+  --sero-hairline-color: rgba(30, 30, 30, 0.22);
+  --sero-border-width: 2px;
+  --sero-radius-control: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --sero-radius-card: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --sero-shadow-control: 3px 3px 0 0 #1e1e1e;
+  --sero-shadow-card: 5px 5px 0 0 #1e1e1e;
+  --sero-shadow-accent: 3px 3px 0 0 #1e1e1e;
+  background-image: radial-gradient(rgba(30, 30, 30, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive, sans-serif;
+}
+
+.sero-preview-root[data-theme="drawably"] {
+  background-color: #fdfbf7 !important;
+  background-image: radial-gradient(rgba(30, 30, 30, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: #1e1e1e;
+  border-radius: 0 !important;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive, sans-serif;
+}
+
+.sero-preview-root[data-theme="drawably"] button,
+.sero-preview-root[data-theme="drawably"] a,
+.sero-preview-root[data-theme="drawably"] input,
+.sero-preview-root[data-theme="drawably"] select,
+.sero-preview-root[data-theme="drawably"] header,
+.sero-preview-root[data-theme="drawably"] nav,
+.sero-preview-root[data-theme="drawably"] footer,
+.sero-preview-root[data-theme="drawably"] aside,
+.sero-preview-root[data-theme="drawably"] table {
+  border-color: #1e1e1e !important;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px !important;
+}
+
+.sero-preview-root[data-theme="drawably"] > div:first-child,
+.sero-preview-root[data-theme="drawably"] [aria-label="Preview theme"] button {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.sero-preview-root[data-theme="drawably"] [class*="shadow-"] {
+  box-shadow: 3px 3px 0 0 #1e1e1e !important;
+}
+
+.sero-preview-root[data-theme="drawably"] [class~="rounded-full"] {
+  border-radius: 58% 42% 52% 48% / 46% 54% 46% 54% !important;
+}
