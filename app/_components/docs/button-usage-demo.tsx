@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import {
+  applyPreviewThemeToCode,
+  usePreviewTheme,
+} from "./preview-theme";
 
 export function ButtonUsageDemo({ motion }: { motion: boolean }) {
+  const theme = usePreviewTheme()?.theme ?? "bold";
   const [tab, setTab] = useState<"tsx" | "md">("tsx");
   const [copied, setCopied] = useState(false);
 
@@ -49,7 +54,11 @@ export function CheckoutActions() {
 - Use \`loading\` during async submits (disables clicks automatically)
 - Use \`disabled\` only when an action is unavailable`;
 
-  const activeContent = tab === "tsx" ? tsxCode : mdCode;
+  const activeContent = applyPreviewThemeToCode(
+    tab === "tsx" ? tsxCode : mdCode,
+    theme,
+    tab,
+  );
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(activeContent);

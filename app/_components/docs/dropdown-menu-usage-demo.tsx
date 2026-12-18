@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import {
+  applyPreviewThemeToCode,
+  usePreviewTheme,
+} from "./preview-theme";
 
 export function DropdownMenuUsageDemo({ motion }: { motion: boolean }) {
+  const theme = usePreviewTheme()?.theme ?? "bold";
   const [tab, setTab] = useState<"tsx" | "md">("tsx");
   const [copied, setCopied] = useState(false);
   const motionProp = motion ? "" : " motion={false}";
@@ -42,7 +47,11 @@ export function RowActions() {
 - Esc & click-outside close; Arrow keys move; Enter selects
 - Sinhala labels: menu width grows naturally without clipping`;
 
-  const activeContent = tab === "tsx" ? tsxCode : mdCode;
+  const activeContent = applyPreviewThemeToCode(
+    tab === "tsx" ? tsxCode : mdCode,
+    theme,
+    tab,
+  );
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(activeContent);

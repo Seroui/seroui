@@ -1,5 +1,6 @@
 "use client";
 
+import { PreviewThemeSwitcher } from "./preview-theme";
 import { useState } from "react";
 import { ChevronRight, Home } from "lucide-react";
 
@@ -21,10 +22,11 @@ export function BreadcrumbShowcase({
 
   return (
     <div className="border-2 border-ink bg-white shadow-[4px_4px_0_0_#0a0a0a]">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink/15 bg-paper px-4 py-3">
+      <div className="sero-preview-chrome flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink/15 bg-paper px-4 py-3">
         <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
           Interactive Preview
         </span>
+        <PreviewThemeSwitcher />
       </div>
 
       <div className="space-y-6 p-6">

@@ -217,7 +217,9 @@ function TransitionsLayoutPreview() {
             key={t}
             type="button"
             onClick={() => setActive(t)}
-            className="relative px-4 py-1.5 text-xs font-black"
+            className={`relative px-4 py-1.5 text-xs font-black ${
+              active === t ? "text-[var(--pv-accent-fg)]" : ""
+            }`}
           >
             {active === t && (
               <fm.span

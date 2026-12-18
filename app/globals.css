@@ -272,3 +272,598 @@ body *:active::after {
     transform: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Component preview theme bridge
+   Existing showcase/preview markup is written with Tailwind color utilities.
+   Inside `.sero-preview-root` those utilities are mapped onto semantic tokens
+   so every preview follows Bold, Clean, Bold Dark, and Clean Dark.
+-------------------------------------------------------------------------- */
+
+.sero-preview-root[data-theme="bold"] {
+  --pv-surface: #ffffff;
+  --pv-subtle: #fff8e7;
+  --pv-hover: #fff8e7;
+  --pv-ink: #0a0a0a;
+  --pv-inverse-fg: #fff8e7;
+  --pv-accent: #ffb703;
+  --pv-accent-fg: #0a0a0a;
+  --pv-inverse-accent: #ffb703;
+  --pv-border: #0a0a0a;
+  --pv-border-solid: #0a0a0a;
+  --pv-lime: #c9f24a;
+  --pv-radius-control: 0px;
+  --pv-radius-card: 0px;
+  --pv-shadow-control: 3px 3px 0 0 #0a0a0a;
+  --pv-shadow-card: 4px 4px 0 0 #0a0a0a;
+}
+
+.sero-preview-root[data-theme="clean"] {
+  --pv-surface: #ffffff;
+  --pv-subtle: #efebe2;
+  --pv-hover: #e9e4d9;
+  --pv-ink: #1a1815;
+  --pv-inverse-fg: #faf8f4;
+  --pv-accent: #1a1815;
+  --pv-accent-fg: #faf8f4;
+  --pv-inverse-accent: #e6a700;
+  --pv-border: rgba(26, 24, 21, 0.17);
+  --pv-border-solid: #1a1815;
+  --pv-lime: #c9f24a;
+  --pv-radius-control: 10px;
+  --pv-radius-card: 18px;
+  --pv-shadow-control: 0 1px 2px rgba(26, 24, 21, 0.06),
+    0 4px 10px -4px rgba(26, 24, 21, 0.14);
+  --pv-shadow-card: 0 1px 2px rgba(26, 24, 21, 0.05),
+    0 12px 28px -10px rgba(26, 24, 21, 0.2);
+}
+
+.sero-preview-root[data-theme="bold-dark"] {
+  --pv-surface: #1f1e1b;
+  --pv-subtle: #181714;
+  --pv-hover: #2a2824;
+  --pv-ink: #fff8e7;
+  --pv-inverse-fg: #141311;
+  --pv-accent: #f0ad00;
+  --pv-accent-fg: #0a0a0a;
+  --pv-inverse-accent: #7a4f00;
+  --pv-border: #e8dec8;
+  --pv-border-solid: #e8dec8;
+  --pv-lime: color-mix(in srgb, #c9f24a 28%, #1f1e1b);
+  --pv-radius-control: 0px;
+  --pv-radius-card: 0px;
+  --pv-shadow-control: 3px 3px 0 0 #000000;
+  --pv-shadow-card: 4px 4px 0 0 #000000;
+}
+
+.sero-preview-root[data-theme="clean-dark"] {
+  --pv-surface: #1b1916;
+  --pv-subtle: #161411;
+  --pv-hover: #27231f;
+  --pv-ink: #f5f1e8;
+  --pv-inverse-fg: #12110f;
+  --pv-accent: #f5f1e8;
+  --pv-accent-fg: #141311;
+  --pv-inverse-accent: #d9b25c;
+  --pv-border: rgba(245, 241, 232, 0.17);
+  --pv-border-solid: #f5f1e8;
+  --pv-lime: color-mix(in srgb, #c9f24a 26%, #1b1916);
+  --pv-radius-control: 10px;
+  --pv-radius-card: 18px;
+  --pv-shadow-control: 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 4px 12px -4px rgba(0, 0, 0, 0.55);
+  --pv-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 14px 32px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* Theme switcher stays in the site's brutalist ink/paper chrome in every theme */
+.sero-theme-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 2px solid #0a0a0a;
+  background-color: #ffffff;
+  font-family: var(--font-mono);
+  color: #0a0a0a;
+}
+
+.sero-theme-switch-btn {
+  padding: 0.25rem 0.625rem;
+  border: 0;
+  background-color: #ffffff;
+  color: rgba(10, 10, 10, 0.75);
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.sero-theme-switch-btn + .sero-theme-switch-btn {
+  border-left: 2px solid #0a0a0a;
+}
+
+.sero-theme-switch-btn:hover {
+  background-color: #fff8e7;
+  color: #0a0a0a;
+}
+
+.sero-theme-switch-btn[aria-pressed="true"] {
+  background-color: #0a0a0a;
+  color: #fff8e7;
+}
+
+/* Surfaces */
+.sero-preview-root .bg-white {
+  background-color: var(--pv-surface) !important;
+}
+.sero-preview-root [class~="bg-white/70"] {
+  background-color: color-mix(in srgb, var(--pv-surface) 70%, transparent) !important;
+}
+.sero-preview-root [class~="bg-white/60"] {
+  background-color: color-mix(in srgb, var(--pv-surface) 60%, transparent) !important;
+}
+.sero-preview-root .bg-paper {
+  background-color: var(--pv-subtle) !important;
+}
+.sero-preview-root [class~="bg-paper/70"] {
+  background-color: color-mix(in srgb, var(--pv-subtle) 70%, transparent) !important;
+}
+.sero-preview-root [class~="bg-paper/60"] {
+  background-color: color-mix(in srgb, var(--pv-subtle) 60%, transparent) !important;
+}
+.sero-preview-root [class~="bg-paper/40"] {
+  background-color: color-mix(in srgb, var(--pv-subtle) 40%, transparent) !important;
+}
+.sero-preview-root .bg-ink {
+  background-color: var(--pv-ink) !important;
+  color: var(--pv-inverse-fg);
+}
+.sero-preview-root [class~="bg-ink/10"] {
+  background-color: color-mix(in srgb, var(--pv-ink) 10%, transparent) !important;
+}
+.sero-preview-root [class~="bg-ink/15"] {
+  background-color: color-mix(in srgb, var(--pv-ink) 15%, transparent) !important;
+}
+.sero-preview-root [class~="bg-ink/20"] {
+  background-color: color-mix(in srgb, var(--pv-ink) 20%, transparent) !important;
+}
+.sero-preview-root [class~="bg-ink/30"] {
+  background-color: color-mix(in srgb, var(--pv-ink) 30%, transparent) !important;
+}
+.sero-preview-root [class~="bg-ink/40"] {
+  background-color: color-mix(in srgb, var(--pv-ink) 40%, transparent) !important;
+}
+.sero-preview-root [class~="bg-ink/60"] {
+  background-color: color-mix(in srgb, var(--pv-ink) 60%, transparent) !important;
+}
+.sero-preview-root .bg-saffron {
+  background-color: var(--pv-accent) !important;
+  color: var(--pv-accent-fg);
+}
+.sero-preview-root [class~="bg-saffron/60"] {
+  background-color: color-mix(in srgb, var(--pv-accent) 60%, transparent) !important;
+}
+.sero-preview-root [class~="bg-saffron/40"] {
+  background-color: color-mix(in srgb, var(--pv-accent) 40%, transparent) !important;
+}
+.sero-preview-root [class~="bg-saffron/30"] {
+  background-color: color-mix(in srgb, var(--pv-accent) 30%, transparent) !important;
+}
+.sero-preview-root .bg-lime {
+  background-color: var(--pv-lime) !important;
+}
+.sero-preview-root .bg-pink {
+  background-color: #ff5e5b !important;
+}
+.sero-preview-root [class~="bg-teal/25"] {
+  background-color: color-mix(in srgb, #04a3a0 25%, transparent) !important;
+}
+
+/* Text */
+.sero-preview-root .text-ink {
+  color: var(--pv-ink) !important;
+}
+.sero-preview-root [class~="text-ink/80"] {
+  color: color-mix(in srgb, var(--pv-ink) 80%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/75"] {
+  color: color-mix(in srgb, var(--pv-ink) 75%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/70"] {
+  color: color-mix(in srgb, var(--pv-ink) 70%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/65"] {
+  color: color-mix(in srgb, var(--pv-ink) 65%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/60"] {
+  color: color-mix(in srgb, var(--pv-ink) 60%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/55"] {
+  color: color-mix(in srgb, var(--pv-ink) 55%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/50"] {
+  color: color-mix(in srgb, var(--pv-ink) 50%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/45"] {
+  color: color-mix(in srgb, var(--pv-ink) 45%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/40"] {
+  color: color-mix(in srgb, var(--pv-ink) 40%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/35"] {
+  color: color-mix(in srgb, var(--pv-ink) 35%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/30"] {
+  color: color-mix(in srgb, var(--pv-ink) 30%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/25"] {
+  color: color-mix(in srgb, var(--pv-ink) 25%, transparent) !important;
+}
+.sero-preview-root [class~="text-ink/20"] {
+  color: color-mix(in srgb, var(--pv-ink) 20%, transparent) !important;
+}
+.sero-preview-root .text-paper {
+  color: var(--pv-inverse-fg) !important;
+}
+.sero-preview-root [class~="text-paper/85"] {
+  color: color-mix(in srgb, var(--pv-inverse-fg) 85%, transparent) !important;
+}
+.sero-preview-root [class~="text-paper/60"] {
+  color: color-mix(in srgb, var(--pv-inverse-fg) 60%, transparent) !important;
+}
+.sero-preview-root .text-white {
+  color: #ffffff !important;
+}
+.sero-preview-root [class~="bg-ink"][class~="text-white"],
+.sero-preview-root .bg-ink .text-white {
+  color: var(--pv-inverse-fg) !important;
+}
+.sero-preview-root .text-saffron {
+  color: var(--pv-inverse-accent) !important;
+}
+.sero-preview-root .bg-saffron :is(.text-ink, [class*="text-ink/"]) {
+  color: var(--pv-accent-fg) !important;
+}
+
+/* Borders and dividers */
+.sero-preview-root .border-ink {
+  border-color: var(--pv-border) !important;
+}
+.sero-preview-root [class~="border-ink/10"] {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 12%, transparent) !important;
+}
+.sero-preview-root [class~="border-ink/15"] {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 16%, transparent) !important;
+}
+.sero-preview-root [class~="border-ink/20"] {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 20%, transparent) !important;
+}
+.sero-preview-root [class~="border-ink/30"] {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 30%, transparent) !important;
+}
+.sero-preview-root [class~="border-ink/40"] {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 40%, transparent) !important;
+}
+.sero-preview-root [class~="border-ink/45"] {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 45%, transparent) !important;
+}
+.sero-preview-root [class~="border-ink/50"] {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 50%, transparent) !important;
+}
+.sero-preview-root [class~="border-paper/20"] {
+  border-color: color-mix(in srgb, var(--pv-inverse-fg) 20%, transparent) !important;
+}
+.sero-preview-root .border-saffron {
+  border-color: var(--pv-accent) !important;
+}
+.sero-preview-root .divide-ink > :not(:last-child) {
+  border-color: var(--pv-border) !important;
+}
+.sero-preview-root [class~="divide-ink/10"] > :not(:last-child) {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 12%, transparent) !important;
+}
+.sero-preview-root [class~="divide-ink/15"] > :not(:last-child) {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 16%, transparent) !important;
+}
+.sero-preview-root [class~="divide-ink/20"] > :not(:last-child) {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 20%, transparent) !important;
+}
+
+/* Interactive states that would otherwise fall back to literal Tailwind colors */
+.sero-preview-root [class~="hover:bg-paper"]:hover,
+.sero-preview-root [class~="hover:bg-white"]:hover {
+  background-color: var(--pv-hover) !important;
+}
+.sero-preview-root [class~="hover:bg-paper/70"]:hover {
+  background-color: color-mix(in srgb, var(--pv-hover) 70%, transparent) !important;
+}
+.sero-preview-root [class~="hover:bg-saffron"]:hover,
+.sero-preview-root [class~="focus:bg-saffron"]:focus {
+  background-color: var(--pv-accent) !important;
+  color: var(--pv-accent-fg) !important;
+}
+.sero-preview-root [class~="hover:bg-saffron"]:hover :is(.text-ink, [class*="text-ink/"]) {
+  color: var(--pv-accent-fg) !important;
+}
+.sero-preview-root [class~="hover:bg-lime"]:hover {
+  background-color: var(--pv-lime) !important;
+}
+.sero-preview-root [class~="hover:text-ink"]:hover {
+  color: var(--pv-ink) !important;
+}
+.sero-preview-root [class~="hover:text-paper"]:hover {
+  color: var(--pv-inverse-fg) !important;
+}
+.sero-preview-root [class~="hover:border-ink"]:hover {
+  border-color: var(--pv-border) !important;
+}
+.sero-preview-root [class~="hover:border-ink/20"]:hover {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 20%, transparent) !important;
+}
+.sero-preview-root [class~="hover:border-ink/30"]:hover {
+  border-color: color-mix(in srgb, var(--pv-border-solid) 30%, transparent) !important;
+}
+.sero-preview-root [class~="disabled:bg-paper"]:disabled {
+  background-color: var(--pv-subtle) !important;
+}
+.sero-preview-root [class*="disabled:text-ink"]:disabled {
+  color: color-mix(in srgb, var(--pv-ink) 45%, transparent) !important;
+}
+.sero-preview-root [class*="placeholder:text-ink"]::placeholder {
+  color: color-mix(in srgb, var(--pv-ink) 35%, transparent) !important;
+}
+.sero-preview-root .fill-ink {
+  fill: var(--pv-ink) !important;
+}
+.sero-preview-root .fill-saffron {
+  fill: var(--pv-accent) !important;
+}
+.sero-preview-root .decoration-ink {
+  text-decoration-color: var(--pv-ink) !important;
+}
+.sero-preview-root [class*="outline-ink"] {
+  outline-color: var(--pv-ink) !important;
+}
+
+/* Inline SVG chart marks keep using their literal palette; remap ink/surface */
+.sero-preview-root svg[fill="#0a0a0a"],
+.sero-preview-root svg [fill="#0a0a0a"] {
+  fill: var(--pv-ink) !important;
+}
+.sero-preview-root svg[stroke="#0a0a0a"],
+.sero-preview-root svg [stroke="#0a0a0a"] {
+  stroke: var(--pv-ink) !important;
+}
+.sero-preview-root svg[fill="#fffdf5"],
+.sero-preview-root svg [fill="#fffdf5"],
+.sero-preview-root svg[fill="#ffffff"],
+.sero-preview-root svg [fill="#ffffff"] {
+  fill: var(--pv-surface) !important;
+}
+.sero-preview-root svg[stroke="#fffdf5"],
+.sero-preview-root svg [stroke="#fffdf5"],
+.sero-preview-root svg[stroke="#ffffff"],
+.sero-preview-root svg [stroke="#ffffff"] {
+  stroke: var(--pv-surface) !important;
+}
+.sero-preview-root svg[fill="#ffb703"],
+.sero-preview-root svg [fill="#ffb703"] {
+  fill: var(--pv-accent) !important;
+}
+.sero-preview-root svg[stroke="#ffb703"],
+.sero-preview-root svg [stroke="#ffb703"] {
+  stroke: var(--pv-accent) !important;
+}
+
+/* Dark themes: soften pastel panels into tinted surfaces so light ink stays legible */
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-sky-50"] {
+  background-color: color-mix(in srgb, #38bdf8 12%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-sky-100"] {
+  background-color: color-mix(in srgb, #38bdf8 16%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-sky-200"] {
+  background-color: color-mix(in srgb, #38bdf8 22%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-sky-300"] {
+  background-color: color-mix(in srgb, #38bdf8 28%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-sky-400"] {
+  background-color: color-mix(in srgb, #38bdf8 34%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-emerald-100"] {
+  background-color: color-mix(in srgb, #34d399 16%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-emerald-200"] {
+  background-color: color-mix(in srgb, #34d399 22%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-emerald-300"] {
+  background-color: color-mix(in srgb, #34d399 28%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-emerald-400"] {
+  background-color: color-mix(in srgb, #34d399 34%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-rose-100"] {
+  background-color: color-mix(in srgb, #fb7185 16%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-rose-200"] {
+  background-color: color-mix(in srgb, #fb7185 22%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-rose-300"] {
+  background-color: color-mix(in srgb, #fb7185 28%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-rose-400"] {
+  background-color: color-mix(in srgb, #fb7185 34%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-violet-200"] {
+  background-color: color-mix(in srgb, #a78bfa 22%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-violet-300"] {
+  background-color: color-mix(in srgb, #a78bfa 28%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-violet-400"] {
+  background-color: color-mix(in srgb, #a78bfa 34%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-amber-100"] {
+  background-color: color-mix(in srgb, #fbbf24 16%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-amber-200"] {
+  background-color: color-mix(in srgb, #fbbf24 22%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-amber-300"] {
+  background-color: color-mix(in srgb, #fbbf24 28%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-blue-300"] {
+  background-color: color-mix(in srgb, #60a5fa 28%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-indigo-300"] {
+  background-color: color-mix(in srgb, #818cf8 28%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-purple-300"] {
+  background-color: color-mix(in srgb, #c084fc 28%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-red-300"],
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-red-400"] {
+  background-color: color-mix(in srgb, #f87171 28%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="bg-pink"] {
+  background-color: color-mix(in srgb, #ff5e5b 30%, var(--pv-surface)) !important;
+}
+
+/* Dark themes: pastel hover feedback */
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class*="hover:bg-sky-"]:hover {
+  background-color: color-mix(in srgb, #38bdf8 30%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class*="hover:bg-emerald-"]:hover {
+  background-color: color-mix(in srgb, #34d399 30%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class*="hover:bg-rose-"]:hover {
+  background-color: color-mix(in srgb, #fb7185 30%, var(--pv-surface)) !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) [class~="active:bg-sky-400"]:active {
+  background-color: color-mix(in srgb, #38bdf8 36%, var(--pv-surface)) !important;
+}
+
+/* Dark themes: keep semantic text readable on tinted surfaces */
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) .text-emerald-700 {
+  color: #6ee7b7 !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) .text-emerald-950 {
+  color: #a7f3d0 !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) .text-red-600,
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) .text-red-700,
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) .text-red-500 {
+  color: #fca5a5 !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) .text-red-800,
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) .text-red-950 {
+  color: #fecaca !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) .text-sky-600,
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) .text-sky-700 {
+  color: #7dd3fc !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) .text-sky-950 {
+  color: #bae6fd !important;
+}
+:is(.sero-preview-root[data-theme="bold-dark"], .sero-preview-root[data-theme="clean-dark"]) .text-amber-700 {
+  color: #fcd34d !important;
+}
+
+/* Clean themes: thinner borders, rounded controls/cards, soft shadows, lighter display weight */
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class~="border-2"],
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class~="border-4"] {
+  border-width: 1px !important;
+}
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class~="border-t-2"] {
+  border-top-width: 1px !important;
+}
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class~="border-b-2"] {
+  border-bottom-width: 1px !important;
+}
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class~="border-l-2"] {
+  border-left-width: 1px !important;
+}
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class~="border-r-2"] {
+  border-right-width: 1px !important;
+}
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) :where([class~="border-2"], [class~="border-4"], [class~="border"]):not([class~="rounded-full"]) {
+  border-radius: var(--pv-radius-control);
+}
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) :where([class~="border-2"]):is([class~="p-3"], [class~="p-4"], [class~="p-5"], [class~="p-6"], [class~="overflow-hidden"], [class*="shadow-[4px"], [class*="shadow-[5px"], [class*="shadow-[6px"], [class*="shadow-[8px"], [class*="shadow-[12px"]):not([class~="rounded-full"]) {
+  border-radius: var(--pv-radius-card);
+}
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class*="shadow-[1px"],
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class*="shadow-[2px"],
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class*="shadow-[3px"] {
+  box-shadow: var(--pv-shadow-control) !important;
+}
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class*="shadow-[4px"],
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class*="shadow-[5px"],
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class*="shadow-[6px"],
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class*="shadow-[8px"],
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) [class*="shadow-[12px"] {
+  box-shadow: var(--pv-shadow-card) !important;
+}
+:is(.sero-preview-root[data-theme="clean"], .sero-preview-root[data-theme="clean-dark"]) .font-black {
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+/* Preview toolbar chrome must stay brutalist site chrome in all themes */
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *).bg-white {
+  background-color: #ffffff !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *).bg-paper {
+  background-color: #fff8e7 !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *).bg-saffron {
+  background-color: #ffb703 !important;
+  color: #0a0a0a !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *).bg-emerald-300 {
+  background-color: #6ee7b7 !important;
+  color: #0a0a0a !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *).text-ink,
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *)[class~="hover:text-ink"]:hover {
+  color: #0a0a0a !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *)[class~="text-ink/70"] {
+  color: rgba(10, 10, 10, 0.7) !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *)[class~="text-ink/60"] {
+  color: rgba(10, 10, 10, 0.6) !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *)[class~="text-ink/50"] {
+  color: rgba(10, 10, 10, 0.5) !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *).border-ink {
+  border-color: #0a0a0a !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *)[class~="border-ink/15"] {
+  border-color: rgba(10, 10, 10, 0.15) !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *):is([class~="border-2"], [class~="border-b-2"], [class~="border-l-2"]) {
+  border-radius: 0 !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *)[class~="border-2"] {
+  border-width: 2px !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *)[class~="border-b-2"] {
+  border-bottom-width: 2px !important;
+}
+.sero-preview-root[data-sero-preview] :is(.sero-preview-chrome, .sero-preview-chrome *)[class~="border-l-2"] {
+  border-left-width: 2px !important;
+}
+
+/* Same-element surface + text utilities resolve to the surface's own foreground */
+.sero-preview-root .bg-saffron:is(.text-ink, [class*="text-ink/"]) {
+  color: var(--pv-accent-fg) !important;
+}
+.sero-preview-root .bg-ink:is(.text-ink, [class*="text-ink/"], .text-white, .text-paper, [class*="text-paper/"]) {
+  color: var(--pv-inverse-fg) !important;
+}

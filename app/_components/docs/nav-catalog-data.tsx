@@ -344,7 +344,9 @@ function RouteTabsPreview() {
             key={t.id}
             type="button"
             onClick={() => setRoute(t.id)}
-            className="relative inline-flex items-center gap-1.5 border-2 border-ink px-3.5 py-1.5 font-bold text-ink"
+            className={`relative inline-flex items-center gap-1.5 border-2 border-ink px-3.5 py-1.5 font-bold ${
+              route === t.id ? "text-[var(--pv-accent-fg)]" : "text-ink"
+            }`}
           >
             {route === t.id && (
               <fm.span
