@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import {
+  applyPreviewThemeToCode,
+  usePreviewTheme,
+} from "./preview-theme";
 
 export function NavbarUsageDemo({ motion }: { motion: boolean }) {
+  const theme = usePreviewTheme()?.theme ?? "bold";
   const [tab, setTab] = useState<"tsx" | "md">("tsx");
   const [copied, setCopied] = useState(false);
   const motionProp = motion ? "" : " motion={false}";
@@ -28,7 +33,11 @@ export function SiteHeader() {
 - Wrap links in \`<nav aria-label="Primary">\`
 - Mobile toggle: \`aria-expanded\`, \`aria-label\`, Esc closes`;
 
-  const activeContent = tab === "tsx" ? tsxCode : mdCode;
+  const activeContent = applyPreviewThemeToCode(
+    tab === "tsx" ? tsxCode : mdCode,
+    theme,
+    tab,
+  );
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(activeContent);

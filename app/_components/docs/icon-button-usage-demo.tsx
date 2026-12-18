@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import {
+  applyPreviewThemeToCode,
+  usePreviewTheme,
+} from "./preview-theme";
 
 export function IconButtonUsageDemo({ motion }: { motion: boolean }) {
+  const theme = usePreviewTheme()?.theme ?? "bold";
   const [tab, setTab] = useState<"tsx" | "md">("tsx");
   const [copied, setCopied] = useState(false);
 
@@ -43,7 +48,11 @@ export function SocialBar() {
 - **Utility & Actions**: Search, Settings, Notifications, Download
 - Always provide \`aria-label\` for screen-reader accessibility`;
 
-  const activeContent = tab === "tsx" ? tsxCode : mdCode;
+  const activeContent = applyPreviewThemeToCode(
+    tab === "tsx" ? tsxCode : mdCode,
+    theme,
+    tab,
+  );
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(activeContent);

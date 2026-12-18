@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import {
+  applyPreviewThemeToCode,
+  usePreviewTheme,
+} from "./preview-theme";
 
 export function BreadcrumbUsageDemo({ motion }: { motion: boolean }) {
+  const theme = usePreviewTheme()?.theme ?? "bold";
   const [tab, setTab] = useState<"tsx" | "md">("tsx");
   const [copied, setCopied] = useState(false);
   const motionProp = motion ? "" : " motion={false}";
@@ -28,7 +33,11 @@ export function PagePath() {
 - \`<nav aria-label="Breadcrumb">\` with \`<ol>\`
 - Current page item has \`aria-current="page"\``;
 
-  const activeContent = tab === "tsx" ? tsxCode : mdCode;
+  const activeContent = applyPreviewThemeToCode(
+    tab === "tsx" ? tsxCode : mdCode,
+    theme,
+    tab,
+  );
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(activeContent);

@@ -10,6 +10,10 @@ import {
 } from "@/components/sero/l10n";
 import type { SeroLocale } from "@/lib/sero/l10n";
 import { Toc } from "./toc";
+import {
+  PreviewThemeSwitcher,
+  applyPreviewThemeToCode,
+} from "./preview-theme";
 
 export type L10nPropRow = {
   name: string;
@@ -24,13 +28,6 @@ export type L10nPlaygroundState = {
   motion: boolean;
   setLocale: (next: SeroLocale) => void;
 };
-
-const THEME_OPTIONS: { key: SeroTheme; label: string }[] = [
-  { key: "bold", label: "Bold" },
-  { key: "clean", label: "Clean" },
-  { key: "bold-dark", label: "Bold Dark" },
-  { key: "clean-dark", label: "Clean Dark" },
-];
 
 const LOCALE_OPTIONS: { key: SeroLocale; label: string }[] = [
   { key: "en", label: "EN" },
@@ -73,7 +70,7 @@ export function L10nDocShell({
     codeTab === "tsx"
       ? tsxCode({ theme, locale, motion })
       : codeTab === "md"
-        ? aiSkillMd
+        ? applyPreviewThemeToCode(aiSkillMd, theme, "md")
         : cliCommand;
 
   const handleCopy = async () => {
@@ -124,27 +121,7 @@ export function L10nDocShell({
             {/* Playground Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink bg-paper px-4 py-3">
               {/* Theme Switcher */}
-              <div
-                role="group"
-                aria-label="Preview theme"
-                className="flex flex-wrap border-2 border-ink bg-white"
-              >
-                {THEME_OPTIONS.map((opt, idx) => (
-                  <button
-                    key={opt.key}
-                    type="button"
-                    aria-pressed={theme === opt.key}
-                    onClick={() => setTheme(opt.key)}
-                    className={`px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition ${
-                      theme === opt.key
-                        ? "bg-ink text-paper"
-                        : "text-ink/75 hover:bg-paper hover:text-ink"
-                    } ${idx > 0 ? "border-l-2 border-ink" : ""}`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
+              <PreviewThemeSwitcher theme={theme} onChange={setTheme} />
 
               <div className="flex flex-wrap items-center gap-2">
                 {/* Script Switcher */}

@@ -3,6 +3,12 @@
 import { useState, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { Toc } from "./toc";
+import {
+  PreviewThemeCanvas,
+  PreviewThemeSwitcher,
+  applyPreviewThemeToCode,
+} from "./preview-theme";
+import type { SeroTheme } from "@/components/sero/l10n";
 
 export type NavPropRow = {
   name: string;
@@ -33,10 +39,15 @@ export function NavDocTemplate({
   category?: string;
 }) {
   const [motion, setMotion] = useState(true);
+  const [theme, setTheme] = useState<SeroTheme>("bold");
   const [tab, setTab] = useState<"tsx" | "md">("tsx");
   const [copied, setCopied] = useState(false);
 
-  const activeContent = tab === "tsx" ? tsxCode(motion) : mdCode(motion);
+  const activeContent = applyPreviewThemeToCode(
+    tab === "tsx" ? tsxCode(motion) : mdCode(motion),
+    theme,
+    tab,
+  );
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(activeContent);
@@ -70,37 +81,42 @@ export function NavDocTemplate({
             Preview
           </h2>
           <div className="border-2 border-ink bg-white shadow-[4px_4px_0_0_#0a0a0a]">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink/15 bg-paper px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink/15 bg-paper px-4 py-3">
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
                 Interactive Preview
               </span>
-              <div
-                role="group"
-                aria-label="Preview motion"
-                className="flex border-2 border-ink bg-white"
-              >
-                {[
-                  { label: "Motion On", value: true },
-                  { label: "Off", value: false },
-                ].map((opt) => (
-                  <button
-                    key={opt.label}
-                    type="button"
-                    aria-pressed={motion === opt.value}
-                    onClick={() => setMotion(opt.value)}
-                    className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition ${
-                      motion === opt.value
-                        ? "bg-saffron text-ink"
-                        : "text-ink/70 hover:text-ink"
-                    } ${!opt.value ? "border-l-2 border-ink" : ""}`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2">
+                <PreviewThemeSwitcher theme={theme} onChange={setTheme} />
+                <div
+                  role="group"
+                  aria-label="Preview motion"
+                  className="flex border-2 border-ink bg-white"
+                >
+                  {[
+                    { label: "Motion On", value: true },
+                    { label: "Off", value: false },
+                  ].map((opt) => (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      aria-pressed={motion === opt.value}
+                      onClick={() => setMotion(opt.value)}
+                      className={`px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition ${
+                        motion === opt.value
+                          ? "bg-saffron text-ink"
+                          : "text-ink/70 hover:text-ink"
+                      } ${!opt.value ? "border-l-2 border-ink" : ""}`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
             <MotionConfig reducedMotion={motion ? "user" : "always"}>
-              <div className="p-6">{renderPreview(motion)}</div>
+              <PreviewThemeCanvas theme={theme} className="p-6">
+                {renderPreview(motion)}
+              </PreviewThemeCanvas>
             </MotionConfig>
           </div>
         </section>

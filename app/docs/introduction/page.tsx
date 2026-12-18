@@ -265,26 +265,6 @@ export default function IntroductionPage() {
               line-height and ligature protections.
             </p>
           </section>
-
-          <section id="next" className="scroll-mt-24">
-            <div className="flex flex-col justify-between gap-4 border-4 border-ink bg-ink p-6 text-paper shadow-[8px_8px_0_0_#0a0a0a] sm:flex-row sm:items-center">
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-lime">
-                  Next
-                </p>
-                <h2 className="mt-2 text-2xl font-black tracking-tight">
-                  Installation
-                </h2>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-paper/70">
-                  Wire Sero UI into your app in a couple of minutes. This page is
-                  being written.
-                </p>
-              </div>
-              <span className="inline-flex shrink-0 items-center gap-2 self-start border-2 border-paper/30 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-paper/60 sm:self-center">
-                Soon
-              </span>
-            </div>
-          </section>
         </div>
       </article>
 

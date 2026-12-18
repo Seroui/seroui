@@ -1,5 +1,6 @@
 "use client";
 
+import { PreviewThemeSwitcher } from "./preview-theme";
 import { useState } from "react";
 import { MotionConfig, motion as m } from "motion/react";
 
@@ -18,33 +19,36 @@ export function TabsShowcase({
   return (
     <MotionConfig reducedMotion={motion ? "user" : "always"}>
     <div className="border-2 border-ink bg-white shadow-[4px_4px_0_0_#0a0a0a]">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink/15 bg-paper px-4 py-3">
+      <div className="sero-preview-chrome flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink/15 bg-paper px-4 py-3">
         <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/70">
           Interactive Preview
         </span>
-        <div
-          role="group"
-          aria-label="Preview motion"
-          className="flex border-2 border-ink bg-white"
-        >
-          {[
-            { label: "Motion On", value: true },
-            { label: "Off", value: false },
-          ].map((opt) => (
-            <button
-              key={opt.label}
-              type="button"
-              aria-pressed={motion === opt.value}
-              onClick={() => onMotionChange(opt.value)}
-              className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition ${
-                motion === opt.value
-                  ? "bg-saffron text-ink"
-                  : "text-ink/70 hover:text-ink"
-              } ${!opt.value ? "border-l-2 border-ink" : ""}`}
-            >
-              {opt.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          <PreviewThemeSwitcher />
+          <div
+            role="group"
+            aria-label="Preview motion"
+            className="flex border-2 border-ink bg-white"
+          >
+            {[
+              { label: "Motion On", value: true },
+              { label: "Off", value: false },
+            ].map((opt) => (
+              <button
+                key={opt.label}
+                type="button"
+                aria-pressed={motion === opt.value}
+                onClick={() => onMotionChange(opt.value)}
+                className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition ${
+                  motion === opt.value
+                    ? "bg-saffron text-ink"
+                    : "text-ink/70 hover:text-ink"
+                } ${!opt.value ? "border-l-2 border-ink" : ""}`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
