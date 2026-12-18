@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion as fm } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { navGroups, type NavItem } from "../../_lib/docs/nav";
 
 type FlatDocPage = {
@@ -80,6 +80,13 @@ function getNextDescription(next: FlatDocPage) {
   return `Continue to ${next.label} in ${next.group}.`;
 }
 
+function getPreviousDescription(previous: FlatDocPage) {
+  if (previous.trail.startsWith("Components")) {
+    return `Revisit ${previous.label} with its preview, usage code, and props reference.`;
+  }
+  return `Go back to ${previous.label} in ${previous.group}.`;
+}
+
 export function DocsPageNav() {
   const pathname = usePathname();
   const currentIndex = FLAT_PAGES.findIndex((page) => page.href === pathname);
@@ -87,6 +94,7 @@ export function DocsPageNav() {
   if (currentIndex === -1) return null;
 
   const isLastPage = currentIndex === FLAT_PAGES.length - 1;
+  const previous = currentIndex > 0 ? FLAT_PAGES[currentIndex - 1] : null;
   const next = FLAT_PAGES[(currentIndex + 1) % FLAT_PAGES.length];
   const eyebrow = isLastPage ? "Back to start" : "Next";
 
@@ -98,35 +106,74 @@ export function DocsPageNav() {
         viewport={{ once: true, amount: 0.35 }}
         transition={{ type: "spring", stiffness: 300, damping: 26 }}
       >
-        <Link
-          href={next.href}
-          className="group relative block overflow-hidden border-4 border-ink bg-ink p-6 text-paper shadow-[8px_8px_0_0_#0a0a0a] transition duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[12px_12px_0_0_#ffb703] active:translate-x-1 active:translate-y-1 active:shadow-none sm:p-7"
+        <nav
+          aria-label="Docs page navigation"
+          className={`grid gap-4 ${previous ? "sm:grid-cols-2" : ""}`}
         >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-saffron transition-transform duration-300 ease-out group-hover:scale-x-100"
-          />
-          <span className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <span className="block min-w-0">
-              <span className="block font-mono text-[10px] font-black uppercase tracking-widest text-lime transition-colors duration-200 group-hover:text-ink">
-                {eyebrow} / {next.trail}
-              </span>
-              <span className="mt-2 block text-2xl font-black tracking-tight text-paper transition-colors duration-200 group-hover:text-ink sm:text-3xl">
-                {next.label}
-              </span>
-              <span className="mt-2 block max-w-xl text-sm leading-relaxed text-paper/70 transition-colors duration-200 group-hover:text-ink/80">
-                {getNextDescription(next)}
-              </span>
-            </span>
-            <span className="inline-flex shrink-0 items-center gap-2 self-start border-2 border-paper/30 px-4 py-2.5 font-mono text-[11px] font-black uppercase tracking-widest text-paper transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-paper sm:self-center">
-              {isLastPage ? "Introduction" : "Continue"}
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+          {previous ? (
+            <Link
+              href={previous.href}
+              className="group relative block overflow-hidden border-4 border-ink bg-paper p-6 text-ink shadow-[8px_8px_0_0_#0a0a0a] transition duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[12px_12px_0_0_#ffb703] active:translate-x-1 active:translate-y-1 active:shadow-none sm:p-7"
+            >
+              <span
                 aria-hidden
+                className="pointer-events-none absolute inset-0 origin-right scale-x-0 bg-saffron transition-transform duration-300 ease-out group-hover:scale-x-100"
               />
+              <span className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                <span className="inline-flex shrink-0 items-center gap-2 self-start border-2 border-ink/25 px-4 py-2.5 font-mono text-[11px] font-black uppercase tracking-widest text-ink transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-paper sm:self-center">
+                  <ArrowLeft
+                    className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1"
+                    aria-hidden
+                  />
+                  Previous
+                </span>
+                <span className="block min-w-0 sm:text-right">
+                  <span className="block font-mono text-[10px] font-black uppercase tracking-widest text-ink/55 transition-colors duration-200 group-hover:text-ink/70">
+                    Back / {previous.trail}
+                  </span>
+                  <span className="mt-2 block text-xl font-black tracking-tight text-ink sm:text-2xl">
+                    {previous.label}
+                  </span>
+                  <span className="mt-2 block max-w-xl text-sm leading-relaxed text-ink/65 transition-colors duration-200 group-hover:text-ink/80">
+                    {getPreviousDescription(previous)}
+                  </span>
+                </span>
+              </span>
+            </Link>
+          ) : null}
+
+          <Link
+            href={next.href}
+            className={`group relative block overflow-hidden border-4 border-ink bg-ink p-6 text-paper shadow-[8px_8px_0_0_#0a0a0a] transition duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[12px_12px_0_0_#ffb703] active:translate-x-1 active:translate-y-1 active:shadow-none sm:p-7 ${
+              previous ? "sm:col-start-2" : ""
+            }`}
+          >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-saffron transition-transform duration-300 ease-out group-hover:scale-x-100"
+            />
+            <span className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <span className="block min-w-0">
+                <span className="block font-mono text-[10px] font-black uppercase tracking-widest text-lime transition-colors duration-200 group-hover:text-ink">
+                  {eyebrow} / {next.trail}
+                </span>
+                <span className="mt-2 block text-2xl font-black tracking-tight text-paper transition-colors duration-200 group-hover:text-ink sm:text-3xl">
+                  {next.label}
+                </span>
+                <span className="mt-2 block max-w-xl text-sm leading-relaxed text-paper/70 transition-colors duration-200 group-hover:text-ink/80">
+                  {getNextDescription(next)}
+                </span>
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-2 self-start border-2 border-paper/30 px-4 py-2.5 font-mono text-[11px] font-black uppercase tracking-widest text-paper transition-colors duration-200 group-hover:border-ink group-hover:bg-ink group-hover:text-paper sm:self-center">
+                {isLastPage ? "Introduction" : "Continue"}
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden
+                />
+              </span>
             </span>
-          </span>
-        </Link>
+          </Link>
+        </nav>
       </fm.div>
     </section>
   );
