@@ -11,7 +11,6 @@ import {
   ShoppingCart,
   Sparkles,
   Star,
-  TrendingUp,
 } from "lucide-react";
 import type { NavPropRow } from "./nav-doc-template";
 import { NavDocTemplate } from "./nav-doc-template";
@@ -360,23 +359,6 @@ export const cardsLayoutCatalog: Record<string, CardDocConfig> = {
       </fm.div>
     </div>
   )),
-  "stat-card": makeConfig("Stat Card", "KPI metric cards with trend indicators.", "StatCard", () => (
-    <div className="grid gap-4 sm:grid-cols-3">
-      {[
-        { label: "Monthly Revenue", val: "LKR 1.4M", trend: "+18.4%", bg: "bg-amber-200" },
-        { label: "Active Users", val: "2,840", trend: "+12.1%", bg: "bg-sky-200" },
-        { label: "Uptime", val: "99.98%", trend: "SLA", bg: "bg-emerald-200" },
-      ].map((s) => (
-        <fm.div key={s.label} whileHover={{ y: -4 }} className={`border-2 border-ink ${s.bg} p-4 shadow-[4px_4px_0_0_#0a0a0a]`}>
-          <p className="font-mono text-[10px] font-bold uppercase text-ink/70">{s.label}</p>
-          <p className="mt-1 text-2xl font-black">{s.val}</p>
-          <span className="mt-2 inline-flex items-center gap-1 border border-ink bg-white px-1.5 py-0.5 font-mono text-[10px] font-black">
-            <TrendingUp className="h-3 w-3" /> {s.trend}
-          </span>
-        </fm.div>
-      ))}
-    </div>
-  )),
   "blog-article-card": makeConfig("Blog / Article Card", "Featured cover-top card and horizontal compact list post.", "BlogCard", () => (
     <div className="grid items-start gap-4 md:grid-cols-2">
       <fm.div whileHover={{ y: -4 }} className="overflow-hidden border-2 border-ink bg-white shadow-[4px_4px_0_0_#0a0a0a]">
@@ -511,19 +493,6 @@ export const cardsLayoutCatalog: Record<string, CardDocConfig> = {
       Active panel content synced with Tabs.
     </div>
   )),
-  "timeline": makeConfig("Timeline", "Vertical order tracking and horizontal milestone timeline.", "Timeline", () => (
-    <div className="space-y-6">
-      <div className="space-y-3 border-l-2 border-ink pl-4 text-xs font-bold">
-        <div><span className="border border-ink bg-emerald-300 px-1.5 py-0.5 font-mono text-[10px]">DONE</span> Order placed</div>
-        <div><span className="border border-ink bg-sky-300 px-1.5 py-0.5 font-mono text-[10px]">NOW</span> Out for delivery in Colombo</div>
-      </div>
-      <div className="grid grid-cols-3 gap-2 border-t-2 border-ink pt-3 text-center font-mono text-[10px] font-black">
-        <div className="border-2 border-ink bg-emerald-200 p-2">Q1 · Core</div>
-        <div className="border-2 border-ink bg-saffron p-2">Q2 · Sinhala</div>
-        <div className="border-2 border-ink bg-paper p-2">Q3 · CLI</div>
-      </div>
-    </div>
-  )),
   table: makeConfig("Table", "Brutalist data table with sticky header and crisp row dividers.", "Table", () => (
     <table className="w-full border-2 border-ink text-left text-xs font-bold">
       <thead className="border-b-2 border-ink bg-sky-200 font-mono uppercase">
@@ -573,25 +542,6 @@ export const cardsLayoutCatalog: Record<string, CardDocConfig> = {
           </fm.span>
         ))}
       </div>
-    </div>
-  )),
-  "badge-tag-chip": makeConfig("Badge / Tag / Chip", "High-contrast status badges and category chips.", "Badge", () => (
-    <div className="flex flex-wrap gap-2 font-mono text-xs font-black">
-      {[
-        { label: "ACTIVE", bg: "bg-emerald-300", pill: false },
-        { label: "BETA", bg: "bg-sky-300", pill: false },
-        { label: "SALE", bg: "bg-rose-300", pill: false },
-        { label: "NEW", bg: "bg-violet-300", pill: true },
-      ].map((b) => (
-        <fm.span
-          key={b.label}
-          whileHover={{ y: -2, scale: 1.06 }}
-          whileTap={{ scale: 0.94 }}
-          className={`cursor-pointer border-2 border-ink ${b.bg} ${b.pill ? "rounded-full px-3" : "px-2.5"} py-0.5`}
-        >
-          {b.label}
-        </fm.span>
-      ))}
     </div>
   )),
   divider: makeConfig("Divider", "Plain, labelled, and dashed section dividers.", "Divider", () => (
@@ -667,5 +617,5 @@ export const cardsLayoutCatalog: Record<string, CardDocConfig> = {
 export function CardsLayoutDocPageClient({ slug }: { slug: string }) {
   const config = cardsLayoutCatalog[slug];
   if (!config) return null;
-  return <NavDocTemplate {...config} />;
+  return <NavDocTemplate {...config} category="Cards & Layout" />;
 }

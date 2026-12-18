@@ -20,6 +20,7 @@ export function NavDocTemplate({
   mdCode,
   propsList,
   renderPreview,
+  category = "Navigation",
 }: {
   title: string;
   description: string;
@@ -29,6 +30,7 @@ export function NavDocTemplate({
   mdCode: (motion: boolean) => string;
   propsList: NavPropRow[];
   renderPreview: (motion: boolean) => ReactNode;
+  category?: string;
 }) {
   const [motion, setMotion] = useState(true);
   const [tab, setTab] = useState<"tsx" | "md">("tsx");
@@ -53,7 +55,7 @@ export function NavDocTemplate({
       <article className="min-w-0 flex-1 space-y-12">
         <header className="space-y-4 border-b-2 border-ink/15 pb-8">
           <p className="font-mono text-xs font-bold uppercase tracking-widest text-ink/60">
-            Components / Navigation
+            Components / {category}
           </p>
           <h1 className="text-4xl font-black tracking-tight text-ink sm:text-5xl">
             {title}
@@ -98,11 +100,7 @@ export function NavDocTemplate({
               </div>
             </div>
             <MotionConfig reducedMotion={motion ? "user" : "always"}>
-              <div className="p-6">
-              <MotionConfig reducedMotion="never">
-                {renderPreview(motion)}
-              </MotionConfig>
-            </div>
+              <div className="p-6">{renderPreview(motion)}</div>
             </MotionConfig>
           </div>
         </section>
