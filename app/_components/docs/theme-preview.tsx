@@ -161,31 +161,6 @@ export function ThemePreview() {
           Motion
         </p>
         <span className="hidden text-xs text-muted sm:inline">Alternately</span>
-        <div
-          role="group"
-          aria-label="Preview motion"
-          className="flex border-2 border-ink"
-        >
-          {[
-            { key: "on", label: "On", value: true, Icon: SparkleIcon },
-            { key: "off", label: "Off", value: false, Icon: MotionOffIcon },
-          ].map((option) => (
-            <button
-              key={option.key}
-              type="button"
-              onClick={() => chooseMotion(option.value)}
-              aria-pressed={motion === option.value}
-              className={`flex items-center gap-2 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest transition ${
-                motion === option.value
-                  ? "bg-saffron text-ink"
-                  : "bg-white text-muted hover:bg-paper"
-              } ${option.key === "off" ? "border-l-2 border-ink" : ""}`}
-            >
-              <option.Icon />
-              {option.label}
-            </button>
-          ))}
-        </div>
       </div>
 
       <div

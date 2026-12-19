@@ -11,8 +11,10 @@ import type { SeroTheme } from "@/components/sero/l10n";
 export const PREVIEW_THEME_OPTIONS: { key: SeroTheme; label: string }[] = [
   { key: "bold", label: "Bold" },
   { key: "clean", label: "Clean" },
+  { key: "doodle", label: "Doodle" },
   { key: "bold-dark", label: "Bold Dark" },
   { key: "clean-dark", label: "Clean Dark" },
+  { key: "doodle-dark", label: "Doodle Dark" },
 ];
 
 type PreviewThemeMeta = {
@@ -76,6 +78,30 @@ export const PREVIEW_THEME_META: Record<SeroTheme, PreviewThemeMeta> = {
     border: "1px solid rgba(245, 241, 232, 0.17)",
     radius: "10px controls / 18px cards",
     shadow: "soft layered dark shadow",
+  },
+  doodle: {
+    label: "Doodle",
+    name: "Hand-Drawn Sketchbook",
+    appearance: "Light",
+    canvas: "#fdfbf7",
+    surface: "#ffffff",
+    ink: "#1e1e1e",
+    accent: "#ffd166",
+    border: "2px solid #1e1e1e (hand-drawn organic radius)",
+    radius: "255px 15px 225px 15px / 15px 225px 15px 255px",
+    shadow: "sketchy ink offset 3px 3px 0 0 #1e1e1e",
+  },
+  "doodle-dark": {
+    label: "Doodle Dark",
+    name: "Chalkboard Sketchbook",
+    appearance: "Dark",
+    canvas: "#16161a",
+    surface: "#222228",
+    ink: "#f8f5ee",
+    accent: "#ffd166",
+    border: "2px solid #f8f5ee (hand-drawn organic radius)",
+    radius: "255px 15px 225px 15px / 15px 225px 15px 255px",
+    shadow: "chalk offset 3px 3px 0 0 #000000",
   },
 };
 

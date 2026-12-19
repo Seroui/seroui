@@ -147,32 +147,6 @@ export function L10nDocShell({
                     </button>
                   ))}
                 </div>
-
-                {/* Motion Toggle */}
-                <div
-                  role="group"
-                  aria-label="Preview motion"
-                  className="flex border-2 border-ink bg-white"
-                >
-                  {[
-                    { label: "Motion On", value: true },
-                    { label: "Off", value: false },
-                  ].map((opt) => (
-                    <button
-                      key={opt.label}
-                      type="button"
-                      aria-pressed={motion === opt.value}
-                      onClick={() => setMotion(opt.value)}
-                      className={`px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition ${
-                        motion === opt.value
-                          ? "bg-saffron text-ink"
-                          : "text-ink/75 hover:bg-paper hover:text-ink"
-                      } ${!opt.value ? "border-l-2 border-ink" : ""}`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
               </div>
             </div>
 

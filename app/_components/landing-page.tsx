@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { GithubStarButton } from "./github-star-button";
 import { useState } from "react";
 import { AnimatePresence, MotionConfig, motion as m } from "motion/react";
 import { ArrowRight, Bookmark, Check, Code2, Copy, Eye, MapPin } from "lucide-react";
@@ -29,8 +30,10 @@ const HERO_CARD_CODE = `<Card className="overflow-hidden">
 const THEME_OPTIONS: { key: SeroTheme; label: string }[] = [
   { key: "bold", label: "Bold" },
   { key: "clean", label: "Clean" },
+  { key: "doodle", label: "Doodle" },
   { key: "bold-dark", label: "Bold Dark" },
   { key: "clean-dark", label: "Clean Dark" },
+  { key: "doodle-dark", label: "Doodle Dark" },
 ];
 
 const CATEGORIES = [
@@ -219,6 +222,7 @@ export function LandingPage() {
                     Get started
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
+                  <GithubStarButton />
                 </div>
               </div>
             </header>

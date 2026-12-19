@@ -34,11 +34,11 @@ export const navGroups: NavGroup[] = [
     ],
   },
   {
-    title: "Theming & Motion",
+    title: "Customization",
     items: [
-      { label: "Design Tokens", status: "soon" },
-      { label: "Bold vs Clean", status: "soon" },
-      { label: "Motion Guidelines", status: "soon" },
+      { label: "Theme Studio", href: "/docs/studio/theme-studio" },
+      { label: "CSS Variables", href: "/docs/studio/css-variables" },
+      { label: "Dark Mode & Scoping", href: "/docs/studio/dark-mode" },
     ],
   },
   {

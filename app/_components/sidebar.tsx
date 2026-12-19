@@ -83,7 +83,7 @@ function SidebarPanel({
 
   return (
     <div className="flex h-full flex-col bg-paper">
-      <div className="flex items-center justify-between border-b border-ink/12 px-5 py-4">
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink/12 px-5">
         <Link
           href="/"
           onClick={onNavigate}
@@ -91,7 +91,7 @@ function SidebarPanel({
         >
           <SeroLogo />
         </Link>
-        {onClose ? (
+        {onClose && (
           <button
             type="button"
             onClick={onClose}
@@ -100,13 +100,6 @@ function SidebarPanel({
           >
             <X className="h-4 w-4" />
           </button>
-        ) : (
-          <Link
-            href="/"
-            className="font-mono text-[10px] font-semibold text-muted transition hover:text-ink"
-          >
-            Home
-          </Link>
         )}
       </div>
 

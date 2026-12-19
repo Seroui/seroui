@@ -19,7 +19,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
     <DocsMotionProvider>
       <div className="min-h-screen bg-paper text-ink lg:pl-72">
         <Sidebar />
-        <header className="sticky top-0 z-40 hidden items-center justify-between gap-4 border-b-2 border-ink/10 bg-paper/95 px-10 py-3 backdrop-blur lg:flex">
+        <header className="sticky top-0 z-40 hidden h-16 items-center justify-between gap-4 border-b border-ink/12 bg-paper/95 px-10 backdrop-blur lg:flex">
           <p className="font-mono text-[10px] font-black uppercase tracking-widest text-ink/45">
             Documentation
           </p>
