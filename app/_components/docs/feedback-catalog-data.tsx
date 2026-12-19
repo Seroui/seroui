@@ -269,38 +269,48 @@ function ToastPreview({ motion }: { motion: boolean }) {
 }
 
 function ModalPreview() {
-  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<"publish" | "delete" | "form" | null>(null);
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-3">
-        <fm.button
-          type="button"
-          whileTap={{ scale: 0.95 }}
-          onClick={() => setOpen(true)}
-          className="border-2 border-ink bg-sky-300 px-4 py-2 text-xs font-black shadow-[3px_3px_0_0_#0a0a0a]"
-        >
-          Open Brutal Modal
+        <fm.button type="button" whileTap={{ scale: 0.95 }} onClick={() => setActive("publish")} className="border-2 border-ink bg-sky-300 px-3.5 py-2 text-xs font-black shadow-[3px_3px_0_0_#0a0a0a]">
+          Publish Modal
+        </fm.button>
+        <fm.button type="button" whileTap={{ scale: 0.95 }} onClick={() => setActive("delete")} className="border-2 border-ink bg-rose-300 px-3.5 py-2 text-xs font-black shadow-[3px_3px_0_0_#0a0a0a]">
+          Danger Modal
+        </fm.button>
+        <fm.button type="button" whileTap={{ scale: 0.95 }} onClick={() => setActive("form")} className="border-2 border-ink bg-violet-300 px-3.5 py-2 text-xs font-black shadow-[3px_3px_0_0_#0a0a0a]">
+          Form Dialog
         </fm.button>
       </div>
-      <AnimatePresence>
-        {open && (
+      <AnimatePresence mode="wait">
+        {active && (
           <fm.div
+            key={active}
             initial={{ opacity: 0, scale: 0.92, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 10 }}
             transition={{ type: "spring", stiffness: 400, damping: 24 }}
             className="max-w-md border-2 border-ink bg-white shadow-[6px_6px_0_0_#0a0a0a]"
           >
-            <div className="flex items-center justify-between border-b-2 border-ink bg-saffron px-4 py-2.5">
-              <span className="font-mono text-xs font-black uppercase">Publish Changes?</span>
-              <button type="button" onClick={() => setOpen(false)} className="border border-ink bg-white px-1.5 text-xs font-black">✕</button>
+            <div className={`flex items-center justify-between border-b-2 border-ink px-4 py-2.5 ${active === "delete" ? "bg-rose-300" : active === "form" ? "bg-violet-300" : "bg-saffron"}`}>
+              <span className="font-mono text-xs font-black uppercase">
+                {active === "delete" ? "Delete Project?" : active === "form" ? "Invite Member" : "Publish Changes?"}
+              </span>
+              <button type="button" onClick={() => setActive(null)} className="border border-ink bg-white px-1.5 text-xs font-black">✕</button>
             </div>
             <div className="p-4 text-xs font-bold text-ink/80">
-              Your updates will go live immediately for all users in Colombo &amp; worldwide.
+              {active === "delete" && "This action cannot be undone. All project tokens will be removed."}
+              {active === "publish" && "Your updates will go live immediately for all users."}
+              {active === "form" && (
+                <input type="email" placeholder="teammate@company.lk" className="w-full border-2 border-ink bg-paper px-3 py-2 text-xs font-bold outline-none" />
+              )}
             </div>
             <div className="flex justify-end gap-2 border-t-2 border-ink/15 bg-paper px-4 py-2.5">
-              <button type="button" onClick={() => setOpen(false)} className="border-2 border-ink bg-white px-3 py-1 text-xs font-bold">Cancel</button>
-              <button type="button" onClick={() => setOpen(false)} className="border-2 border-ink bg-emerald-300 px-3 py-1 text-xs font-black">Publish</button>
+              <button type="button" onClick={() => setActive(null)} className="border-2 border-ink bg-white px-3 py-1 text-xs font-bold">Cancel</button>
+              <button type="button" onClick={() => setActive(null)} className={`border-2 border-ink px-3 py-1 text-xs font-black ${active === "delete" ? "bg-red-400" : "bg-emerald-300"}`}>
+                {active === "delete" ? "Delete" : active === "form" ? "Send Invite" : "Publish"}
+              </button>
             </div>
           </fm.div>
         )}
@@ -655,43 +665,71 @@ export const feedbackCatalog: Record<string, FeedbackDocConfig> = {
       </fm.div>
     </div>
   )),
-  popover: makeFbConfig("Popover", "Floating brutalist and outlined content popovers.", "Popover", () => (
-    <fm.div whileHover={{ scale: 1.04, y: -3 }} transition={{ type: "spring", stiffness: 420, damping: 20 }} className="inline-block cursor-pointer border-2 border-ink bg-white p-3 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]">
-      <p className="font-mono text-[10px] font-black uppercase text-ink/60">Quick Info</p>
-      <p className="mt-1">Click outside or press Esc to close.</p>
-    </fm.div>
-  )),
-  tooltip: makeFbConfig("Tooltip", "High-contrast brutalist and pill hover tooltips.", "Tooltip", () => (
-    <div className="flex flex-wrap gap-3">
-      <fm.span whileHover={{ y: -4, scale: 1.06 }} transition={{ type: "spring", stiffness: 450, damping: 18 }} className="cursor-pointer border-2 border-ink bg-ink px-2.5 py-1 font-mono text-xs font-bold text-paper shadow-[2px_2px_0_0_#ffb703]">
-        Copy (Ctrl+C)
-      </fm.span>
-      <fm.span whileHover={{ y: -4, scale: 1.06 }} transition={{ type: "spring", stiffness: 450, damping: 18 }} className="cursor-pointer rounded-full border-2 border-ink bg-sky-200 px-3 py-1 font-mono text-xs font-bold">
-        Hover hint
-      </fm.span>
+  popover: makeFbConfig("Popover", "Floating brutalist, profile, and share popovers.", "Popover", () => (
+    <div className="flex flex-wrap items-start gap-4">
+      <fm.div whileHover={{ scale: 1.04, y: -3 }} className="cursor-pointer border-2 border-ink bg-white p-3 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]">
+        <p className="font-mono text-[10px] font-black uppercase text-ink/60">Quick Info</p>
+        <p className="mt-1">Click outside or press Esc to close.</p>
+      </fm.div>
+      <fm.div whileHover={{ scale: 1.04, y: -3 }} className="cursor-pointer border-2 border-ink bg-sky-100 p-3 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]">
+        <p className="font-mono text-[10px] font-black uppercase">Share Link</p>
+        <div className="mt-1.5 flex gap-1.5 font-mono text-[10px]">
+          <span className="border border-ink bg-emerald-300 px-2 py-0.5 font-black">WhatsApp</span>
+          <span className="border border-ink bg-white px-2 py-0.5 font-black">Copy</span>
+        </div>
+      </fm.div>
     </div>
   )),
-  "hover-card": makeFbConfig("Hover Card", "Rich preview card on hover for users and links.", "HoverCard", () => (
-    <fm.div whileHover={{ y: -3 }} className="max-w-xs border-2 border-ink bg-rose-100 p-3 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]">
-      <p className="font-black">@sero-ui/react</p>
-      <p className="mt-1 text-ink/75">MIT-licensed Lanka Brutal React library.</p>
-    </fm.div>
+  tooltip: makeFbConfig("Tooltip", "High-contrast dark, pill, accent, and warning tooltips.", "Tooltip", () => (
+    <div className="flex flex-wrap gap-3">
+      <fm.span whileHover={{ y: -4, scale: 1.06 }} className="cursor-pointer border-2 border-ink bg-ink px-2.5 py-1 font-mono text-xs font-bold text-paper shadow-[2px_2px_0_0_#ffb703]">Copy (Ctrl+C)</fm.span>
+      <fm.span whileHover={{ y: -4, scale: 1.06 }} className="cursor-pointer rounded-full border-2 border-ink bg-sky-200 px-3 py-1 font-mono text-xs font-bold">Hover hint</fm.span>
+      <fm.span whileHover={{ y: -4, scale: 1.06 }} className="cursor-pointer border-2 border-ink bg-saffron px-2.5 py-1 font-mono text-xs font-black">Shortcut: /</fm.span>
+      <fm.span whileHover={{ y: -4, scale: 1.06 }} className="cursor-pointer border-2 border-ink bg-rose-300 px-2.5 py-1 font-mono text-xs font-black">Irreversible!</fm.span>
+    </div>
   )),
-  spinner: makeFbConfig("Spinner", "Ring, button, and brutalist block loading spinners.", "Spinner", () => (
-    <div className="flex items-center gap-5">
+  "hover-card": makeFbConfig("Hover Card", "Rich preview cards for repos, users, and links.", "HoverCard", () => (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <fm.div whileHover={{ y: -4 }} className="border-2 border-ink bg-rose-100 p-3.5 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]">
+        <p className="font-black">@sero-ui/react</p>
+        <p className="mt-1 text-ink/75">MIT-licensed Lanka Brutal React library.</p>
+      </fm.div>
+      <fm.div whileHover={{ y: -4 }} className="flex items-center gap-3 border-2 border-ink bg-sky-100 p-3.5 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]">
+        <span className="grid h-9 w-9 shrink-0 place-items-center border-2 border-ink bg-saffron font-black">K</span>
+        <div>
+          <p className="font-black">Kavindi Perera</p>
+          <p className="font-mono text-[10px] text-ink/60">Colombo · 42 repos</p>
+        </div>
+      </fm.div>
+    </div>
+  )),
+  spinner: makeFbConfig("Spinner", "Ring, button, brutal block, and bouncing 3-dot loaders.", "Spinner", () => (
+    <div className="flex flex-wrap items-center gap-6">
       <LoaderCircle className="h-6 w-6 animate-spin text-ink" />
-      <span className="inline-flex items-center gap-2 border-2 border-ink bg-saffron px-3 py-1.5 text-xs font-black">
+      <span className="inline-flex items-center gap-2 border-2 border-ink bg-saffron px-3 py-1.5 text-xs font-black shadow-[2px_2px_0_0_#0a0a0a]">
         <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> Loading...
       </span>
+      <fm.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1.4, ease: "linear" }} className="h-7 w-7 border-2 border-ink bg-sky-300" />
+      <div className="flex gap-1.5">
+        {[0, 1, 2].map((i) => (
+          <fm.span key={i} animate={{ y: [0, -6, 0] }} transition={{ repeat: Infinity, duration: 0.7, delay: i * 0.15 }} className="h-2.5 w-2.5 rounded-full border border-ink bg-violet-400" />
+        ))}
+      </div>
     </div>
   )),
   "progress-bar": makeFbConfig("Progress Bar", "Spring-animated determinate and segmented progress bars.", "ProgressBar", () => <ProgressBarPreview />),
-  skeleton: makeFbConfig("Skeleton", "Animated text, avatar, and card loading placeholders.", "Skeleton", () => (
-    <div className="flex max-w-sm items-center gap-3 border-2 border-ink bg-white p-4">
-      <div className="h-10 w-10 animate-pulse rounded-full bg-ink/15" />
-      <div className="flex-1 space-y-2">
-        <div className="h-3 w-3/4 animate-pulse bg-ink/15" />
-        <div className="h-2.5 w-1/2 animate-pulse bg-ink/10" />
+  skeleton: makeFbConfig("Skeleton", "Profile row, media card, and table row loading placeholders.", "Skeleton", () => (
+    <div className="grid gap-4 md:grid-cols-2">
+      <div className="flex items-center gap-3 border-2 border-ink bg-white p-4">
+        <div className="h-10 w-10 animate-pulse rounded-full bg-ink/15" />
+        <div className="flex-1 space-y-2">
+          <div className="h-3 w-3/4 animate-pulse bg-ink/15" />
+          <div className="h-2.5 w-1/2 animate-pulse bg-ink/10" />
+        </div>
+      </div>
+      <div className="space-y-2.5 border-2 border-ink bg-white p-4">
+        <div className="h-16 w-full animate-pulse bg-ink/15" />
+        <div className="h-3 w-2/3 animate-pulse bg-ink/15" />
       </div>
     </div>
   )),
@@ -702,35 +740,62 @@ export const feedbackCatalog: Record<string, FeedbackDocConfig> = {
       <button type="button" className="mt-3 border-2 border-ink bg-saffron px-3 py-1.5 text-xs font-black shadow-[2px_2px_0_0_#0a0a0a]">New Order</button>
     </div>
   )),
-  "error-state": makeFbConfig("Error State", "404 / 500 error card with retry button.", "ErrorState", () => (
-    <div className="border-2 border-ink bg-rose-200 p-4 shadow-[4px_4px_0_0_#0a0a0a]">
-      <p className="font-mono text-xs font-black uppercase">500 · Server Error</p>
-      <p className="mt-1 text-xs font-bold">Could not load data. Please try again.</p>
-      <button type="button" className="mt-2 border-2 border-ink bg-white px-3 py-1 text-xs font-black">Retry</button>
+  "error-state": makeFbConfig("Error State", "500 Server Error and 404 Not Found brutalist cards.", "ErrorState", () => (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <fm.div whileHover={{ y: -3 }} className="border-2 border-ink bg-rose-200 p-4 shadow-[4px_4px_0_0_#0a0a0a]">
+        <p className="font-mono text-xs font-black uppercase">500 · Server Error</p>
+        <p className="mt-1 text-xs font-bold">Could not load data. Please try again.</p>
+        <button type="button" className="mt-2 border-2 border-ink bg-white px-3 py-1 text-xs font-black">Retry</button>
+      </fm.div>
+      <fm.div whileHover={{ y: -3 }} className="border-2 border-ink bg-amber-200 p-4 shadow-[4px_4px_0_0_#0a0a0a]">
+        <p className="font-mono text-xs font-black uppercase">404 · Not Found</p>
+        <p className="mt-1 text-xs font-bold">This page moved or no longer exists.</p>
+        <button type="button" className="mt-2 border-2 border-ink bg-white px-3 py-1 text-xs font-black">Go Home</button>
+      </fm.div>
     </div>
   )),
-  "success-state": makeFbConfig("Success State", "Order placed confirmation with animated check.", "SuccessState", () => (
-    <div className="flex items-center gap-3 border-2 border-ink bg-emerald-200 p-4 shadow-[4px_4px_0_0_#0a0a0a]">
-      <CheckCircle2 className="h-6 w-6 shrink-0" />
-      <div className="text-xs font-bold">
-        <p className="font-black">Payment Successful!</p>
-        <p className="text-ink/75">Receipt sent to your email.</p>
+  "success-state": makeFbConfig("Success State", "Payment successful and order confirmed cards.", "SuccessState", () => (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <fm.div whileHover={{ y: -3 }} className="flex items-center gap-3 border-2 border-ink bg-emerald-200 p-4 shadow-[4px_4px_0_0_#0a0a0a]">
+        <CheckCircle2 className="h-6 w-6 shrink-0" />
+        <div className="text-xs font-bold">
+          <p className="font-black">Payment Successful!</p>
+          <p className="text-ink/75">LKR 4,500 · Receipt emailed.</p>
+        </div>
+      </fm.div>
+      <fm.div whileHover={{ y: -3 }} className="flex items-center gap-3 border-2 border-ink bg-sky-200 p-4 shadow-[4px_4px_0_0_#0a0a0a]">
+        <Sparkles className="h-6 w-6 shrink-0" />
+        <div className="text-xs font-bold">
+          <p className="font-black">Order #1042 Dispatched</p>
+          <p className="text-ink/75">Arriving in Colombo today.</p>
+        </div>
+      </fm.div>
+    </div>
+  )),
+  confirmation: makeFbConfig("Confirmation", "Destructive delete and unsaved changes confirmation bars.", "Confirmation", () => (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-ink bg-rose-100 p-3 text-xs font-bold shadow-[3px_3px_0_0_#0a0a0a]">
+        <span>Delete this project permanently?</span>
+        <div className="flex gap-2">
+          <button type="button" className="border-2 border-ink bg-white px-2.5 py-1 font-bold">Cancel</button>
+          <button type="button" className="border-2 border-ink bg-red-400 px-2.5 py-1 font-black">Delete</button>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-ink bg-amber-100 p-3 text-xs font-bold shadow-[3px_3px_0_0_#0a0a0a]">
+        <span>You have unsaved changes.</span>
+        <div className="flex gap-2">
+          <button type="button" className="border-2 border-ink bg-white px-2.5 py-1 font-bold">Discard</button>
+          <button type="button" className="border-2 border-ink bg-emerald-300 px-2.5 py-1 font-black">Save Now</button>
+        </div>
       </div>
     </div>
   )),
-  confirmation: makeFbConfig("Confirmation", "Destructive confirmation prompt with Cancel / Confirm.", "Confirmation", () => (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-ink bg-rose-100 p-3 text-xs font-bold shadow-[3px_3px_0_0_#0a0a0a]">
-      <span>Delete this project permanently?</span>
-      <div className="flex gap-2">
-        <button type="button" className="border-2 border-ink bg-white px-2.5 py-1 font-bold">Cancel</button>
-        <button type="button" className="border-2 border-ink bg-red-400 px-2.5 py-1 font-black">Delete</button>
-      </div>
-    </div>
-  )),
-  "form-validation-message": makeFbConfig("Form Validation Message", "Inline error, helper text, and field-level success messages.", "FormValidation", () => (
+  "form-validation-message": makeFbConfig("Form Validation Message", "Error, success, warning, and helper field messages.", "FormValidation", () => (
     <div className="space-y-2 text-xs font-bold">
       <p className="flex items-center gap-1.5 text-red-600"><X className="h-3.5 w-3.5" /> Please enter a valid Sri Lankan NIC.</p>
       <p className="flex items-center gap-1.5 text-emerald-700"><Check className="h-3.5 w-3.5" /> Phone number verified (+94 77 123 4567).</p>
+      <p className="flex items-center gap-1.5 text-amber-700"><AlertTriangle className="h-3.5 w-3.5" /> Password is weak — add a number.</p>
+      <p className="flex items-center gap-1.5 text-ink/60"><Info className="h-3.5 w-3.5" /> Supports both old (9+V) and new (12-digit) NICs.</p>
     </div>
   )),
   "status-badge": {
@@ -804,38 +869,75 @@ export function StatusBadgeDemo() {
     </fm.div>
   )),
   "rating-feedback": makeFbConfig("Rating / Feedback", "Interactive 5-star rating and thumbs up/down widget.", "RatingFeedback", () => <RatingPreview />),
-  "survey-nps-prompt": makeFbConfig("Survey / NPS Prompt", "0–10 Net Promoter Score brutalist strip.", "NpsPrompt", () => (
-    <div className="space-y-2">
-      <p className="text-xs font-black">How likely are you to recommend Sero UI?</p>
-      <div className="flex flex-wrap gap-1">
-        {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-          <fm.button key={n} type="button" whileHover={{ y: -3, scale: 1.1 }} whileTap={{ scale: 0.9 }} className="h-8 w-8 border-2 border-ink bg-white font-mono text-xs font-black hover:bg-saffron">{n}</fm.button>
+  "survey-nps-prompt": makeFbConfig("Survey / NPS Prompt", "0–10 NPS strip and 3-emoji quick pulse.", "NpsPrompt", () => (
+    <div className="space-y-4">
+      <div className="space-y-2">
+        <p className="text-xs font-black">How likely are you to recommend Sero UI?</p>
+        <div className="flex flex-wrap gap-1">
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+            <fm.button key={n} type="button" whileHover={{ y: -3, scale: 1.1 }} whileTap={{ scale: 0.9 }} className="h-8 w-8 border-2 border-ink bg-white font-mono text-xs font-black hover:bg-saffron">{n}</fm.button>
+          ))}
+        </div>
+      </div>
+      <div className="flex items-center gap-2">
+        <span className="font-mono text-xs font-bold text-ink/60">Quick Pulse:</span>
+        {["😞", "😐", "😄"].map((emoji) => (
+          <fm.button key={emoji} type="button" whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} className="border-2 border-ink bg-paper px-2.5 py-1 text-base shadow-[2px_2px_0_0_#0a0a0a]">
+            {emoji}
+          </fm.button>
         ))}
       </div>
     </div>
   )),
-  "loading-overlay": makeFbConfig("Loading Overlay", "Section blocking overlay with centered spinner.", "LoadingOverlay", () => (
-    <div className="relative grid h-24 place-items-center border-2 border-ink bg-paper">
-      <div className="inline-flex items-center gap-2 border-2 border-ink bg-white px-3 py-1.5 text-xs font-black shadow-[2px_2px_0_0_#0a0a0a]">
-        <LoaderCircle className="h-4 w-4 animate-spin" /> Syncing data...
+  "loading-overlay": makeFbConfig("Loading Overlay", "Centered pill, frosted blur, and top-bar sync overlays.", "LoadingOverlay", () => (
+    <div className="grid gap-4 sm:grid-cols-3">
+      <div className="relative grid h-24 place-items-center border-2 border-ink bg-paper">
+        <div className="inline-flex items-center gap-2 border-2 border-ink bg-white px-3 py-1.5 text-xs font-black shadow-[2px_2px_0_0_#0a0a0a]">
+          <LoaderCircle className="h-4 w-4 animate-spin" /> Syncing...
+        </div>
+      </div>
+      <div className="relative grid h-24 place-items-center border-2 border-ink bg-sky-100/80 backdrop-blur-sm">
+        <div className="inline-flex items-center gap-2 border-2 border-ink bg-saffron px-3 py-1.5 font-mono text-[11px] font-black">
+          <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> Uploading
+        </div>
+      </div>
+      <div className="relative flex h-24 flex-col justify-between border-2 border-ink bg-white">
+        <div className="h-1.5 w-full overflow-hidden bg-paper">
+          <fm.div animate={{ x: ["-100%", "100%"] }} transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }} className="h-full w-1/2 bg-violet-400" />
+        </div>
+        <p className="pb-6 text-center font-mono text-[11px] font-bold text-ink/60">Top-Bar Loader</p>
       </div>
     </div>
   )),
-  "offline-banner": makeFbConfig("Offline Banner", "High-contrast connection lost warning strip.", "OfflineBanner", () => (
-    <div className="flex items-center gap-2 border-2 border-ink bg-rose-300 px-4 py-2 text-xs font-black shadow-[3px_3px_0_0_#0a0a0a]">
-      <WifiOff className="h-4 w-4" /> You&apos;re offline. Changes will sync when reconnected.
+  "offline-banner": makeFbConfig("Offline Banner", "Full-width warning strip and compact floating retry pill.", "OfflineBanner", () => (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between gap-2 border-2 border-ink bg-rose-300 px-4 py-2 text-xs font-black shadow-[3px_3px_0_0_#0a0a0a]">
+        <span className="flex items-center gap-2"><WifiOff className="h-4 w-4" /> You&apos;re offline. Changes will sync when reconnected.</span>
+      </div>
+      <div className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-ink px-3.5 py-1.5 text-xs font-bold text-paper">
+        <WifiOff className="h-3.5 w-3.5 text-rose-400" /> Offline
+        <button type="button" className="ml-1 rounded-full bg-saffron px-2 py-0.5 font-mono text-[10px] font-black text-ink">Retry</button>
+      </div>
     </div>
   )),
-  "maintenance-notice": makeFbConfig("Maintenance Notice", "Site-wide scheduled maintenance banner.", "MaintenanceNotice", () => (
-    <div className="flex items-center gap-2 border-2 border-ink bg-amber-300 px-4 py-2 text-xs font-black shadow-[3px_3px_0_0_#0a0a0a]">
-      <Wrench className="h-4 w-4" /> Scheduled maintenance: Sunday 02:00–03:00 IST.
+  "maintenance-notice": makeFbConfig("Maintenance Notice", "Scheduled window strip and live countdown card.", "MaintenanceNotice", () => (
+    <div className="space-y-3">
+      <div className="flex items-center gap-2 border-2 border-ink bg-amber-300 px-4 py-2 text-xs font-black shadow-[3px_3px_0_0_#0a0a0a]">
+        <Wrench className="h-4 w-4" /> Scheduled maintenance: Sunday 02:00–03:00 IST.
+      </div>
+      <div className="flex items-center justify-between border-2 border-ink bg-sky-100 px-4 py-2.5 text-xs font-bold">
+        <span>Database upgrade in progress</span>
+        <span className="border border-ink bg-white px-2 py-0.5 font-mono text-[11px] font-black">00:14:32</span>
+      </div>
     </div>
   )),
-  "confetti-celebration": makeFbConfig("Confetti / Celebration", "Spring geometric confetti burst on success.", "Confetti", () => <ConfettiPreview />),
-  "inline-status": makeFbConfig("Inline Status", "Compact Saving… / Saved ✓ status indicator.", "InlineStatus", () => (
-    <div className="flex gap-4 font-mono text-xs font-bold">
+  "confetti-celebration": makeFbConfig("Confetti / Celebration", "Geometric burst and milestone badge pop.", "Confetti", () => <ConfettiPreview />),
+  "inline-status": makeFbConfig("Inline Status", "Compact Saving, Saved, Error, and Offline status indicators.", "InlineStatus", () => (
+    <div className="flex flex-wrap gap-4 font-mono text-xs font-bold">
       <span className="inline-flex items-center gap-1.5 text-ink/70"><LoaderCircle className="h-3.5 w-3.5 animate-spin" /> Saving…</span>
       <span className="inline-flex items-center gap-1.5 text-emerald-700"><Check className="h-3.5 w-3.5" /> Saved ✓</span>
+      <span className="inline-flex items-center gap-1.5 text-red-600"><X className="h-3.5 w-3.5" /> Sync failed</span>
+      <span className="inline-flex items-center gap-1.5 text-amber-700"><WifiOff className="h-3.5 w-3.5" /> Offline</span>
     </div>
   )),
 };
