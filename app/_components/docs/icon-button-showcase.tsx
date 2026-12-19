@@ -99,6 +99,40 @@ import {
   X,
   ZoomIn,
   ZoomOut,
+  Blocks,
+  BookOpen,
+  Bot,
+  Braces,
+  Brain,
+  Bug,
+  CalendarDays,
+  Clock,
+  Cloud,
+  Code2,
+  Cpu,
+  Database,
+  Feather,
+  FileText,
+  GitBranch,
+  Hash,
+  Landmark,
+  Layers,
+  MessageSquare,
+  MessageSquareCode,
+  Newspaper,
+  Orbit,
+  PenTool,
+  QrCode,
+  Quote,
+  Rocket,
+  Rss,
+  Server,
+  Sparkles,
+  Terminal,
+  TerminalSquare,
+  Wallet,
+  Wand2,
+  Zap,
 } from "lucide-react";
 
 type IconEntry = {
@@ -413,6 +447,229 @@ const categories: { title: string; items: IconEntry[] }[] = [
           </svg>
         ),
       },
+    ],
+  },
+  {
+    title: "PAYMENTS (Cards & Wallets)",
+    items: [
+      {
+        label: "Visa",
+        boldBg: "bg-blue-300 text-ink",
+        cleanBg: "bg-blue-700 text-white hover:bg-blue-800",
+        icon: (
+          <svg viewBox="0 0 36 24" className="h-4 w-6 fill-current">
+            <text x="18" y="16" textAnchor="middle" fontSize="11" fontWeight="900" fontStyle="italic" fontFamily="sans-serif">VISA</text>
+          </svg>
+        ),
+      },
+      {
+        label: "Mastercard",
+        boldBg: "bg-amber-300 text-ink",
+        cleanBg: "bg-slate-900 text-white hover:bg-slate-800",
+        icon: (
+          <svg viewBox="0 0 32 24" className="h-4 w-5">
+            <circle cx="12" cy="12" r="7" fill="#EB001B" />
+            <circle cx="20" cy="12" r="7" fill="#F79E1B" fillOpacity="0.88" />
+          </svg>
+        ),
+      },
+      {
+        label: "American Express",
+        boldBg: "bg-sky-300 text-ink",
+        cleanBg: "bg-sky-600 text-white hover:bg-sky-700",
+        icon: (
+          <svg viewBox="0 0 36 24" className="h-4 w-6 fill-current">
+            <text x="18" y="15.5" textAnchor="middle" fontSize="9.5" fontWeight="900" fontFamily="sans-serif">AMEX</text>
+          </svg>
+        ),
+      },
+      {
+        label: "PayPal",
+        boldBg: "bg-indigo-300 text-ink",
+        cleanBg: "bg-indigo-600 text-white hover:bg-indigo-700",
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+            <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.77.77 0 0 1 .757-.64h6.72c2.88 0 4.86 1.46 4.46 4.19-.37 2.53-2.19 4.02-5.17 4.02H9.52l-1.1 6.72a.64.64 0 0 1-.63.54h-.714zm10.17-12.51c-.39 2.66-2.3 4.35-5.41 4.35h-1.85l-1.08 6.66a.56.56 0 0 0 .55.65h3.15a.68.68 0 0 0 .67-.57l.69-4.27h1.41c2.51 0 4.25-1.29 4.61-3.71.22-1.49-.21-2.54-1.19-3.11-.51-.3-1.03-.44-1.55-.47z" />
+          </svg>
+        ),
+      },
+      {
+        label: "Stripe",
+        boldBg: "bg-violet-300 text-ink",
+        cleanBg: "bg-violet-600 text-white hover:bg-violet-700",
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+            <path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.591-7.305z" />
+          </svg>
+        ),
+      },
+      {
+        label: "Apple Pay",
+        boldBg: "bg-lime text-ink",
+        cleanBg: "bg-slate-900 text-white hover:bg-slate-800",
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+            <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+          </svg>
+        ),
+      },
+      {
+        label: "Google Pay",
+        boldBg: "bg-emerald-300 text-ink",
+        cleanBg: "bg-emerald-600 text-white hover:bg-emerald-700",
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+            <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" />
+          </svg>
+        ),
+      },
+      {
+        label: "Discover",
+        boldBg: "bg-orange-300 text-ink",
+        cleanBg: "bg-orange-600 text-white hover:bg-orange-700",
+        icon: (
+          <svg viewBox="0 0 36 24" className="h-4 w-6 fill-current">
+            <text x="18" y="15.5" textAnchor="middle" fontSize="8" fontWeight="900" fontFamily="sans-serif">DISC</text>
+          </svg>
+        ),
+      },
+      {
+        label: "LankaQR",
+        boldBg: "bg-rose-300 text-ink",
+        cleanBg: "bg-rose-600 text-white hover:bg-rose-700",
+        icon: <QrCode className={sz} />,
+      },
+      {
+        label: "Bank Transfer",
+        boldBg: "bg-cyan-300 text-ink",
+        cleanBg: "bg-cyan-600 text-white hover:bg-cyan-700",
+        icon: <Landmark className={sz} />,
+      },
+      {
+        label: "Wallet",
+        boldBg: "bg-fuchsia-300 text-ink",
+        cleanBg: "bg-fuchsia-600 text-white hover:bg-fuchsia-700",
+        icon: <Wallet className={sz} />,
+      },
+    ],
+  },
+  {
+    title: "BLOG & CONTENT",
+    items: [
+      { label: "Rss", icon: <Rss className={sz} /> },
+      { label: "BookOpen", icon: <BookOpen className={sz} /> },
+      { label: "Newspaper", icon: <Newspaper className={sz} /> },
+      { label: "PenTool", icon: <PenTool className={sz} /> },
+      { label: "Feather", icon: <Feather className={sz} /> },
+      { label: "Quote", icon: <Quote className={sz} /> },
+      { label: "Hash", icon: <Hash className={sz} /> },
+      { label: "MessageSquare", icon: <MessageSquare className={sz} /> },
+      { label: "FileText", icon: <FileText className={sz} /> },
+      { label: "CalendarDays", icon: <CalendarDays className={sz} /> },
+      { label: "Clock", icon: <Clock className={sz} /> },
+    ],
+  },
+  {
+    title: "AI TOOLS",
+    items: [
+      {
+        label: "OpenAI",
+        boldBg: "bg-emerald-300 text-ink",
+        cleanBg: "bg-emerald-600 text-white hover:bg-emerald-700",
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+            <path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494z" />
+          </svg>
+        ),
+      },
+      {
+        label: "Gemini",
+        boldBg: "bg-sky-300 text-ink",
+        cleanBg: "bg-sky-600 text-white hover:bg-sky-700",
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+            <path d="M12 1C12 7.075 16.925 12 23 12c-6.075 0-11 4.925-11 11 0-6.075-4.925-11-11-11 6.075 0 11-4.925 11-11z" />
+          </svg>
+        ),
+      },
+      {
+        label: "Claude",
+        boldBg: "bg-amber-300 text-ink",
+        cleanBg: "bg-amber-600 text-white hover:bg-amber-700",
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+            <path d="M12 2l2.2 6.8L21 6.5l-4.2 5.5L21 17.5l-6.8-2.3L12 22l-2.2-6.8L3 17.5l4.2-5.5L3 6.5l6.8 2.3L12 2z" />
+          </svg>
+        ),
+      },
+      { label: "Sparkles", icon: <Sparkles className={sz} /> },
+      { label: "Bot", icon: <Bot className={sz} /> },
+      { label: "Brain", icon: <Brain className={sz} /> },
+      { label: "Cpu", icon: <Cpu className={sz} /> },
+      { label: "Wand2", icon: <Wand2 className={sz} /> },
+      { label: "MessageSquareCode", icon: <MessageSquareCode className={sz} /> },
+      { label: "Orbit", icon: <Orbit className={sz} /> },
+      { label: "Zap", icon: <Zap className={sz} /> },
+    ],
+  },
+  {
+    title: "TECH & DEV",
+    items: [
+      {
+        label: "React",
+        boldBg: "bg-cyan-300 text-ink",
+        cleanBg: "bg-cyan-600 text-white hover:bg-cyan-700",
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="1.6">
+            <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)" />
+          </svg>
+        ),
+      },
+      {
+        label: "Next.js",
+        boldBg: "bg-lime text-ink",
+        cleanBg: "bg-slate-900 text-white hover:bg-slate-800",
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm3.8 14.9L9.6 8.8v6.7H8.2V7.2h1.5l6.5 8.5V7.2h1.4v9.7h-1.8z" />
+          </svg>
+        ),
+      },
+      {
+        label: "TypeScript",
+        boldBg: "bg-blue-300 text-ink",
+        cleanBg: "bg-blue-600 text-white hover:bg-blue-700",
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+            <text x="12" y="16.5" textAnchor="middle" fontSize="12" fontWeight="900" fontFamily="monospace">TS</text>
+          </svg>
+        ),
+      },
+      {
+        label: "Tailwind CSS",
+        boldBg: "bg-sky-300 text-ink",
+        cleanBg: "bg-sky-500 text-white hover:bg-sky-600",
+        icon: (
+          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+            <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" />
+          </svg>
+        ),
+      },
+      { label: "Code2", icon: <Code2 className={sz} /> },
+      { label: "Terminal", icon: <Terminal className={sz} /> },
+      { label: "TerminalSquare", icon: <TerminalSquare className={sz} /> },
+      { label: "Braces", icon: <Braces className={sz} /> },
+      { label: "GitBranch", icon: <GitBranch className={sz} /> },
+      { label: "Database", icon: <Database className={sz} /> },
+      { label: "Server", icon: <Server className={sz} /> },
+      { label: "Cloud", icon: <Cloud className={sz} /> },
+      { label: "Blocks", icon: <Blocks className={sz} /> },
+      { label: "Layers", icon: <Layers className={sz} /> },
+      { label: "Bug", icon: <Bug className={sz} /> },
+      { label: "Rocket", icon: <Rocket className={sz} /> },
     ],
   },
 ];
