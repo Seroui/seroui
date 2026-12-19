@@ -79,7 +79,7 @@ export function buildLlmsTxt(origin: string) {
   const lines: string[] = [
     "# Sero UI",
     "",
-    "> Sri Lanka-first React and Next.js component library by Vertexcore AI, with Lanka Brutal and Clean themes, Sinhala and Tamil support, and an installable agent kit.",
+    "> Sri Lanka-first React and Next.js component library by Vertexcore AI, with Bold, Clean, and Doodle themes (light & dark), Sinhala, English, and Tamil support, and an installable agent kit.",
     "",
     "Sero UI helps coding agents read project-specific instructions, use the configured theme and language, reuse real components, and verify changes with the project's own checks. This file is a documentation index for language models; it does not replace the agent skill installed in a project.",
     "",
@@ -98,8 +98,13 @@ export function buildLlmsTxt(origin: string) {
       renderNavItems(group.items, base, lines);
     }
 
-    if (group.title === "Theming & Motion" && containsLinks(group.items)) {
-      lines.push("", "## Theming & Motion", "");
+    if (group.title === "Customization" && containsLinks(group.items)) {
+      lines.push("", "## Customization", "");
+      renderNavItems(group.items, base, lines);
+    }
+
+    if (group.title === "Sri Lankan Localization" && containsLinks(group.items)) {
+      lines.push("", "## Sri Lankan Localization", "");
       renderNavItems(group.items, base, lines);
     }
   }

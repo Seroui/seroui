@@ -12,6 +12,15 @@ Keep these layers separate:
 
 A theme change should update tokens at the right layer. Do not patch every component separately to compensate for a missing token.
 
+## Built-in themes (`data-theme`)
+
+Sero UI ships 6 built-in themes applied via `data-theme` on `<html>` or any scoped container:
+
+- **Light:** `bold` (Lanka Brutal), `clean` (soft SaaS), `doodle` (hand-drawn sketchbook)
+- **Dark:** `bold-dark`, `clean-dark`, `doodle-dark` (chalkboard sketchbook)
+
+Override tokens using `--sero-*` CSS custom properties (`--sero-bg-canvas`, `--sero-bg-surface`, `--sero-fg-primary`, `--sero-accent`, `--sero-border-color`, `--sero-radius-control`, `--sero-shadow-control`, etc.) rather than hard-coding hex values in components.
+
 ## Presets
 
 The preset in `sero.config.json` (`brutal`, `outline`, or `tinted`) sets the default visual language. Preserve its defining traits while working inside it:
