@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="./public/images/image.jpeg" alt="Sero UI — Animated React & Tailwind CSS Component Library" width="100%" />
+</p>
 
-## Getting Started
+<h1 align="center">Sero UI</h1>
 
-First, run the development server:
+<p align="center">
+  <strong>An open-source, MIT-licensed React &amp; Tailwind CSS library with 100+ animated components by Vertexcore AI.</strong><br />
+  Built with 6 expressive themes, spring-physics motion, AI-native skill specs, and first-class Sri Lankan localization.
+</p>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<p align="center">
+  <img src="https://img.shields.io/badge/Components-100+-fb7185?style=flat-square&labelColor=14110f" alt="100+ Components" />
+  <img src="https://img.shields.io/badge/License-MIT-ffb703?style=flat-square&labelColor=14110f" alt="MIT License" />
+  <img src="https://img.shields.io/badge/React-19-38bdf8?style=flat-square&labelColor=14110f" alt="React 19" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-34d399?style=flat-square&labelColor=14110f" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Motion-Spring_Physics-a78bfa?style=flat-square&labelColor=14110f" alt="Motion" />
+</p>
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Why Sero UI?
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Sero UI** (`@sero-ui/react`) is crafted for modern web apps that want unmistakable visual identity without sacrificing accessibility, performance, or developer ergonomics.
 
-## Learn More
+### 6 Expressive Themes — One API
+Switch the entire app or scope individual sections using a single `data-theme` attribute:
+- **Bold & Bold Dark** *(Lanka Brutal)* — Thick ink borders, hard offset shadows, and high-contrast solid colors.
+- **Clean & Clean Dark** *(Ceylon Editorial)* — Crisp hairline borders, warm stone surfaces, and soft layered elevation.
+- **Doodle & Doodle Dark** *(Hand-Drawn Sketchbook)* — Organic sketchy borders, dot-grid canvas, and playful ink strokes.
 
-To learn more about Next.js, take a look at the following resources:
+### First-Class Sri Lankan Localization
+- **Sinhala, English & Tamil Typography** — Grapheme-safe text animations powered by `Intl.Segmenter` so Sinhala & Tamil vowel signs and ZWJ conjuncts never split or clip.
+- **Phonetic Input** — Built-in **Singlish → සිංහල** and **Tanglish → தமிழ்** transliteration.
+- **Local Utilities** — Sri Lankan NIC validation (9-digit + V/X & 12-digit), `+94` phone formatting, `LKR (Rs.)` currency display, and a tri-lingual **Language Switcher (`සිං · த · EN`)**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### AI-Native by Design
+Every component is paired with a structured **AI Skill (`.md`)** specification and `llms.txt` context so coding agents—**OpenCode, Claude Code, Gemini CLI, Codex, and Cursor**—can generate accurate, theme-consistent UI on the first try.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Spring-Physics Motion & Accessibility
+- Powered by **`motion/react`** (`layoutId` sliding highlights, magnetic CTAs, 3D tilt cards, staggered cascades, and spring drawers).
+- Built to **WCAG 2.2** standards with semantic ARIA roles, keyboard navigation, `44px+` touch targets, and `prefers-reduced-motion` support.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Component Suites
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Suite | Highlights |
+| :--- | :--- |
+| **Actions** | Button, Icon Buttons, Button Groups, Link Button, Dropdown Menu, Toggle, Toggle Group, Copy Button, Floating Action Button |
+| **Navigation** | Navbar, Mega Menu, Mobile Menu, Drawer Navigation, Sidebar, Tabs, Route Tabs, Breadcrumb, Pagination, Stepper, Command Palette, Dock, Footer, Announcement Bar |
+| **Cards & Layout** | Card, Product Card, Pricing Card, Profile Card, Testimonial Card, Feature Card, Stat Card, Bento Grid, Hero, Accordion, Carousel, Timeline, Table, Page Layouts |
+| **Feedback** | Toast, Alert / Banner, Modal / Dialog, Drawer / Bottom Sheet, Popover, Tooltip, Progress Bar, Skeleton, Empty & Error States, Confetti |
+| **Animations** | Kinetic Mask Reveal, Sinhala-Safe Word Pop, Stagger Cascade Grid, Brutal Shadow Stamp, Magnetic Control, 3D Tilt & Drag, Rolling Counters |
+| **Customization** | Interactive Theme Studio, `--sero-*` CSS Variables, Dark Mode & Section Scoping |
+
+---
+
+## License
+
+**Sero UI** is created by **Vertexcore AI** and released under the **MIT License**.
