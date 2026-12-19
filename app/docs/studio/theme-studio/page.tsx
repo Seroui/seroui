@@ -5,7 +5,7 @@ import { Toc } from "../../../_components/docs/toc";
 export const metadata: Metadata = {
   title: "Theme Studio",
   description:
-    "Interactive Sero UI theme customizer for Bold, Clean, Dark, and Drawably modes with instant CSS token export.",
+    "Interactive Sero UI theme customizer for Bold, Clean, Dark, and Doodle modes with instant CSS token export.",
 };
 
 const tocItems = [{ id: "studio", label: "Customizer" }];
@@ -22,7 +22,7 @@ export default function ThemeStudioPage() {
             Theme Studio
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg">
-            Preview Bold, Clean, Dark, and Drawably themes live, pick a custom
+            Preview Bold, Clean, Dark, and Doodle themes live, pick a custom
             accent color, and copy the generated CSS variables straight into
             your project.
           </p>

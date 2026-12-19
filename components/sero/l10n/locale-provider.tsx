@@ -13,7 +13,8 @@ export type SeroTheme =
   | "clean"
   | "bold-dark"
   | "clean-dark"
-  | "drawably";
+  | "doodle"
+  | "doodle-dark";
 
 type LocaleContextValue = {
   locale: SeroLocale;

@@ -906,9 +906,9 @@ body *:active::after {
 
 
 /* ==========================================================================
-   Drawably Theme (Hand-Drawn Sketchbook Aesthetic)
+   Doodle Theme (Hand-Drawn Sketchbook Aesthetic)
    ========================================================================== */
-[data-theme="drawably"] {
+[data-theme="doodle"] {
   --sero-bg-canvas: #fdfbf7;
   --sero-bg-surface: #ffffff;
   --sero-bg-subtle: #f5efe3;
@@ -935,7 +935,7 @@ body *:active::after {
   font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive, sans-serif;
 }
 
-.sero-preview-root[data-theme="drawably"] {
+.sero-preview-root[data-theme="doodle"] {
   background-color: #fdfbf7 !important;
   background-image: radial-gradient(rgba(30, 30, 30, 0.14) 1px, transparent 1px);
   background-size: 16px 16px;
@@ -944,29 +944,92 @@ body *:active::after {
   font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive, sans-serif;
 }
 
-.sero-preview-root[data-theme="drawably"] button,
-.sero-preview-root[data-theme="drawably"] a,
-.sero-preview-root[data-theme="drawably"] input,
-.sero-preview-root[data-theme="drawably"] select,
-.sero-preview-root[data-theme="drawably"] header,
-.sero-preview-root[data-theme="drawably"] nav,
-.sero-preview-root[data-theme="drawably"] footer,
-.sero-preview-root[data-theme="drawably"] aside,
-.sero-preview-root[data-theme="drawably"] table {
+.sero-preview-root[data-theme="doodle"] button,
+.sero-preview-root[data-theme="doodle"] a,
+.sero-preview-root[data-theme="doodle"] input,
+.sero-preview-root[data-theme="doodle"] select,
+.sero-preview-root[data-theme="doodle"] header,
+.sero-preview-root[data-theme="doodle"] nav,
+.sero-preview-root[data-theme="doodle"] footer,
+.sero-preview-root[data-theme="doodle"] aside,
+.sero-preview-root[data-theme="doodle"] table {
   border-color: #1e1e1e !important;
   border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px !important;
 }
 
-.sero-preview-root[data-theme="drawably"] > div:first-child,
-.sero-preview-root[data-theme="drawably"] [aria-label="Preview theme"] button {
+.sero-preview-root[data-theme="doodle"] > div:first-child,
+.sero-preview-root[data-theme="doodle"] [aria-label="Preview theme"] button {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 
-.sero-preview-root[data-theme="drawably"] [class*="shadow-"] {
+.sero-preview-root[data-theme="doodle"] [class*="shadow-"] {
   box-shadow: 3px 3px 0 0 #1e1e1e !important;
 }
 
-.sero-preview-root[data-theme="drawably"] [class~="rounded-full"] {
+.sero-preview-root[data-theme="doodle"] [class~="rounded-full"] {
   border-radius: 58% 42% 52% 48% / 46% 54% 46% 54% !important;
+}
+
+
+/* ==========================================================================
+   Doodle Dark Theme (Chalkboard Sketchbook Aesthetic)
+   ========================================================================== */
+[data-theme="doodle-dark"] {
+  --sero-bg-canvas: #16161a;
+  --sero-bg-surface: #222228;
+  --sero-bg-subtle: #2b2b33;
+  --sero-fg-primary: #f8f5ee;
+  --sero-fg-muted: #b5b0a4;
+  --sero-accent: #ffd166;
+  --sero-accent-fg: #16161a;
+  --sero-success: #34d399;
+  --sero-success-fg: #16161a;
+  --sero-danger: #fb7185;
+  --sero-danger-fg: #16161a;
+  --sero-info: #38bdf8;
+  --sero-info-fg: #16161a;
+  --sero-border-color: #f8f5ee;
+  --sero-hairline-color: rgba(248, 245, 238, 0.22);
+  --sero-border-width: 2px;
+  --sero-radius-control: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --sero-radius-card: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --sero-shadow-control: 3px 3px 0 0 #000000;
+  --sero-shadow-card: 5px 5px 0 0 #000000;
+  --sero-shadow-accent: 3px 3px 0 0 #000000;
+  background-image: radial-gradient(rgba(248, 245, 238, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive, sans-serif;
+}
+
+.sero-preview-root[data-theme="doodle-dark"] {
+  background-color: #16161a !important;
+  background-image: radial-gradient(rgba(248, 245, 238, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: #f8f5ee;
+  border-radius: 0 !important;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive, sans-serif;
+}
+
+.sero-preview-root[data-theme="doodle-dark"] button,
+.sero-preview-root[data-theme="doodle-dark"] a,
+.sero-preview-root[data-theme="doodle-dark"] input,
+.sero-preview-root[data-theme="doodle-dark"] select,
+.sero-preview-root[data-theme="doodle-dark"] header,
+.sero-preview-root[data-theme="doodle-dark"] nav,
+.sero-preview-root[data-theme="doodle-dark"] footer,
+.sero-preview-root[data-theme="doodle-dark"] aside,
+.sero-preview-root[data-theme="doodle-dark"] table {
+  border-color: #f8f5ee !important;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px !important;
+}
+
+.sero-preview-root[data-theme="doodle-dark"] > div:first-child,
+.sero-preview-root[data-theme="doodle-dark"] [aria-label="Preview theme"] button {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.sero-preview-root[data-theme="doodle-dark"] [class*="shadow-"] {
+  box-shadow: 3px 3px 0 0 #000000 !important;
 }

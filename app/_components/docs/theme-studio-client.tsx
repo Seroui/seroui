@@ -83,7 +83,7 @@ export function ThemeStudioClient() {
                   type="button"
                   onClick={() => {
                     setTheme(opt.key);
-                    if (opt.key === "drawably") setRadiusMode("sketch");
+                    if (opt.key === "doodle" || opt.key === "doodle-dark") setRadiusMode("sketch");
                     else if (opt.key === "clean" || opt.key === "clean-dark") setRadiusMode("8px");
                     else setRadiusMode("0px");
                   }}

@@ -13,13 +13,13 @@ const tocItems = [
 ];
 
 const tokens = [
-  { name: "--sero-bg-canvas", bold: "#fff8e7", dark: "#141311", drawably: "#fdfbf7", role: "Page background" },
-  { name: "--sero-bg-surface", bold: "#ffffff", dark: "#1f1e1b", drawably: "#ffffff", role: "Card / panel surface" },
-  { name: "--sero-fg-primary", bold: "#14110f", dark: "#fff8e7", drawably: "#1e1e1e", role: "Primary ink / text" },
-  { name: "--sero-accent", bold: "#ffb703", dark: "#f0ad00", drawably: "#ffd166", role: "Brand accent fill" },
-  { name: "--sero-border-width", bold: "2px", dark: "2px", drawably: "2px", role: "Control & card border" },
-  { name: "--sero-radius-control", bold: "3px", dark: "3px", drawably: "organic hand-drawn", role: "Button / input radius" },
-  { name: "--sero-shadow-card", bold: "6px 6px 0 #14110f", dark: "6px 6px 0 #000", drawably: "5px 5px 0 #1e1e1e", role: "Card offset shadow" },
+  { name: "--sero-bg-canvas", bold: "#fff8e7", dark: "#141311", doodle: "#fdfbf7", role: "Page background" },
+  { name: "--sero-bg-surface", bold: "#ffffff", dark: "#1f1e1b", doodle: "#ffffff", role: "Card / panel surface" },
+  { name: "--sero-fg-primary", bold: "#14110f", dark: "#fff8e7", doodle: "#1e1e1e", role: "Primary ink / text" },
+  { name: "--sero-accent", bold: "#ffb703", dark: "#f0ad00", doodle: "#ffd166", role: "Brand accent fill" },
+  { name: "--sero-border-width", bold: "2px", dark: "2px", doodle: "2px", role: "Control & card border" },
+  { name: "--sero-radius-control", bold: "3px", dark: "3px", doodle: "organic hand-drawn", role: "Button / input radius" },
+  { name: "--sero-shadow-card", bold: "6px 6px 0 #14110f", dark: "6px 6px 0 #000", doodle: "5px 5px 0 #1e1e1e", role: "Card offset shadow" },
 ];
 
 const overrideCode = `/* app/globals.css */
@@ -57,7 +57,7 @@ export default function CssVariablesPage() {
                   <th className="px-4 py-3 font-bold">Variable</th>
                   <th className="px-4 py-3 font-bold">Bold</th>
                   <th className="px-4 py-3 font-bold">Bold Dark</th>
-                  <th className="px-4 py-3 font-bold">Drawably</th>
+                  <th className="px-4 py-3 font-bold">Doodle</th>
                   <th className="px-4 py-3 font-bold">Role</th>
                 </tr>
               </thead>
@@ -67,7 +67,7 @@ export default function CssVariablesPage() {
                     <td className="px-4 py-3 font-bold text-ink">{t.name}</td>
                     <td className="px-4 py-3 text-ink/80">{t.bold}</td>
                     <td className="px-4 py-3 text-ink/80">{t.dark}</td>
-                    <td className="px-4 py-3 text-ink/80">{t.drawably}</td>
+                    <td className="px-4 py-3 text-ink/80">{t.doodle}</td>
                     <td className="px-4 py-3 font-sans text-ink/70">{t.role}</td>
                   </tr>
                 ))}

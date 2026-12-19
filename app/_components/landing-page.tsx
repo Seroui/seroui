@@ -30,9 +30,10 @@ const HERO_CARD_CODE = `<Card className="overflow-hidden">
 const THEME_OPTIONS: { key: SeroTheme; label: string }[] = [
   { key: "bold", label: "Bold" },
   { key: "clean", label: "Clean" },
+  { key: "doodle", label: "Doodle" },
   { key: "bold-dark", label: "Bold Dark" },
   { key: "clean-dark", label: "Clean Dark" },
-  { key: "drawably", label: "Drawably" },
+  { key: "doodle-dark", label: "Doodle Dark" },
 ];
 
 const CATEGORIES = [
