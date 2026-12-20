@@ -16,8 +16,8 @@ A theme change should update tokens at the right layer. Do not patch every compo
 
 Sero UI ships 6 built-in themes applied via `data-theme` on `<html>` or any scoped container:
 
-- **Light:** `bold` (Lanka Brutal), `clean` (soft SaaS), `doodle` (hand-drawn sketchbook)
-- **Dark:** `bold-dark`, `clean-dark`, `doodle-dark` (chalkboard sketchbook)
+- **Light:** `bold` (Lanka Brutal), `clean` (Ceylon Editorial), `doodle` (Field Notebook — cotton drafting grid, fountain ink `#1d2330`, `Nunito` + `Architects Daughter`, `drawably` SVG strokes, cross-hatched pen shadows)
+- **Dark:** `bold-dark`, `clean-dark`, `doodle-dark` (Blueprint Slate — drafting indigo `#111726`, chalk ink `#f1ece1`, `drawably` SVG strokes, cross-hatched chalk shadows)
 
 Override tokens using `--sero-*` CSS custom properties (`--sero-bg-canvas`, `--sero-bg-surface`, `--sero-fg-primary`, `--sero-accent`, `--sero-border-color`, `--sero-radius-control`, `--sero-shadow-control`, etc.) rather than hard-coding hex values in components.
 

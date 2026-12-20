@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { Check, Copy } from "lucide-react";
 import {
@@ -8,6 +8,7 @@ import {
   SeroThemeProvider,
   type SeroTheme,
 } from "@/components/sero/l10n";
+import { useDoodleContainer } from "@/components/sero/sketch/use-drawably";
 import type { SeroLocale } from "@/lib/sero/l10n";
 import { Toc } from "./toc";
 import {
@@ -34,6 +35,32 @@ const LOCALE_OPTIONS: { key: SeroLocale; label: string }[] = [
   { key: "si", label: "සිං" },
   { key: "ta", label: "த" },
 ];
+
+function L10nDoodleCanvas({
+  theme,
+  children,
+}: {
+  theme: SeroTheme;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isDoodle = theme === "doodle" || theme === "doodle-dark";
+  useDoodleContainer(ref, isDoodle, theme, { auto: true });
+
+  return (
+    <div
+      ref={ref}
+      data-theme={theme}
+      style={{
+        backgroundColor: "var(--sero-bg-canvas)",
+        color: "var(--sero-fg-primary)",
+      }}
+      className="p-6 transition-colors duration-200"
+    >
+      {children}
+    </div>
+  );
+}
 
 export function L10nDocShell({
   title,
@@ -154,16 +181,9 @@ export function L10nDocShell({
             <SeroThemeProvider theme={theme}>
               <SeroLocaleProvider locale={locale} onLocaleChange={setLocale}>
                 <MotionConfig reducedMotion={motion ? "user" : "always"}>
-                  <div
-                    data-theme={theme}
-                    style={{
-                      backgroundColor: "var(--sero-bg-canvas)",
-                      color: "var(--sero-fg-primary)",
-                    }}
-                    className="p-6 transition-colors duration-200"
-                  >
+                  <L10nDoodleCanvas theme={theme}>
                     {renderPreview({ theme, locale, motion, setLocale })}
-                  </div>
+                  </L10nDoodleCanvas>
                 </MotionConfig>
               </SeroLocaleProvider>
             </SeroThemeProvider>

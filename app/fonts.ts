@@ -1,6 +1,7 @@
 import {
   Abhaya_Libre,
   Anek_Tamil,
+  Architects_Daughter,
   Arima,
   Baloo_Thambi_2,
   Catamaran,
@@ -14,6 +15,7 @@ import {
   Noto_Sans_Tamil,
   Noto_Serif_Sinhala,
   Noto_Serif_Tamil,
+  Nunito,
   Stick_No_Bills,
   Yaldevi,
 } from "next/font/google";
@@ -28,6 +30,23 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+/* Doodle (LearnDock-aligned) humanist sans + draftsman hand display fonts */
+const nunito = Nunito({
+  variable: "--font-nunito",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  preload: false,
+  display: "swap",
+});
+
+const architectsDaughter = Architects_Daughter({
+  variable: "--font-hand-face",
+  subsets: ["latin"],
+  weight: "400",
+  preload: false,
+  display: "swap",
 });
 
 const notoSinhala = Noto_Sans_Sinhala({
@@ -171,6 +190,8 @@ const kavivanar = Kavivanar({
 export const allFontVariables = [
   geistSans.variable,
   geistMono.variable,
+  nunito.variable,
+  architectsDaughter.variable,
   notoSinhala.variable,
   notoSerifSinhala.variable,
   gemunuLibre.variable,

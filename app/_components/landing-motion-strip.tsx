@@ -100,6 +100,7 @@ export function LandingMotionStrip({ locale }: { locale: SeroLocale }) {
       <div className="[perspective:900px]">
         <m.div
           ref={tiltRef}
+          data-doodle="card"
           onMouseMove={handleTiltMove}
           onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
           animate={reduced ? { rotateX: 0, rotateY: 0 } : { rotateX: tilt.rx, rotateY: tilt.ry }}
@@ -177,6 +178,7 @@ export function LandingMotionStrip({ locale }: { locale: SeroLocale }) {
 
       {/* 2. Grapheme-Safe Indic Highlight Sweep */}
       <div
+        data-doodle="card"
         style={cardStyle}
         className="flex flex-col justify-between gap-4 border p-5"
       >
@@ -246,6 +248,7 @@ export function LandingMotionStrip({ locale }: { locale: SeroLocale }) {
 
       {/* 3. Ceylon Pigment Swatch Studio */}
       <div
+        data-doodle="card"
         style={cardStyle}
         className="flex flex-col justify-between gap-4 border p-5"
       >

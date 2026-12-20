@@ -49,6 +49,7 @@ export function LandingCliStrip() {
 
   return (
     <div
+      data-doodle="card"
       style={{
         borderWidth: "var(--sero-border-width)",
         borderColor: "var(--sero-border-color)",
@@ -56,7 +57,7 @@ export function LandingCliStrip() {
         backgroundColor: "var(--sero-bg-surface)",
         boxShadow: "var(--sero-shadow-card)",
       }}
-      className="overflow-hidden border"
+      className="border"
     >
       <div
         style={{

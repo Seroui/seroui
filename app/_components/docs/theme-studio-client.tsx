@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { MotionConfig, motion as fm } from "motion/react";
 import { Check, Copy, RotateCcw, Sparkles, TrendingUp } from "lucide-react";
 import type { SeroTheme } from "@/components/sero/l10n";
+import { useDoodleContainer } from "@/components/sero/sketch/use-drawably";
 import { PREVIEW_THEME_META, PREVIEW_THEME_OPTIONS } from "./preview-theme";
 
 const PALETTES = [
@@ -24,9 +25,12 @@ export function ThemeStudioClient() {
   const [exportTab, setExportTab] = useState<"css" | "md">("css");
   const [copied, setCopied] = useState(false);
   const [liked, setLiked] = useState(false);
+  const playgroundRef = useRef<HTMLDivElement>(null);
 
   const meta = PREVIEW_THEME_META[theme];
   const isDark = meta.appearance === "Dark";
+  const isDoodle = theme === "doodle" || theme === "doodle-dark";
+  useDoodleContainer(playgroundRef, isDoodle, `${theme}-${borderW}-${radiusMode}`);
 
   const resolvedRadius =
     radiusMode === "sketch"
@@ -71,7 +75,7 @@ export function ThemeStudioClient() {
   };
 
   return (
-    <MotionConfig reducedMotion="never">
+    <MotionConfig reducedMotion="user">
       <div className="space-y-8">
         {/* Control Panel */}
         <div className="space-y-5 border-2 border-ink bg-paper p-5 shadow-[5px_5px_0_0_#0a0a0a]">
@@ -200,6 +204,7 @@ export function ThemeStudioClient() {
 
         {/* Live Multi-Component Playground */}
         <div
+          ref={playgroundRef}
           data-theme={theme}
           style={{
             backgroundColor: meta.canvas,
@@ -210,6 +215,7 @@ export function ThemeStudioClient() {
           <div className="grid gap-5 md:grid-cols-2">
             {/* Interactive Action Card */}
             <fm.div
+              data-doodle="card"
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 380, damping: 22 }}
               style={{
@@ -275,6 +281,7 @@ export function ThemeStudioClient() {
 
             {/* KPI + Input Card */}
             <fm.div
+              data-doodle="card"
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 380, damping: 22 }}
               style={{

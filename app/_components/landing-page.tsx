@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { GithubStarButton } from "./github-star-button";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion as m } from "motion/react";
 import { ArrowRight, Bookmark, Check, Code2, Copy, Eye, MapPin } from "lucide-react";
 import {
@@ -13,6 +13,7 @@ import {
   SeroThemeProvider,
   type SeroTheme,
 } from "@/components/sero/l10n";
+import { useDoodleContainer } from "@/components/sero/sketch/use-drawably";
 import type { SeroLocale } from "@/lib/sero/l10n";
 import { LandingCliStrip } from "./landing-cli-strip";
 import { LandingMotionStrip } from "./landing-motion-strip";
@@ -82,8 +83,11 @@ export function LandingPage() {
   const [heroTab, setHeroTab] = useState<"preview" | "code">("preview");
   const [heroSaved, setHeroSaved] = useState(false);
   const [heroBooked, setHeroBooked] = useState(false);
+  const pageRef = useRef<HTMLDivElement>(null);
 
   const isBold = theme === "bold" || theme === "bold-dark";
+  const isDoodle = theme === "doodle" || theme === "doodle-dark";
+  useDoodleContainer(pageRef, isDoodle, theme);
 
   const handleCopyInit = async () => {
     await navigator.clipboard.writeText("npx sero-ui init");
@@ -104,6 +108,7 @@ export function LandingPage() {
       <SeroThemeProvider theme={theme}>
         <SeroLocaleProvider locale={locale} onLocaleChange={setLocale}>
           <div
+            ref={pageRef}
             data-theme={theme}
             style={{
               backgroundColor: "var(--sero-bg-canvas)",
@@ -255,6 +260,7 @@ export function LandingPage() {
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     <Link
                       href="/docs/introduction"
+                      data-doodle="button"
                       style={{
                         borderWidth: "var(--sero-border-width)",
                         borderColor: "var(--sero-border-color)",
@@ -271,6 +277,7 @@ export function LandingPage() {
 
                     <Link
                       href="/docs/components/actions/buttons"
+                      data-doodle="button"
                       style={{
                         borderWidth: "var(--sero-border-width)",
                         borderColor: "var(--sero-border-color)",
@@ -333,8 +340,9 @@ export function LandingPage() {
                 {/* Live Interactive Photo + Code Hero Card */}
                 <div className="lg:col-span-5">
                   <div
+                    data-doodle="card"
                     style={cardStyle}
-                    className="overflow-hidden border"
+                    className="border"
                   >
                     <div
                       style={{
@@ -572,8 +580,9 @@ export function LandingPage() {
                     <Link
                       key={cat.name}
                       href={cat.href}
+                      data-doodle="card"
                       style={cardStyle}
-                      className="group flex flex-col justify-between gap-3 border p-5 transition hover:-translate-y-0.5"
+                      className="hover-lift group flex flex-col justify-between gap-3 border p-5 transition"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-base font-bold tracking-tight">

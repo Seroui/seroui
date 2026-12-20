@@ -267,6 +267,7 @@ export function LandingShowcase({ locale }: { locale: SeroLocale }) {
       <div className="grid gap-5 lg:grid-cols-12">
         {/* 1. Revenue Dashboard (5 cols) */}
         <div
+          data-doodle="card"
           style={cardStyle}
           className="flex flex-col gap-4 border p-5 lg:col-span-5"
         >
@@ -411,6 +412,7 @@ export function LandingShowcase({ locale }: { locale: SeroLocale }) {
 
         {/* 2. Product Carousel (4 cols) */}
         <div
+          data-doodle="card"
           style={cardStyle}
           className="flex flex-col justify-between gap-4 border p-5 lg:col-span-4"
         >
@@ -528,6 +530,7 @@ export function LandingShowcase({ locale }: { locale: SeroLocale }) {
 
         {/* 3. Shopping Cart (3 cols) */}
         <div
+          data-doodle="card"
           style={cardStyle}
           className="flex flex-col justify-between gap-3 border p-5 lg:col-span-3"
         >
@@ -648,6 +651,7 @@ export function LandingShowcase({ locale }: { locale: SeroLocale }) {
 
         {/* 4. Customer Details Form (5 cols) */}
         <div
+          data-doodle="card"
           style={cardStyle}
           className="flex flex-col gap-4 border p-5 lg:col-span-5"
         >
@@ -674,6 +678,7 @@ export function LandingShowcase({ locale }: { locale: SeroLocale }) {
 
         {/* 5. Tabs, FAQ & Notifications (4 cols) */}
         <div
+          data-doodle="card"
           style={cardStyle}
           className="flex flex-col gap-4 border p-5 lg:col-span-4"
         >
@@ -811,6 +816,7 @@ export function LandingShowcase({ locale }: { locale: SeroLocale }) {
 
         {/* 6. Sinhala & Tamil Fonts (3 cols) */}
         <div
+          data-doodle="card"
           style={cardStyle}
           className="flex flex-col justify-between gap-3 border p-5 lg:col-span-3"
         >

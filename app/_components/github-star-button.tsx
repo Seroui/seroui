@@ -26,21 +26,39 @@ export function GithubStarButton({
       rel="noopener noreferrer"
       aria-label="Star Sero UI on GitHub"
       title="Star Sero UI on GitHub"
-      className={`group relative inline-flex h-11 shrink-0 items-stretch border-2 border-ink bg-white text-ink shadow-[3px_3px_0_0_#0a0a0a] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#0a0a0a] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none ${className}`}
+      style={{
+        backgroundColor: "var(--sero-bg-surface, #ffffff)",
+        color: "var(--sero-fg-primary, #14110f)",
+        borderColor: "var(--sero-border-color, #14110f)",
+        borderWidth: "var(--sero-border-width, 2px)",
+        borderRadius: "var(--sero-radius-control, 0px)",
+        boxShadow: "var(--sero-shadow-control, 3px 3px 0 0 #0a0a0a)",
+      }}
+      className={`group relative inline-flex h-9 shrink-0 items-stretch border transition hover:brightness-95 ${className}`}
     >
-      <span className="flex w-11 items-center justify-center">
-        <GithubMark className="h-5 w-5" />
+      <span className="flex w-9 items-center justify-center">
+        <GithubMark className="h-4 w-4" />
       </span>
-      <span aria-hidden className="w-0 border-l-2 border-ink" />
-      <span className="flex w-11 items-center justify-center">
+      <span
+        aria-hidden
+        style={{ borderColor: "var(--sero-hairline-color, #14110f)" }}
+        className="w-0 border-l"
+      />
+      <span className="flex w-9 items-center justify-center">
         <Star
-          className="h-5 w-5 transition-transform duration-200 group-hover:rotate-[18deg] group-hover:scale-110"
+          className="h-4 w-4 transition-transform duration-200 group-hover:rotate-[18deg] group-hover:scale-110"
           aria-hidden
         />
       </span>
       <span
         role="tooltip"
-        className="pointer-events-none absolute right-0 top-full z-50 mt-2 translate-y-1 whitespace-nowrap border-2 border-ink bg-ink px-2 py-1 font-mono text-[9px] font-black uppercase tracking-wider text-paper opacity-0 transition duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+        style={{
+          backgroundColor: "var(--sero-fg-primary, #14110f)",
+          color: "var(--sero-bg-surface, #fff8e7)",
+          borderColor: "var(--sero-border-color, #14110f)",
+          borderRadius: "var(--sero-radius-control, 0px)",
+        }}
+        className="pointer-events-none absolute right-0 top-full z-50 mt-2 translate-y-1 whitespace-nowrap border px-2 py-1 font-mono text-[9px] font-black uppercase tracking-wider opacity-0 transition duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
       >
         Star on GitHub
       </span>

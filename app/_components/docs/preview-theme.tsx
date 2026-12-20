@@ -3,10 +3,12 @@
 import {
   createContext,
   useContext,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import type { SeroTheme } from "@/components/sero/l10n";
+import { useDoodleContainer } from "@/components/sero/sketch/use-drawably";
 
 export const PREVIEW_THEME_OPTIONS: { key: SeroTheme; label: string }[] = [
   { key: "bold", label: "Bold" },
@@ -81,27 +83,27 @@ export const PREVIEW_THEME_META: Record<SeroTheme, PreviewThemeMeta> = {
   },
   doodle: {
     label: "Doodle",
-    name: "Hand-Drawn Sketchbook",
+    name: "Field Notebook (Drawably)",
     appearance: "Light",
-    canvas: "#fdfbf7",
-    surface: "#ffffff",
-    ink: "#1e1e1e",
-    accent: "#ffd166",
-    border: "2px solid #1e1e1e (hand-drawn organic radius)",
-    radius: "255px 15px 225px 15px / 15px 225px 15px 255px",
-    shadow: "sketchy ink offset 3px 3px 0 0 #1e1e1e",
+    canvas: "#f7f3e8",
+    surface: "#fffdf8",
+    ink: "#1d2330",
+    accent: "#ffe066",
+    border: "drawably fountain-ink SVG stroke + dashed graphite dividers",
+    radius: "6px controls / 8px cards (SVG sketched)",
+    shadow: "4px diagonal cross-hatched pen shadow",
   },
   "doodle-dark": {
     label: "Doodle Dark",
-    name: "Chalkboard Sketchbook",
+    name: "Blueprint Slate (Drawably)",
     appearance: "Dark",
-    canvas: "#16161a",
-    surface: "#222228",
-    ink: "#f8f5ee",
+    canvas: "#111726",
+    surface: "#182135",
+    ink: "#f1ece1",
     accent: "#ffd166",
-    border: "2px solid #f8f5ee (hand-drawn organic radius)",
-    radius: "255px 15px 225px 15px / 15px 225px 15px 255px",
-    shadow: "chalk offset 3px 3px 0 0 #000000",
+    border: "drawably chalk-ink SVG stroke + dashed slate dividers",
+    radius: "6px controls / 8px cards (SVG sketched)",
+    shadow: "4px diagonal cross-hatched chalk shadow",
   },
 };
 
@@ -222,8 +224,13 @@ export function PreviewThemeCanvas({
   children: ReactNode;
   className?: string;
 }) {
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const isDoodle = theme === "doodle" || theme === "doodle-dark";
+  useDoodleContainer(canvasRef, isDoodle, theme, { auto: true });
+
   return (
     <div
+      ref={canvasRef}
       data-theme={theme}
       data-sero-preview
       className={`sero-preview-root bg-[var(--sero-bg-canvas)] text-[var(--sero-fg-primary)] transition-colors duration-200 ${className}`}

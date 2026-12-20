@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { allFontVariables } from "./fonts";
+import "drawably/style.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

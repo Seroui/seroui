@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { MotionConfig, motion as fm } from "motion/react";
 import { Check, Copy } from "lucide-react";
 import type { SeroTheme } from "@/components/sero/l10n";
+import { useDoodleContainer } from "@/components/sero/sketch/use-drawably";
 import { PREVIEW_THEME_META, PREVIEW_THEME_OPTIONS } from "./preview-theme";
 
 const noFlashScript = `// app/layout.tsx — place inside <head>
@@ -64,12 +65,16 @@ function CopyBlock({ title, code }: { title: string; code: string }) {
 export function DarkModeSandbox() {
   const [outerTheme, setOuterTheme] = useState<SeroTheme>("bold");
   const [innerTheme, setInnerTheme] = useState<SeroTheme>("doodle-dark");
+  const innerCardRef = useRef<HTMLDivElement>(null);
 
   const outerMeta = PREVIEW_THEME_META[outerTheme];
   const innerMeta = PREVIEW_THEME_META[innerTheme];
+  const innerIsDoodle =
+    innerTheme === "doodle" || innerTheme === "doodle-dark";
+  useDoodleContainer(innerCardRef, innerIsDoodle, innerTheme, { auto: true });
 
   return (
-    <MotionConfig reducedMotion="never">
+    <MotionConfig reducedMotion="user">
       <div className="space-y-12">
         {/* 1. Interactive Nested-Scope Sandbox */}
         <section id="sandbox" className="scroll-mt-24 space-y-4">
@@ -137,7 +142,9 @@ export function DarkModeSandbox() {
             </p>
 
             <fm.div
+              ref={innerCardRef}
               key={innerTheme}
+              data-doodle="card"
               initial={{ opacity: 0.85, y: 8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ type: "spring", stiffness: 380, damping: 24 }}
