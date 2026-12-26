@@ -1,0 +1,180 @@
+/* Sero UI — 6 Expressive Themes & Sri Lankan Typography Guards
+ * Usage: import 'sero-ui/styles.css';
+ * Switch themes via data-theme="bold" | "bold-dark" | "clean" | "clean-dark" | "doodle" | "doodle-dark"
+ */
+
+/* Bold (Lanka Brutal / Ceylon Print) */
+:root,
+[data-theme="bold"] {
+  --sero-bg-canvas: #fff8e7;
+  --sero-bg-surface: #ffffff;
+  --sero-bg-subtle: #f3ead6;
+  --sero-fg-primary: #14110f;
+  --sero-fg-muted: #5b5445;
+  --sero-accent: #ffb703;
+  --sero-accent-fg: #14110f;
+  --sero-success: #1f6f54;
+  --sero-success-fg: #fff8e7;
+  --sero-danger: #c23f27;
+  --sero-danger-fg: #fff8e7;
+  --sero-info: #1b6b84;
+  --sero-info-fg: #fff8e7;
+  --sero-border-color: #14110f;
+  --sero-hairline-color: rgba(20, 17, 15, 0.22);
+  --sero-border-width: 2px;
+  --sero-radius-control: 3px;
+  --sero-radius-card: 0px;
+  --sero-shadow-control: 4px 4px 0 0 #14110f;
+  --sero-shadow-card: 6px 6px 0 0 #14110f;
+  --sero-shadow-accent: 4px 4px 0 0 #14110f;
+}
+
+/* Clean (Ceylon Editorial) */
+[data-theme="clean"] {
+  --sero-bg-canvas: #f6f3ec;
+  --sero-bg-surface: #ffffff;
+  --sero-bg-subtle: #efebe2;
+  --sero-fg-primary: #1a1815;
+  --sero-fg-muted: #665f53;
+  --sero-accent: #1a1815;
+  --sero-accent-fg: #faf8f4;
+  --sero-success: #1f6f54;
+  --sero-success-fg: #faf8f4;
+  --sero-danger: #c23f27;
+  --sero-danger-fg: #faf8f4;
+  --sero-info: #1b6b84;
+  --sero-info-fg: #faf8f4;
+  --sero-border-color: rgba(26, 24, 21, 0.11);
+  --sero-hairline-color: rgba(26, 24, 21, 0.1);
+  --sero-border-width: 1px;
+  --sero-radius-control: 10px;
+  --sero-radius-card: 18px;
+  --sero-shadow-control: 0 1px 2px rgba(26, 24, 21, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --sero-shadow-card: 0 1px 2px rgba(26, 24, 21, 0.04),
+    0 10px 28px -8px rgba(26, 24, 21, 0.08),
+    0 2px 6px -2px rgba(26, 24, 21, 0.04);
+  --sero-shadow-accent: 0 1px 2px rgba(26, 24, 21, 0.24),
+    0 6px 14px -4px rgba(26, 24, 21, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Bold Dark */
+[data-theme="bold-dark"] {
+  --sero-bg-canvas: #141311;
+  --sero-bg-surface: #1f1e1b;
+  --sero-bg-subtle: #181714;
+  --sero-fg-primary: #fff8e7;
+  --sero-fg-muted: #c2b9a5;
+  --sero-accent: #f0ad00;
+  --sero-accent-fg: #14110f;
+  --sero-success: #2a8a69;
+  --sero-success-fg: #fff8e7;
+  --sero-danger: #d9573f;
+  --sero-danger-fg: #fff8e7;
+  --sero-info: #2682a0;
+  --sero-info-fg: #fff8e7;
+  --sero-border-color: #e8dec8;
+  --sero-hairline-color: rgba(232, 222, 200, 0.22);
+  --sero-border-width: 2px;
+  --sero-radius-control: 3px;
+  --sero-radius-card: 0px;
+  --sero-shadow-control: 4px 4px 0 0 #000000;
+  --sero-shadow-card: 6px 6px 0 0 #000000;
+  --sero-shadow-accent: 4px 4px 0 0 #c23f27;
+}
+
+/* Clean Dark (Ceylon Midnight) */
+[data-theme="clean-dark"] {
+  --sero-bg-canvas: #12110f;
+  --sero-bg-surface: #1b1916;
+  --sero-bg-subtle: #161411;
+  --sero-fg-primary: #f5f1e8;
+  --sero-fg-muted: #a39b8d;
+  --sero-accent: #f5f1e8;
+  --sero-accent-fg: #141311;
+  --sero-success: #2a8a69;
+  --sero-success-fg: #f5f1e8;
+  --sero-danger: #d9573f;
+  --sero-danger-fg: #f5f1e8;
+  --sero-info: #2682a0;
+  --sero-info-fg: #f5f1e8;
+  --sero-border-color: rgba(245, 241, 232, 0.11);
+  --sero-hairline-color: rgba(245, 241, 232, 0.1);
+  --sero-border-width: 1px;
+  --sero-radius-control: 10px;
+  --sero-radius-card: 18px;
+  --sero-shadow-control: 0 1px 2px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 248, 231, 0.05);
+  --sero-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 14px 32px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 248, 231, 0.06);
+  --sero-shadow-accent: 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 6px 16px -4px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Doodle (Field Notebook) */
+[data-theme="doodle"] {
+  --sero-bg-canvas: #f7f3e8;
+  --sero-bg-surface: #fffdf8;
+  --sero-bg-subtle: #efe9d8;
+  --sero-fg-primary: #1d2330;
+  --sero-fg-muted: #525b6e;
+  --sero-accent: #ffe066;
+  --sero-accent-fg: #1d2330;
+  --sero-success: #246a52;
+  --sero-success-fg: #fffdf8;
+  --sero-danger: #b83a2d;
+  --sero-danger-fg: #fffdf8;
+  --sero-info: #285d7c;
+  --sero-info-fg: #fffdf8;
+  --sero-border-color: #1d2330;
+  --sero-hairline-color: rgba(29, 35, 48, 0.24);
+  --sero-border-width: 1.5px;
+  --sero-radius-control: 6px;
+  --sero-radius-card: 8px;
+  --sero-shadow-control: none;
+  --sero-shadow-card: none;
+  --sero-shadow-accent: none;
+  --doodle-hatch: rgba(29, 35, 48, 0.28);
+  --drawably-stroke: #1d2330;
+  --drawably-fill: #ffe066;
+  --drawably-paper: #fffdf8;
+}
+
+/* Doodle Dark (Blueprint Slate) */
+[data-theme="doodle-dark"] {
+  --sero-bg-canvas: #111726;
+  --sero-bg-surface: #182135;
+  --sero-bg-subtle: #202c45;
+  --sero-fg-primary: #f1ece1;
+  --sero-fg-muted: #a6b4cc;
+  --sero-accent: #ffd166;
+  --sero-accent-fg: #111726;
+  --sero-success: #4fd1a5;
+  --sero-success-fg: #111726;
+  --sero-danger: #ff7b72;
+  --sero-danger-fg: #111726;
+  --sero-info: #7dd3fc;
+  --sero-info-fg: #111726;
+  --sero-border-color: #f1ece1;
+  --sero-hairline-color: rgba(241, 236, 225, 0.24);
+  --sero-border-width: 1.5px;
+  --sero-radius-control: 6px;
+  --sero-radius-card: 8px;
+  --sero-shadow-control: none;
+  --sero-shadow-card: none;
+  --sero-shadow-accent: none;
+  --doodle-hatch: rgba(241, 236, 225, 0.26);
+  --drawably-stroke: #f1ece1;
+  --drawably-fill: #ffd166;
+  --drawably-paper: #182135;
+}
+
+/* Sinhala & Tamil typography guards (prevent clipped vowel signs / conjuncts) */
+:where([lang="si"], [lang="ta"]) {
+  line-height: 1.7;
+  text-transform: none;
+  letter-spacing: normal;
+}

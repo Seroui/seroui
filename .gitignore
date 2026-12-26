@@ -2,6 +2,12 @@
 
 # dependencies
 /node_modules
+/packages/sero-ui/node_modules/
+/packages/sero-ui/dist/
+/packages/sero-ui/bin/
+/packages/sero-ui/lib/
+/packages/sero-ui/README.md
+/packages/sero-ui/LICENSE
 /.pnp
 .pnp.*
 .yarn/*

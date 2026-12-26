@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import * as p from '@clack/prompts';
 import figlet from 'figlet';
 import gradient from 'gradient-string';
