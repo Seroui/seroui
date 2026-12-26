@@ -1,6 +1,6 @@
 {
   "name": "sero-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Open-source React & Tailwind CSS UI library with 6 expressive themes, spring-physics motion, AI-native skill specs, and first-class Sri Lankan localization.",
   "license": "MIT",
   "type": "module",
