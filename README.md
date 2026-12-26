@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/images/image.jpeg" alt="Sero UI — Animated React & Tailwind CSS Component Library" width="100%" />
+  <img src="https://raw.githubusercontent.com/Seroui/seroui/master/public/images/image.jpeg" alt="Sero UI — Animated React & Tailwind CSS Component Library" width="100%" />
 </p>
 
 <h1 align="center">Sero UI</h1>
