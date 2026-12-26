@@ -3,7 +3,7 @@ const STEPS = [
     number: "01",
     title: "Install the package",
     body: "Everything it needs is installed with it.",
-    command: "npm i @sero-ui/react",
+    command: "npm i sero-ui",
   },
   {
     number: "02",

@@ -12,7 +12,7 @@ export function NavbarUsageDemo({ motion }: { motion: boolean }) {
   const [copied, setCopied] = useState(false);
   const motionProp = motion ? "" : " motion={false}";
 
-  const tsxCode = `import { Navbar, NavbarBrand, NavbarLinks, NavbarCta } from "@sero-ui/react";
+  const tsxCode = `import { Navbar, NavbarBrand, NavbarLinks, NavbarCta } from "sero-ui";
 
 export function SiteHeader() {
   return (

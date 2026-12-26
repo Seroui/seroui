@@ -13,7 +13,7 @@ export function IconButtonUsageDemo({ motion }: { motion: boolean }) {
 
   const motionProp = motion ? "" : " motion={false}";
 
-  const tsxCode = `import { IconButton } from "@sero-ui/react";
+  const tsxCode = `import { IconButton } from "sero-ui";
 import { Linkedin, Instagram, Github } from "lucide-react";
 
 export function SocialBar() {

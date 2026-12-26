@@ -78,7 +78,7 @@ import {
   SLPhoneInput,
   SLDistrictSelect,
   LKRDisplay,
-} from "@sero-ui/react";
+} from "sero-ui";
 
 export function SriLankanCheckoutBlock() {
   return (

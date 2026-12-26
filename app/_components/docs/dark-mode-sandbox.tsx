@@ -22,7 +22,7 @@ const noFlashScript = `// app/layout.tsx — place inside <head>
 
 const reactToggleCode = `"use client";
 import { useState } from "react";
-import type { SeroTheme } from "@sero-ui/react";
+import type { SeroTheme } from "sero-ui";
 
 export function useThemeToggle(initial: SeroTheme = "bold") {
   const [theme, setTheme] = useState<SeroTheme>(initial);

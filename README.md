@@ -21,7 +21,7 @@
 
 ## Why Sero UI?
 
-**Sero UI** (`@sero-ui/react`) is crafted for modern web apps that want unmistakable visual identity without sacrificing accessibility, performance, or developer ergonomics.
+**Sero UI** (`sero-ui`) is crafted for modern web apps that want unmistakable visual identity without sacrificing accessibility, performance, or developer ergonomics.
 
 ### 6 Expressive Themes — One API
 Switch the entire app or scope individual sections using a single `data-theme` attribute:

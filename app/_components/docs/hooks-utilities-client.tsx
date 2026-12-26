@@ -151,7 +151,7 @@ export function HooksUtilitiesClient() {
       {/* 4. React Context Hooks */}
       <div className="border-2 border-ink bg-ink p-5 font-mono text-xs leading-relaxed text-paper shadow-[4px_4px_0_0_#ffb703]">
         <p className="mb-2 font-bold text-saffron">// React Hooks</p>
-        <code>{`import { useSeroTheme, useSeroLocale } from "@sero-ui/react";
+        <code>{`import { useSeroTheme, useSeroLocale } from "sero-ui";
 
 const theme = useSeroTheme();             // "bold" | "clean" | "bold-dark" | "clean-dark" | "drawably"
 const { locale, setLocale } = useSeroLocale(); // "en" | "si" | "ta"`}</code>

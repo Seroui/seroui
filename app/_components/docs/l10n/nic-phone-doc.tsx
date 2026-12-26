@@ -29,7 +29,7 @@ export function NicPhoneDoc() {
       fileName="SriLankanIdentityForm.tsx"
       defaultLocale="en"
       tsxCode={({ theme, locale }) => `// <html lang="${locale}" data-theme="${theme}">
-import { NICInput, SLPhoneInput, SLDistrictSelect } from "@sero-ui/react";
+import { NICInput, SLPhoneInput, SLDistrictSelect } from "sero-ui";
 
 export function SriLankanIdentityForm() {
   return (
@@ -46,7 +46,7 @@ export function SriLankanIdentityForm() {
 - Use \`<NICInput>\` or \`parseSriLankanNIC()\` to validate both 9-digit + V/X and 12-digit NICs (never write naive regexes that miss the 366-day DRP calendar or female +500 offset).
 - Use \`<SLPhoneInput>\` or \`parseSLPhone()\` to normalize to E.164 (\`+94XXXXXXXXX\`) and detect Sri Lankan mobile carriers and area codes.
 - Use \`<SLDistrictSelect>\` (built on Base UI Select) for tri-lingual 25-district selection grouped by all 9 provinces.`}
-      cliCommand={`npm install @sero-ui/react @base-ui/react
+      cliCommand={`npm install sero-ui @base-ui/react
 # or add via registry
 npx sero-ui add nic-input sl-phone-input sl-district-select`}
       propsList={[

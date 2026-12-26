@@ -795,7 +795,7 @@ export const dataDisplayCatalog: Record<string, DataDisplayDocConfig> = {
       "KPI cards with count-up metrics, trend deltas, sparklines, goal progress, system health, loading skeletons, and LKR formatting.",
     fileName: "StatCardDemo.tsx",
     mdName: "stat-card.md",
-    tsxCode: () => `import { StatCard, KpiGrid } from "@sero-ui/react";
+    tsxCode: () => `import { StatCard, KpiGrid } from "sero-ui";
 
 export function StatCardDemo() {
   return (
@@ -865,7 +865,7 @@ export function StatCardDemo() {
       "Vertical order tracking, compact activity feeds, and horizontal milestone roadmaps with completed, current, and upcoming states.",
     fileName: "TimelineDemo.tsx",
     mdName: "timeline.md",
-    tsxCode: () => `import { Timeline } from "@sero-ui/react";
+    tsxCode: () => `import { Timeline } from "sero-ui";
 
 const steps = [
   { title: "Order placed", time: "9:12 AM", status: "complete" },
@@ -918,7 +918,7 @@ export function TimelineDemo() {
       "Hierarchical file explorer with expand/collapse and keyboard navigation, plus a checkable permission cascade with indeterminate parent state.",
     fileName: "CascadeDemo.tsx",
     mdName: "cascade.md",
-    tsxCode: () => `import { Cascade, CascadeItem } from "@sero-ui/react";
+    tsxCode: () => `import { Cascade, CascadeItem } from "sero-ui";
 
 const files = [
   {

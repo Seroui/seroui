@@ -12,7 +12,7 @@ export function ToggleUsageDemo({ motion }: { motion: boolean }) {
   const [copied, setCopied] = useState(false);
   const motionProp = motion ? "" : " motion={false}";
 
-  const tsxCode = `import { Toggle } from "@sero-ui/react";
+  const tsxCode = `import { Toggle } from "sero-ui";
 import { Heart } from "lucide-react";
 
 export function SaveToggle() {

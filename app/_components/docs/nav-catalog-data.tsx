@@ -896,7 +896,7 @@ const simpleConfig = (
   fileName: `${compName}Demo.tsx`,
   mdName: `${compName.toLowerCase()}.md`,
   tsxCode: (motion) =>
-    `import { ${compName} } from "@sero-ui/react";\n\nexport function ${compName}Demo() {\n  return <${compName}${motion ? "" : " motion={false}"} />;\n}`,
+    `import { ${compName} } from "sero-ui";\n\nexport function ${compName}Demo() {\n  return <${compName}${motion ? "" : " motion={false}"} />;\n}`,
   mdCode: (motion) =>
     `# ${compName} — Sero UI Skill\n\n## Defaults\n- Motion: \`${motion ? "on" : "off"}\`\n- Aesthetic: Lanka Brutal (2px ink border + hard shadow)`,
   propsList: [

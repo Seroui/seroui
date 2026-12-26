@@ -12,7 +12,7 @@ export function TabsUsageDemo({ motion }: { motion: boolean }) {
   const [copied, setCopied] = useState(false);
   const motionProp = motion ? "" : " motion={false}";
 
-  const tsxCode = `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@sero-ui/react";
+  const tsxCode = `import { Tabs, TabsList, TabsTrigger, TabsContent } from "sero-ui";
 
 export function DocsTabs() {
   return (

@@ -1,8 +1,8 @@
-# Sero UI (`@sero-ui/react`)
+# Sero UI (`sero-ui`)
 
 **AI-Agent Native, Animated React & Tailwind CSS Component Library with Sri Lankan Localization**
 
-> **Core Mission:** **Sero UI** (`@sero-ui/react`) is an open-source, MIT-licensed animated React and Tailwind CSS component library built for **AI-assisted, AI-customizable development**. Agents install the package and build with it instead of copying source code into your project. It ships with dual aesthetic modes (**Bold / Lanka Brutal** & **Clean**), native AI coding agent integration, and first-class Sinhala script safety.
+> **Core Mission:** **Sero UI** (`sero-ui`) is an open-source, MIT-licensed animated React and Tailwind CSS component library built for **AI-assisted, AI-customizable development**. Agents install the package and build with it instead of copying source code into your project. It ships with dual aesthetic modes (**Bold / Lanka Brutal** & **Clean**), native AI coding agent integration, and first-class Sinhala script safety.
 
 ---
 
@@ -25,7 +25,7 @@ sero-ui/ (GitHub Organization)
 ├── .github/                 # Org-level profile, community templates & health files
 ├── sero-ui/                 # Monorepo (pnpm workspaces + tsup build pipeline)
 │   ├── packages/
-│   │   ├── react/           # Component source code (@sero-ui/react)
+│   │   ├── react/           # Component source code (sero-ui)
 │   │   ├── cli/             # CLI installer & agent scaffolder (npx sero-ui init)
 │   │   └── core/            # Shared utilities, Intl.Segmenter helpers, theme tokens
 │   ├── apps/
@@ -42,9 +42,9 @@ sero-ui/ (GitHub Organization)
 ### Step 1: Install Core Packages
 
 ```bash
-npm install @sero-ui/react motion clsx tailwind-merge
+npm install sero-ui motion clsx tailwind-merge
 # or using pnpm
-pnpm add @sero-ui/react motion clsx tailwind-merge
+pnpm add sero-ui motion clsx tailwind-merge
 ```
 
 ### Step 2: Initialize Themes & AI Agent Context
@@ -79,7 +79,7 @@ npx sero-ui init
                   └───────────────────────┬───────────────────────┘
                                           ▼
                         ┌───────────────────────────────────┐
-                        │         @sero-ui/react            │
+                        │         sero-ui            │
                         │      Core Engine & Compiler       │
                         └─────────────────┬─────────────────┘
                                           │
@@ -149,18 +149,18 @@ Generated automatically from source code by `npx sero-ui init` so agent instruct
 
 ```markdown
 # Sero UI Coding Skill (v1.0.0)
-You are an expert frontend agent proficient in Sero UI (@sero-ui/react).
+You are an expert frontend agent proficient in Sero UI (sero-ui).
 
 ## Core Rules
 1. Use Tailwind CSS and Motion. Toggle themes via `data-theme="bold"` or `data-theme="clean"`.
 2. NEVER split Sinhala strings with `.split("")`. Always use `<SinhalaTextReveal>` or `Intl.Segmenter`.
 
 ## Component Signatures
-- Button: import { Button } from "@sero-ui/react"
+- Button: import { Button } from "sero-ui"
   Props: variant ("primary" | "secondary" | "brutalist" | "ghost"), size ("sm" | "md" | "lg"), loading (boolean)
-- SinhalaTextReveal: import { SinhalaTextReveal } from "@sero-ui/react"
+- SinhalaTextReveal: import { SinhalaTextReveal } from "sero-ui"
   Props: text (string), variant ("fade" | "spring-up"), delay (number)
-- SinglishInput: import { SinglishInput } from "@sero-ui/react"
+- SinglishInput: import { SinglishInput } from "sero-ui"
   Props: label (string), onValueChange ((val: string) => void), placeholder (string)
 
 ## Sample Agent Prompt
@@ -189,7 +189,7 @@ Built on Next.js with Fumadocs (featuring `Ctrl+K` search, live theme/dark/ස�
 
 | Phase | Key Engineering Deliverables | Target Milestone |
 | :--- | :--- | :--- |
-| **Phase 1** | Monorepo scaffolding, `tsup` TypeScript build pipeline, npm packaging, and `npx sero-ui init` CLI script. | Working `@sero-ui/react` v0.1.0 published on npm. |
+| **Phase 1** | Monorepo scaffolding, `tsup` TypeScript build pipeline, npm packaging, and `npx sero-ui init` CLI script. | Working `sero-ui` v0.1.0 published on npm. |
 | **Phase 2** | Build 10 core animated components and 5 Sinhala/Sri Lankan localization components with `Intl.Segmenter` tests. | Complete v1 component suite with Bold & Clean themes. |
 | **Phase 3** | Launch Next.js docs portal (`sero-ui.dev`) with live theme/language playgrounds and "Copy Agent Prompt" utilities. | Public documentation site and interactive sandbox. |
 | **Phase 4** | Open-source release under `github.com/sero-ui` and end-to-end validation with Claude Code & OpenCode agents. | Production-ready v1.0 release and community onboarding. |

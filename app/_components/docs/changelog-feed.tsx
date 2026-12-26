@@ -139,7 +139,7 @@ export function ChangelogFeed() {
           <p className="mt-2 text-xs font-bold text-ink/80">
             Forms component suite (Input, Select, Date Picker, Switch), public
             npm package release for{" "}
-            <code className="font-mono">@sero-ui/react</code>, and{" "}
+            <code className="font-mono">sero-ui</code>, and{" "}
             <code className="font-mono">npx sero-ui add</code> component
             generator.
           </p>

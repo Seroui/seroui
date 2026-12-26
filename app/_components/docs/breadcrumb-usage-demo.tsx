@@ -12,7 +12,7 @@ export function BreadcrumbUsageDemo({ motion }: { motion: boolean }) {
   const [copied, setCopied] = useState(false);
   const motionProp = motion ? "" : " motion={false}";
 
-  const tsxCode = `import { Breadcrumb, BreadcrumbItem } from "@sero-ui/react";
+  const tsxCode = `import { Breadcrumb, BreadcrumbItem } from "sero-ui";
 
 export function PagePath() {
   return (

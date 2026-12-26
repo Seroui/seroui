@@ -34,7 +34,7 @@ export function TypographyDoc() {
       fileName="HeroHeading.tsx"
       defaultLocale="si"
       tsxCode={({ theme, locale, motion }) => `// <html lang="${locale}" data-theme="${theme}">
-import { IndicTextReveal } from "@sero-ui/react";
+import { IndicTextReveal } from "sero-ui";
 
 export function HeroHeading() {
   return (
@@ -54,7 +54,7 @@ export function HeroHeading() {
 2. Always set \`lang="si"\` or \`lang="ta"\` so CSS applies \`line-height: 1.7\`, \`text-transform: none\`, and \`letter-spacing: normal\`.
 3. Never use fixed heights with \`overflow-hidden\` on Sinhala/Tamil text containers.
 4. Minimum UI font size for Sinhala & Tamil: \`14px\` (labels), \`16px\` (body).`}
-      cliCommand={`npm install @sero-ui/react motion
+      cliCommand={`npm install sero-ui motion
 # or add via registry
 npx sero-ui add indic-text-reveal`}
       propsList={[

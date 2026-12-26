@@ -606,7 +606,7 @@ const makeFbConfig = (
   fileName: `${compName}Demo.tsx`,
   mdName: `${compName.toLowerCase()}.md`,
   tsxCode: () =>
-    `import { ${compName} } from "@sero-ui/react";\n\nexport function ${compName}Demo() {\n  return <${compName} />;\n}`,
+    `import { ${compName} } from "sero-ui";\n\nexport function ${compName}Demo() {\n  return <${compName} />;\n}`,
   mdCode: () =>
     `# ${compName} — Sero UI Skill\n\n## Variations\n- Brutal, Outline, Tinted, and Minimal formats\n- Spring entrance & exit animations via motion/react`,
   propsList: [
@@ -691,7 +691,7 @@ export const feedbackCatalog: Record<string, FeedbackDocConfig> = {
   "hover-card": makeFbConfig("Hover Card", "Rich preview cards for repos, users, and links.", "HoverCard", () => (
     <div className="grid gap-4 sm:grid-cols-2">
       <fm.div whileHover={{ y: -4 }} className="border-2 border-ink bg-rose-100 p-3.5 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]">
-        <p className="font-black">@sero-ui/react</p>
+        <p className="font-black">sero-ui</p>
         <p className="mt-1 text-ink/75">MIT-licensed Lanka Brutal React library.</p>
       </fm.div>
       <fm.div whileHover={{ y: -4 }} className="flex items-center gap-3 border-2 border-ink bg-sky-100 p-3.5 text-xs font-bold shadow-[4px_4px_0_0_#0a0a0a]">
@@ -804,7 +804,7 @@ export const feedbackCatalog: Record<string, FeedbackDocConfig> = {
       "Live status badges, count pills, dismissible chips, selectable filter chips, sticker badges, and Sinhala-safe padding.",
     fileName: "StatusBadgeDemo.tsx",
     mdName: "status-badge.md",
-    tsxCode: () => `import { Badge, Chip } from "@sero-ui/react";
+    tsxCode: () => `import { Badge, Chip } from "sero-ui";
 
 export function StatusBadgeDemo() {
   return (

@@ -878,7 +878,7 @@ export const chartsCatalog: Record<string, ChartsDocConfig> = {
       "Single-line, multi-series, and filled area charts with path draw animation, hover readout, LKR axis labels, and a data table fallback.",
     fileName: "LineAreaChartDemo.tsx",
     mdName: "line-area-chart.md",
-    tsxCode: () => `import { LineAreaChart } from "@sero-ui/react";
+    tsxCode: () => `import { LineAreaChart } from "sero-ui";
 
 const data = [
   {
@@ -928,7 +928,7 @@ export function LineAreaChartDemo() {
       "Vertical, horizontal, grouped, and stacked bar charts with spring bar growth, legends, totals, tooltips, and a data table fallback.",
     fileName: "BarChartDemo.tsx",
     mdName: "bar-chart.md",
-    tsxCode: () => `import { BarChart } from "@sero-ui/react";
+    tsxCode: () => `import { BarChart } from "sero-ui";
 
 const data = [
   { label: "Colombo", retail: 420, online: 310, wholesale: 140 },
@@ -981,7 +981,7 @@ export function BarChartDemo() {
       "Pie and donut charts with a centre KPI, hover/tap/focus segment inspection, legend buttons, and a data table fallback.",
     fileName: "PieDonutChartDemo.tsx",
     mdName: "pie-donut-chart.md",
-    tsxCode: () => `import { PieDonutChart } from "@sero-ui/react";
+    tsxCode: () => `import { PieDonutChart } from "sero-ui";
 
 const data = [
   { label: "Card", value: 46, color: "#ffb703" },
@@ -1031,7 +1031,7 @@ export function PieDonutChartDemo() {
       "Inline mini charts for KPI cards and tables, with positive and negative trends, area fill, path draw animation, and accessible summaries.",
     fileName: "SparklineDemo.tsx",
     mdName: "sparkline.md",
-    tsxCode: () => `import { Sparkline } from "@sero-ui/react";
+    tsxCode: () => `import { Sparkline } from "sero-ui";
 
 export function SparklineDemo() {
   return (

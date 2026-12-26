@@ -12,14 +12,14 @@ export function CopyButtonUsageDemo({ motion }: { motion: boolean }) {
   const [copied, setCopied] = useState(false);
   const motionProp = motion ? "" : " motion={false}";
 
-  const tsxCode = `import { CopyButton } from "@sero-ui/react";
+  const tsxCode = `import { CopyButton } from "sero-ui";
 
 export function InstallBar() {
   return (
     <div className="flex items-center gap-3">
-      <code>npm install @sero-ui/react</code>
+      <code>npm install sero-ui</code>
       <CopyButton
-        value="npm install @sero-ui/react"
+        value="npm install sero-ui"
         aria-label="Copy install command"${motionProp}
       />
     </div>

@@ -25,7 +25,7 @@ export function SinglishDoc() {
       fileName="LocalizedSearch.tsx"
       defaultLocale="si"
       tsxCode={({ theme, locale }) => `// <html data-theme="${theme}">
-import { SinglishInput } from "@sero-ui/react";
+import { SinglishInput } from "sero-ui";
 
 export function LocalizedSearch() {
   return (
@@ -39,10 +39,10 @@ export function LocalizedSearch() {
       aiSkillMd={`# Sero UI — Singlish & Tanglish Input Skill
 
 ## Usage
-- Import \`SinglishInput\` from \`@sero-ui/react\` (or pure \`transliterateSinglish\` / \`transliterateTanglish\` from \`@sero-ui/core\`).
+- Import \`SinglishInput\` from \`sero-ui\` (or pure \`transliterateSinglish\` / \`transliterateTanglish\` from \`@sero-ui/core\`).
 - Always collect the Unicode value via \`onUnicodeChange\` when saving to your database.
 - Supports \`defaultMode="si" | "ta" | "en"\` and a built-in script mode switcher.`}
-      cliCommand={`npm install @sero-ui/react
+      cliCommand={`npm install sero-ui
 # or add via registry
 npx sero-ui add singlish-input`}
       propsList={[

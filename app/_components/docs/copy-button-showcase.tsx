@@ -62,10 +62,10 @@ function DemoCopyButton({
 }
 
 const pkgCommands = {
-  npm: "npm install @sero-ui/react",
-  pnpm: "pnpm add @sero-ui/react",
-  yarn: "yarn add @sero-ui/react",
-  bun: "bun add @sero-ui/react",
+  npm: "npm install sero-ui",
+  pnpm: "pnpm add sero-ui",
+  yarn: "yarn add sero-ui",
+  bun: "bun add sero-ui",
 };
 
 export function CopyButtonShowcase({
@@ -103,7 +103,7 @@ export function CopyButtonShowcase({
             <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
               Icon Copy
             </p>
-            <DemoCopyButton value="npm i @sero-ui/react" iconOnly motion={motion} />
+            <DemoCopyButton value="npm i sero-ui" iconOnly motion={motion} />
           </div>
 
           <div>
@@ -124,7 +124,7 @@ export function CopyButtonShowcase({
               Copy Prompt
             </p>
             <DemoCopyButton
-              value="Use @sero-ui/react CopyButton with Lanka Brutal styling."
+              value="Use sero-ui CopyButton with Lanka Brutal styling."
               label="Copy prompt for agent"
               motion={motion}
               bg="bg-violet-300"

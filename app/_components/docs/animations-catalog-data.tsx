@@ -379,7 +379,7 @@ const makeAnimConfig = (
   fileName: `${compName}Demo.tsx`,
   mdName: `${compName.toLowerCase()}.md`,
   tsxCode: () =>
-    `import { ${compName} } from "@sero-ui/react";\n\nexport function ${compName}Demo() {\n  return <${compName} preset="spring" />;\n}`,
+    `import { ${compName} } from "sero-ui";\n\nexport function ${compName}Demo() {\n  return <${compName} preset="spring" />;\n}`,
   mdCode: () =>
     `# ${compName} — Sero UI Motion Skill\n\n## Rules\n- Powered by motion/react (spring physics & layoutId)\n- Sinhala-safe: animate whole words/containers, never split grapheme clusters`,
   propsList: [

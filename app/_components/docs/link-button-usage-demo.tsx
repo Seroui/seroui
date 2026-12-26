@@ -14,7 +14,7 @@ export function LinkButtonUsageDemo({ motion }: { motion: boolean }) {
   const motionProp = motion ? "" : " motion={false}";
 
   const tsxCode = `import Link from "next/link";
-import { LinkButton } from "@sero-ui/react";
+import { LinkButton } from "sero-ui";
 
 export function DocsLinks() {
   return (

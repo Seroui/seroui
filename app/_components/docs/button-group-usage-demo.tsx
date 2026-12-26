@@ -13,7 +13,7 @@ export function ButtonGroupUsageDemo({ motion }: { motion: boolean }) {
 
   const motionProp = motion ? "" : " motion={false}";
 
-  const tsxCode = `import { ButtonGroup, ButtonGroupItem } from "@sero-ui/react";
+  const tsxCode = `import { ButtonGroup, ButtonGroupItem } from "sero-ui";
 
 export function FilterControls({
   period,

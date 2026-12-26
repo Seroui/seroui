@@ -28,7 +28,7 @@ export default function InstallationPage() {
             Installation
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg">
-            Install <code className="border border-ink/20 bg-white px-1.5 py-0.5 font-mono text-sm">@sero-ui/react</code> and run the interactive CLI to pick your coding agents, script family, font, and Lanka Brutal starter modules.
+            Install <code className="border border-ink/20 bg-white px-1.5 py-0.5 font-mono text-sm">sero-ui</code> and run the interactive CLI to pick your coding agents, script family, font, and Lanka Brutal starter modules.
           </p>
         </header>
 
@@ -44,7 +44,7 @@ export default function InstallationPage() {
               <p className="font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
                 Install package (npm)
               </p>
-              <CopyCommand command="npm install @sero-ui/react" />
+              <CopyCommand command="npm install sero-ui" />
             </div>
 
             <div className="space-y-1.5">

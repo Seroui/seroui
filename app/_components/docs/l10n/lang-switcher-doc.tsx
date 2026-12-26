@@ -37,7 +37,7 @@ export function LangSwitcherDoc() {
       fileName="TriLingualHeader.tsx"
       defaultLocale="en"
       tsxCode={({ theme, locale }) => `// <html lang="${locale}" data-theme="${theme}">
-import { SeroLocaleProvider, LangSwitcher } from "@sero-ui/react";
+import { SeroLocaleProvider, LangSwitcher } from "sero-ui";
 
 export function TriLingualHeader() {
   return (
@@ -56,7 +56,7 @@ export function TriLingualHeader() {
 - Wrap your app or section in \`<SeroLocaleProvider defaultLocale="en">\`.
 - Place \`<LangSwitcher variant="segmented" | "compact" | "dropdown" />\` anywhere inside; all child \`LKRDisplay\`, \`NICInput\`, and \`SLDistrictSelect\` components react automatically.
 - The \`dropdown\` variant uses \`@base-ui/react/menu\` for full WCAG 2.2 keyboard navigation.`}
-      cliCommand={`npm install @sero-ui/react @base-ui/react motion
+      cliCommand={`npm install sero-ui @base-ui/react motion
 # or add via registry
 npx sero-ui add lang-switcher`}
       propsList={[

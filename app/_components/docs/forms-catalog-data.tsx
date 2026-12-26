@@ -1772,8 +1772,8 @@ export const formsCatalog: Record<string, FormDocConfig> = {
       "Composable form fields with labels, helper text, validation messages, loading submit state, and success feedback.",
     fileName: "FormDemo.tsx",
     mdName: "form.md",
-    tsxCode: () => `import { Form, FormField, FormActions } from "@sero-ui/react";
-import { Button, Input, Select } from "@sero-ui/react";
+    tsxCode: () => `import { Form, FormField, FormActions } from "sero-ui";
+import { Button, Input, Select } from "sero-ui";
 
 export function FormDemo() {
   return (
@@ -1833,7 +1833,7 @@ export function FormDemo() {
       "Auto-growing and fixed textareas with counters, validation, placeholder, disabled state, and Sinhala line-height handling.",
     fileName: "TextareaDemo.tsx",
     mdName: "textarea.md",
-    tsxCode: () => `import { Textarea } from "@sero-ui/react";
+    tsxCode: () => `import { Textarea } from "sero-ui";
 
 export function TextareaDemo() {
   return (
@@ -1894,7 +1894,7 @@ export function TextareaDemo() {
       "Single checkboxes, select-all groups with indeterminate state, disabled rows, and card-style options.",
     fileName: "CheckboxDemo.tsx",
     mdName: "checkbox.md",
-    tsxCode: () => `import { Checkbox, CheckboxGroup } from "@sero-ui/react";
+    tsxCode: () => `import { Checkbox, CheckboxGroup } from "sero-ui";
 
 export function CheckboxDemo() {
   return (
@@ -1958,7 +1958,7 @@ export function CheckboxDemo() {
       "One-time code input with auto-advance, paste-to-fill, backspace navigation, masking, resend flow, and verification states.",
     fileName: "OtpInputDemo.tsx",
     mdName: "otp-input.md",
-    tsxCode: () => `import { OtpInput } from "@sero-ui/react";
+    tsxCode: () => `import { OtpInput } from "sero-ui";
 
 export function OtpInputDemo() {
   return (
@@ -2011,7 +2011,7 @@ export function OtpInputDemo() {
       "Drag-and-drop upload area with file list, progress, size and type validation, rejection messages, and remove actions.",
     fileName: "FileDropZoneDemo.tsx",
     mdName: "file-drop-zone.md",
-    tsxCode: () => `import { FileDropZone } from "@sero-ui/react";
+    tsxCode: () => `import { FileDropZone } from "sero-ui";
 
 export function FileDropZoneDemo() {
   return (
@@ -2061,7 +2061,7 @@ export function FileDropZoneDemo() {
       "Avatar, cover image, and multi-image gallery uploads with local previews, remove actions, validation, and upload feedback.",
     fileName: "ImageUploadDemo.tsx",
     mdName: "image-upload.md",
-    tsxCode: () => `import { ImageUpload, ImageGallery } from "@sero-ui/react";
+    tsxCode: () => `import { ImageUpload, ImageGallery } from "sero-ui";
 
 export function ImageUploadDemo() {
   return (
@@ -2123,7 +2123,7 @@ export function ImageUploadDemo() {
       "Email and password sign-in with show/hide password, remember me, inline validation, loading state, and animated error, info, and success alerts.",
     fileName: "SignInFormDemo.tsx",
     mdName: "sign-in-form.md",
-    tsxCode: () => `import { SignInForm } from "@sero-ui/react";
+    tsxCode: () => `import { SignInForm } from "sero-ui";
 
 export function SignInFormDemo() {
   return (

@@ -13,7 +13,7 @@ export function ButtonUsageDemo({ motion }: { motion: boolean }) {
 
   const motionProp = motion ? "" : " motion={false}";
 
-  const tsxCode = `import { Button } from "@sero-ui/react";
+  const tsxCode = `import { Button } from "sero-ui";
 
 export function CheckoutActions() {
   return (

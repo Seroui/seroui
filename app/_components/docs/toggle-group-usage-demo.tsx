@@ -12,7 +12,7 @@ export function ToggleGroupUsageDemo({ motion }: { motion: boolean }) {
   const [copied, setCopied] = useState(false);
   const motionProp = motion ? "" : " motion={false}";
 
-  const tsxCode = `import { ToggleGroup, ToggleGroupItem } from "@sero-ui/react";
+  const tsxCode = `import { ToggleGroup, ToggleGroupItem } from "sero-ui";
 
 export function FilterChips() {
   return (

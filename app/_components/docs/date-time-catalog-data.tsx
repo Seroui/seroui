@@ -1320,7 +1320,7 @@ export const dateTimeCatalog: Record<string, DateTimeDocConfig> = {
       "Month grid with single and range selection, disabled blackout dates, keyboard navigation, localized Sinhala and Tamil labels, plus mini calendar and week strip variants.",
     fileName: "CalendarDemo.tsx",
     mdName: "calendar.md",
-    tsxCode: () => `import { Calendar, MiniCalendar, WeekStrip } from "@sero-ui/react";
+    tsxCode: () => `import { Calendar, MiniCalendar, WeekStrip } from "sero-ui";
 
 export function CalendarDemo() {
   return (
@@ -1379,7 +1379,7 @@ export function CalendarDemo() {
       "Popover date and range pickers with preset shortcuts, clear triggers, Escape to close, and localized Sri Lankan date formatting.",
     fileName: "DatePickerDemo.tsx",
     mdName: "date-picker.md",
-    tsxCode: () => `import { DatePicker, DateRangePicker } from "@sero-ui/react";
+    tsxCode: () => `import { DatePicker, DateRangePicker } from "sero-ui";
 
 export function DatePickerDemo() {
   return (
@@ -1435,7 +1435,7 @@ export function DatePickerDemo() {
       "Scheduling calendar with month, week, and agenda views, multi-day events, event detail panel, quick add, and today marker.",
     fileName: "EventCalendarDemo.tsx",
     mdName: "event-calendar.md",
-    tsxCode: () => `import { EventCalendar } from "@sero-ui/react";
+    tsxCode: () => `import { EventCalendar } from "sero-ui";
 
 const events = [
   {

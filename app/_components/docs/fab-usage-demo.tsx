@@ -12,7 +12,7 @@ export function FabUsageDemo({ motion }: { motion: boolean }) {
   const [copied, setCopied] = useState(false);
   const motionProp = motion ? "" : " motion={false}";
 
-  const tsxCode = `import { Fab } from "@sero-ui/react";
+  const tsxCode = `import { Fab } from "sero-ui";
 import { MessageCircle } from "lucide-react";
 
 export function WhatsAppSupport() {

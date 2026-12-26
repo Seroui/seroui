@@ -22,7 +22,7 @@ flowchart TD
 | Star Driver | What Top Libraries Do | How Sero UI Can Win |
 | :--- | :--- | :--- |
 | **Clear Positioning / Niche** | *Magic UI* owns flashy landing blocks; *neobrutalism.dev* owns raw brutalism; *Base UI* owns unstyled reliability. | Own **"Sri Lanka & South Asian–first modern UI"** (Sinhala + Tamil + English typography & local inputs) + **"Refined Neo-Brutalism with a Clean escape hatch"**. Nobody owns this at production quality. |
-| **Zero-Friction Ownership & DX** | CLI adds clean TypeScript + Tailwind v4 code (`npx ... add button`) or lightweight tree-shakeable packages with zero CSS specificity wars. | Support both `@sero-ui/react` **and** a JSON registry (`npx sero-ui add ...`) so teams can either install or eject/customize freely. |
+| **Zero-Friction Ownership & DX** | CLI adds clean TypeScript + Tailwind v4 code (`npx ... add button`) or lightweight tree-shakeable packages with zero CSS specificity wars. | Support both `sero-ui` **and** a JSON registry (`npx sero-ui add ...`) so teams can either install or eject/customize freely. |
 | **AI-Agent Native Distribution** | Official `llms.txt`, `SKILL.md`, and **MCP server** so Claude Code, Cursor, and Windsurf generate bug-free UI on the first try. | Double down on `npx sero-ui init` + MCP registry + strict rules preventing AI agents from breaking Sinhala/Tamil conjuncts. |
 | **Blocks & Templates (Not Just Atoms)** | Developers star repos that let them ship a full feature in 2 minutes (Auth, Pricing, Checkout, Dashboards). | Ship complete **Sri Lankan production blocks**: Tri-lingual Navbar (`සිං / த / EN`), LKR Pricing & Checkout, NIC + `+94` + District forms, Sinhala/Tamil Hero sections. |
 | **Interactive Docs as the Product** | Live playgrounds, instant copy, zero dead links, instant visual proof within 3 seconds of landing on the page. | Live toggles on every page for **Script (`EN / සිං / த`)**, **Theme (`Bold / Clean / Dark`)**, and **Motion (`On / Off`)**. |
@@ -184,7 +184,7 @@ Building a truly compliant `DropdownMenu`, `Dialog`, `Tabs`, `Combobox`, `Toolti
 - Screen-reader `aria-live` polite/assertive announcements & `aria-controls` / `aria-activedescendant` wiring
 
 > [!TIP]
-> **Industry Standard:** Build Sero UI's actual `@sero-ui/react` interactive components on top of **Base UI** (`@base-ui/react`) or **Radix UI** primitives (or **React Aria**). You inherit years of battle-tested WCAG/WAI-ARIA keyboard & screen-reader engineering, leaving 100% of your energy for **theme craft, motion, and Sri Lankan localization**.
+> **Industry Standard:** Build Sero UI's actual `sero-ui` interactive components on top of **Base UI** (`@base-ui/react`) or **Radix UI** primitives (or **React Aria**). You inherit years of battle-tested WCAG/WAI-ARIA keyboard & screen-reader engineering, leaving 100% of your energy for **theme craft, motion, and Sri Lankan localization**.
 
 ---
 
@@ -249,7 +249,7 @@ Most Neo-Brutalist libraries look identical: raw `#ffffff` background, harsh `#0
      - `LKRDisplay` (`රු.` / `ரூ.` / `LKR` with `tabular-nums` + optional animated counter)
      - `LangSwitcher` (`EN / සිං / த`) with shared `layoutId` pill and automatic `<html lang>` + typography scaling.
 4. **AI-Native + Registry-First Open Source Strategy:**
-   - Publish a **shadcn-compatible component registry** (`npx sero-ui add ...`) AND an npm package (`@sero-ui/react`).
+   - Publish a **shadcn-compatible component registry** (`npx sero-ui add ...`) AND an npm package (`sero-ui`).
    - Ship an official **Sero UI MCP Server** alongside `SKILL.md` and `llms.txt` so AI coding agents can search, preview props, and install Sero UI components natively.
    - Add **5–8 production Page Blocks** (Sri Lankan e-commerce checkout, Tri-lingual SaaS header/hero, Pricing in LKR/USD toggle, NIC KYC onboarding form) — blocks drive far more GitHub stars than raw atomic components alone.
 

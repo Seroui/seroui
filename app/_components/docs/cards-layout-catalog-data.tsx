@@ -243,7 +243,7 @@ const makeConfig = (
   fileName: `${compName}Demo.tsx`,
   mdName: `${compName.toLowerCase()}.md`,
   tsxCode: () =>
-    `import { ${compName} } from "@sero-ui/react";\n\nexport function ${compName}Demo() {\n  return <${compName} />;\n}`,
+    `import { ${compName} } from "sero-ui";\n\nexport function ${compName}Demo() {\n  return <${compName} />;\n}`,
   mdCode: () =>
     `# ${compName} — Sero UI Skill\n\n## Defaults\n- Aesthetic: Lanka Brutal (2px ink border + hard shadow)\n- Motion: Spring hover/tap transitions enabled`,
   propsList: [

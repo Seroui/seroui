@@ -17,7 +17,7 @@ export function DropdownMenuUsageDemo({ motion }: { motion: boolean }) {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-} from "@sero-ui/react";
+} from "sero-ui";
 
 export function RowActions() {
   return (

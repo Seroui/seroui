@@ -21,7 +21,7 @@ export function LkrDoc() {
       fileName="OrderSummary.tsx"
       defaultLocale="si"
       tsxCode={({ theme, locale, motion }) => `// <html lang="${locale}" data-theme="${theme}">
-import { LKRDisplay, LKRInput } from "@sero-ui/react";
+import { LKRDisplay, LKRInput } from "sero-ui";
 
 export function OrderSummary() {
   return (
@@ -42,7 +42,7 @@ export function OrderSummary() {
 - Always use \`<LKRDisplay>\` or \`formatLKR()\` for Sri Lankan Rupee values so \`tabular-nums\` prevents horizontal jitter during animations.
 - Use \`symbol="auto"\` to automatically render \`රු.\` (Sinhala), \`ரூ.\` (Tamil), or \`LKR\` (English) from \`SeroLocaleProvider\`.
 - Use \`formatColomboDate(date, locale)\` for \`Asia/Colombo\` timezone-safe dates.`}
-      cliCommand={`npm install @sero-ui/react
+      cliCommand={`npm install sero-ui
 # or add via registry
 npx sero-ui add lkr-display lkr-input`}
       propsList={[
