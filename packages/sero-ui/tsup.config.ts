@@ -5,6 +5,7 @@ export default defineConfig({
     index: 'src/index.ts',
     l10n: 'src/l10n.ts',
     sketch: 'src/sketch.ts',
+    motion: 'src/motion.ts',
   },
   format: ['esm'],
   dts: true,

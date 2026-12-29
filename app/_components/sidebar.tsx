@@ -63,22 +63,11 @@ function SidebarPanel({
   const pathname = usePathname();
 
   const [openSubGroups, setOpenSubGroups] = useState<Record<string, boolean>>(
-    () => {
-      const initial: Record<string, boolean> = {};
-      for (const group of navGroups) {
-        for (const item of group.items) {
-          if (item.items && item.items.length > 0) {
-            const key = `${group.title}:${item.label}`;
-            initial[key] = item.items.some((sub) => sub.href === pathname);
-          }
-        }
-      }
-      return initial;
-    },
+    {},
   );
 
-  function toggleSubGroup(key: string) {
-    setOpenSubGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  function toggleSubGroup(key: string, currentlyOpen: boolean) {
+    setOpenSubGroups((prev) => ({ ...prev, [key]: !currentlyOpen }));
   }
 
   return (
@@ -117,16 +106,16 @@ function SidebarPanel({
               {group.items.map((item) => {
                 if (item.items && item.items.length > 0) {
                   const subKey = `${group.title}:${item.label}`;
-                  const isSubOpen = !!openSubGroups[subKey];
                   const hasSubActive = item.items.some(
                     (sub) => sub.href === pathname,
                   );
+                  const isSubOpen = openSubGroups[subKey] ?? hasSubActive;
 
                   return (
                     <div key={item.label}>
                       <button
                         type="button"
-                        onClick={() => toggleSubGroup(subKey)}
+                        onClick={() => toggleSubGroup(subKey, isSubOpen)}
                         aria-expanded={isSubOpen}
                         className={`flex w-full items-center justify-between gap-2 rounded-[3px] px-2.5 py-1.5 text-left text-[13.5px] transition-colors ${
                           hasSubActive

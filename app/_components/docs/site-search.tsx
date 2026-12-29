@@ -46,6 +46,14 @@ const ALIASES: Record<string, string> = {
   "/docs/components/charts/pie-donut-chart": "graph data visualization segment",
   "/docs/components/charts/sparkline": "graph mini trend kpi",
   "/docs/components/feedback/toast": "notification alert snackbar",
+  "/docs/components/animations/text-effects": "kinetic typography wave scramble glitch liquid gradient circular 3d text explosion sinhala tamil",
+  "/docs/components/animations/entrance-scroll": "parallax pinned scroll depth zoom split screen mask horizontal reveal",
+  "/docs/components/animations/hover-micro": "magnetic spotlight border beam liquid button elastic dock distortion cursor follower",
+  "/docs/components/animations/background-ambient": "aurora mesh gradient particle universe starfield liquid blob wave ocean 3d grid digital rain doodle energy",
+  "/docs/components/animations/transitions-layout": "shared layout morphing gallery circular portal curtain 3d page flip fluid tabs modal",
+  "/docs/components/animations/3d-interactive": "3d earth planet spinning countries globe province kandy colombo galle jaffna usa europe japan carousel sphere orbit product exploded stack perspective spatial grid",
+  "/docs/components/animations/number-data": "rolling odometer 3d flip counter live dashboard morphing chart radial circular particle data",
+  "/docs/components/animations/media-loading": "cinematic image reveal displacement liquid transition preloader orbital morphing waveform skeleton shimmer",
 };
 
 function collectEntries(items: NavItem[], trail: string, parentLabel: string | null, out: SearchEntry[]) {
