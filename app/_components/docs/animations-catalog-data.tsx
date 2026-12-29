@@ -36,6 +36,7 @@ import {
   findGeoContour,
   getGeoContourSurface,
   type FluidTabTitle,
+  type GlobeRegionFocus,
   type LkFillMode,
   type LoaderSystemKind,
 } from "@/components/sero/motion";
@@ -187,7 +188,7 @@ function AnimationsPlaygroundInner({ slug }: { slug: string }) {
   const [carouselSpeed, setCarouselSpeed] = useState<"0.6" | "1" | "1.8">("1");
 
   const [sphereNodes, setSphereNodes] = useState<"56" | "88" | "124">("88");
-  const [beaconSet, setBeaconSet] = useState<"global" | "sri-lanka">("global");
+  const [globeRegion, setGlobeRegion] = useState<GlobeRegionFocus>("auto");
 
   const [orbitExploded, setOrbitExploded] = useState<boolean>(true);
 
@@ -1688,64 +1689,80 @@ export function Interactive3DCarouselStageDemo() {
         },
         {
           id: "3d-fibonacci-sphere",
-          badge: "3D Globe · Vector Steering",
-          title: "Interactive Fibonacci 3D Sphere & City Beacons",
+          badge: "Illustrated 3D Globe · World Countries",
+          title: "Interactive 3D Orbital Globe & Country Beacons",
           subtitle:
-            "Real-time 3D rotation-matrix projection of a Fibonacci lattice sphere with depth-sorted scale, atmospheric Z-fog, and regional beacons.",
-          interactionHint: "Move cursor across globe to steer 3D tumble vector",
-          minHeightClass: "min-h-[460px]",
+            "Illustrated cobalt-blue 3D world globe with crisp white coastlines, graphic continent patterns, 3D front/back dashed orbital trajectories, and saffron country badges pinned accurately to each country's landmass.",
+          interactionHint: "Drag globe to rotate in 3D · Move cursor to steer spin",
+          minHeightClass: "min-h-[480px]",
           fileName: "Interactive3DSphereStageDemo.tsx",
           controls: () => (
             <>
               <PillSelect
-                value={sphereNodes}
-                onChange={setSphereNodes}
+                value={globeRegion}
+                onChange={setGlobeRegion}
                 options={[
-                  { value: "56", label: "56 Nodes" },
-                  { value: "88", label: "88 Nodes" },
-                  { value: "124", label: "124 Nodes" },
+                  { value: "auto", label: "360° Auto Spin" },
+                  { value: "americas", label: "Americas" },
+                  { value: "emea", label: "Europe & Africa" },
+                  { value: "apac", label: "Asia & Oceania" },
                 ]}
               />
               <PillSelect
-                value={beaconSet}
-                onChange={setBeaconSet}
+                value={sphereNodes}
+                onChange={setSphereNodes}
                 options={[
-                  { value: "global", label: "Global Cities" },
-                  { value: "sri-lanka", label: "Sri Lanka Hubs" },
+                  { value: "56", label: "0.6× Spin" },
+                  { value: "88", label: "1× Spin" },
+                  { value: "124", label: "1.8× Spin" },
                 ]}
               />
             </>
           ),
-          renderStage: ({ playing }) => (
-            <Interactive3DSphereStage
-              nodeCount={Number(sphereNodes)}
-              beaconSet={beaconSet}
-              playing={playing}
-            />
-          ),
-          tsxCode: ({ playing }) => `// Selected: ${sphereNodes}-Node Sphere · Beacons: "${beaconSet}"
+          renderStage: ({ playing }) => {
+            const speedMap = { "56": 0.6, "88": 1, "124": 1.8 } as const;
+            return (
+              <Interactive3DSphereStage
+                orbitSpeed={speedMap[sphereNodes]}
+                regionFocus={globeRegion}
+                playing={playing}
+              />
+            );
+          },
+          tsxCode: ({ playing }) => {
+            const speedVal = sphereNodes === "56" ? 0.6 : sphereNodes === "124" ? 1.8 : 1;
+            return `// Selected: Region Focus "${globeRegion}" · Orbit Speed: ${speedVal}x
 import { Interactive3DSphereStage } from "sero-ui/motion";
 
 export function Interactive3DSphereStageDemo() {
   return (
     <Interactive3DSphereStage
-      nodeCount={${sphereNodes}}
-      beaconSet="${beaconSet}"
+      regionFocus="${globeRegion}"
+      orbitSpeed={${speedVal}}
       playing={${playing}}
     />
   );
-}`,
-          mdCode: ({ playing }) => `# Interactive3DSphereStage — Sero UI Motion Skill
+}`;
+          },
+          mdCode: ({ playing }) => {
+            const speedVal = sphereNodes === "56" ? 0.6 : sphereNodes === "124" ? 1.8 : 1;
+            return `# Interactive3DSphereStage — Sero UI Motion Skill
 
 ## Selected Configuration
-- **Fibonacci Lattice Density:** \`nodeCount={${sphereNodes}}\`
-- **Regional City Beacons:** \`beaconSet="${beaconSet}"\` (${beaconSet === "sri-lanka" ? "Colombo, Galle, Kandy, Jaffna, Trincomalee" : "Colombo, Galle, Tokyo, London, San Francisco"})
+- **Hemisphere / Region Focus:** \`regionFocus="${globeRegion}"\`
+- **Orbital Spin Velocity:** \`orbitSpeed={${speedVal}}\`
 - **Continuous Spin:** \`playing={${playing}}\`
+
+## Motion Blueprint
+- **Illustrated Cobalt 3D World Globe:** Orthographic 3D projection of cobalt-blue continents (\`#104296\`) with bold \`2px\` white coastlines, interior country borders, and clipped graphic patterns (USA stripes/stars, Brazil diamond, East Asia diagonal hatch, India chakra sunburst).
+- **Accurate World Country Association:** All 16 country pins and \`#ffb703\` saffron callout badges (\`USA\`, \`CANADA\`, \`MEXICO\`, \`BRAZIL\`, \`ARGENTINA\`, \`UNITED KINGDOM\`, \`GERMANY\`, \`EGYPT\`, \`NIGERIA\`, \`SOUTH AFRICA\`, \`SAUDI ARABIA\`, \`RUSSIA\`, \`INDIA\`, \`CHINA\`, \`JAPAN\`, \`AUSTRALIA\`) are anchored strictly to their real geographic \`(lat, lon)\` centroids with collision-free label placement.
+- **Depth-Split 3D Orbital Rings:** Four tilted 3D elliptical trajectories split along \`z < 0\` (behind sphere) and \`z >= 0\` (in front of sphere) with animated orbiting satellite dots.
 
 ## Usage
 \`\`\`tsx
-<Interactive3DSphereStage nodeCount={${sphereNodes}} beaconSet="${beaconSet}" playing={${playing}} />
-\`\`\``,
+<Interactive3DSphereStage regionFocus="${globeRegion}" orbitSpeed={${speedVal}} playing={${playing}} />
+\`\`\``;
+          },
         },
         {
           id: "3d-exploded-orbit",
